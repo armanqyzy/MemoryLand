@@ -1,0 +1,249 @@
+//
+//  PlacesListViewController.swift
+//  MemoryLand
+//
+//  Created by Louay Ziani on 06.12.2026.
+//
+
+import UIKit
+
+class PlacesListViewController: UIViewController {
+
+    // MARK: - Outlets
+
+    @IBOutlet private weak var backgroundImageView: UIImageView!
+    @IBOutlet private weak var titleLabel: UILabel!
+    @IBOutlet private weak var subtitleLabel: UILabel!
+    @IBOutlet private weak var segmentedControl: UISegmentedControl!
+    @IBOutlet private weak var tableView: UITableView!
+    @IBOutlet private weak var filterBarButton: UIBarButtonItem!
+
+    @IBOutlet private weak var stateView: UIView!
+    @IBOutlet private weak var stateIconContainer: UIView!
+    @IBOutlet private weak var stateIconView: UIImageView!
+    @IBOutlet private weak var stateTitleLabel: UILabel!
+    @IBOutlet private weak var stateMessageLabel: UILabel!
+    @IBOutlet private weak var retryButton: UIButton!
+
+    // MARK: - Data
+
+    /// Whose places are shown. The Friends/Map screens can set this before pushing.
+    var friend: Friend = SampleData.anara
+
+    private var visiblePlaces: [Place] = []
+    private var sortOrder: SortOrder = .newest
+    private var showsFavoritesOnly = false
+
+    private var screenState: ScreenState = .loading {
+        didSet { render() }
+    }
+
+    private let skeletonRowCount = 3
+
+    // MARK: - Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setUpStyle()
+        tableView.dataSource = self
+        loadPlaces()
+    }
+
+    // MARK: - Loading and filtering
+
+    /// Stand-in for the Wikipedia request: skeleton rows first, then the list.
+    private func loadPlaces() {
+        screenState = .loading
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+            self?.applyFilters()
+        }
+    }
+
+    private func applyFilters() {
+        var places = friend.places
+
+        if showsFavoritesOnly {
+            places = places.filter { $0.isFavorite }
+        }
+
+        switch sortOrder {
+        case .newest:
+            places.sort { $0.visitDate > $1.visitDate }
+        case .aToZ:
+            places.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        case .mostMemories:
+            places.sort { $0.memories.count > $1.memories.count }
+        }
+
+        visiblePlaces = places
+        screenState = places.isEmpty ? .empty : .loaded
+    }
+
+    private func toggleFavorite(placeID: UUID) {
+        guard let index = friend.places.firstIndex(where: { $0.id == placeID }) else { return }
+        friend.places[index].isFavorite.toggle()
+        applyFilters()
+    }
+
+    // MARK: - Rendering
+
+    private func render() {
+        titleLabel.text = "\(friend.name)'s memories"
+
+        var showsList = false
+        var controlsEnabled = false
+
+        switch screenState {
+        case .loading:
+            showsList = true
+            subtitleLabel.text = "Loading places from Wikipedia…"
+        case .loaded:
+            showsList = true
+            controlsEnabled = true
+            let count = friend.places.count
+            subtitleLabel.text = "\(count) \(count == 1 ? "place" : "places") · descriptions from Wikipedia"
+        case .empty:
+            controlsEnabled = true
+            subtitleLabel.text = "\(friend.places.count) places · descriptions from Wikipedia"
+            if showsFavoritesOnly {
+                showStateMessage(icon: "heart",
+                                 title: "No favorites yet",
+                                 message: "Tap the heart on a place you loved, and it will show up here.",
+                                 canRetry: false)
+            } else {
+                showStateMessage(icon: "mappin.slash",
+                                 title: "No places yet",
+                                 message: "Places with memories will show up here.",
+                                 canRetry: false)
+            }
+        case .error:
+            subtitleLabel.text = "Couldn't reach Wikipedia"
+            showStateMessage(icon: "wifi.slash",
+                             title: "Couldn't load place info",
+                             message: "Check your connection and try again. Your saved memories are still here.",
+                             canRetry: true)
+        }
+
+        tableView.isHidden = !showsList
+        stateView.isHidden = showsList
+        segmentedControl.isEnabled = controlsEnabled
+        filterBarButton.isEnabled = controlsEnabled
+        tableView.reloadData()
+    }
+
+    private func showStateMessage(icon: String, title: String, message: String, canRetry: Bool) {
+        stateIconView.image = UIImage(systemName: icon)
+        stateTitleLabel.text = title
+        stateMessageLabel.text = message
+        retryButton.isHidden = !canRetry
+    }
+
+    // MARK: - Styling
+
+    private func setUpStyle() {
+        titleLabel.font = Theme.title(26)
+        titleLabel.textColor = .white
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = 0.6
+
+        subtitleLabel.font = Theme.text(13)
+        subtitleLabel.textColor = Theme.lavender
+
+        segmentedControl.backgroundColor = Theme.favoritesRed
+        segmentedControl.selectedSegmentTintColor = .white
+        segmentedControl.setTitleTextAttributes(
+            [.foregroundColor: UIColor.white, .font: Theme.text(14, weight: "Medium")],
+            for: .normal)
+        segmentedControl.setTitleTextAttributes(
+            [.foregroundColor: Theme.titleDark, .font: Theme.text(14, weight: "Medium")],
+            for: .selected)
+
+        tableView.backgroundColor = .clear
+        tableView.showsVerticalScrollIndicator = false
+
+        stateIconContainer.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
+        stateIconContainer.layer.cornerRadius = 36
+        stateIconView.tintColor = Theme.favoritesRed
+        stateIconView.contentMode = .scaleAspectFit
+
+        stateTitleLabel.font = Theme.text(18, weight: "Bold")
+        stateTitleLabel.textColor = .white
+        stateMessageLabel.font = Theme.text(14)
+        stateMessageLabel.textColor = Theme.lavender
+        stateMessageLabel.numberOfLines = 0
+
+        var retryConfig = UIButton.Configuration.filled()
+        retryConfig.title = "Try again"
+        retryConfig.baseBackgroundColor = Theme.rust
+        retryConfig.baseForegroundColor = .white
+        retryConfig.cornerStyle = .capsule
+        retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
+        retryButton.configuration = retryConfig
+
+        navigationController?.navigationBar.tintColor = .white
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+        navigationItem.standardAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+        navigationItem.compactAppearance = appearance
+    }
+
+    // MARK: - Actions
+
+    @IBAction private func segmentChanged(_ sender: UISegmentedControl) {
+        showsFavoritesOnly = (sender.selectedSegmentIndex == 1)
+        applyFilters()
+    }
+
+    @IBAction private func filterTapped(_ sender: UIBarButtonItem) {
+        let sheet = UIAlertController(title: "Sort by", message: nil, preferredStyle: .actionSheet)
+        for order in SortOrder.allCases {
+            sheet.addAction(UIAlertAction(title: order.rawValue, style: .default) { [weak self] _ in
+                self?.sortOrder = order
+                self?.applyFilters()
+            })
+        }
+        sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        sheet.popoverPresentationController?.barButtonItem = sender
+        present(sheet, animated: true)
+    }
+
+    @IBAction private func retryTapped() {
+        loadPlaces()
+    }
+}
+
+// MARK: - UITableViewDataSource
+
+extension PlacesListViewController: UITableViewDataSource {
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        switch screenState {
+        case .loading: return skeletonRowCount
+        case .loaded: return visiblePlaces.count
+        case .empty, .error: return 0
+        }
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: PlaceCell.reuseIdentifier,
+                                                       for: indexPath) as? PlaceCell else {
+            return UITableViewCell()
+        }
+
+        switch screenState {
+        case .loading:
+            cell.showSkeleton()
+        case .loaded:
+            let place = visiblePlaces[indexPath.row]
+            cell.configure(with: place)
+            cell.onFavoriteTapped = { [weak self] in
+                self?.toggleFavorite(placeID: place.id)
+            }
+        case .empty, .error:
+            break
+        }
+        return cell
+    }
+}
