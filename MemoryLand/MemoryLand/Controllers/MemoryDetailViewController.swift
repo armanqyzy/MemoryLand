@@ -61,9 +61,9 @@ class MemoryDetailViewController: UIViewController {
         guard let place = place, let memory = memory else { return }
 
         titleLabel.text = memory.title
-        dateTagButton.setTitle(formatted(memory.date), for: .normal)
-        categoryTagButton.setTitle(memory.categories.first?.rawValue ?? "Memory", for: .normal)
-        locationTagButton.setTitle(place.location, for: .normal)
+        setTag(dateTagButton, title: formatted(memory.date))
+        setTag(categoryTagButton, title: memory.categories.first?.rawValue ?? "Memory")
+        setTag(locationTagButton, title: place.location)
         memoryHeaderLabel.text = "\(friendName.uppercased())'S MEMORY"
         memoryTextLabel.text = memory.note
 
@@ -83,6 +83,16 @@ class MemoryDetailViewController: UIViewController {
         photoCounterLabel.isHidden = photoNames.count < 2
     }
 
+    /// Sets a tag's text but keeps its Montserrat font and keeps it on one line.
+    private func setTag(_ button: UIButton, title: String) {
+        guard var config = button.configuration else { return }
+        var attributes = AttributeContainer()
+        attributes.font = Theme.text(12, weight: "Medium")
+        config.attributedTitle = AttributedString(title, attributes: attributes)
+        config.titleLineBreakMode = .byTruncatingTail
+        button.configuration = config
+    }
+
     private func updateFavoriteButton() {
         let isFavorite = place?.isFavorite ?? false
         let imageName = isFavorite ? "heart.fill" : "heart"
@@ -99,7 +109,7 @@ class MemoryDetailViewController: UIViewController {
     private func setUpStyle() {
         memoryCardView.layer.cornerRadius = 16
         aboutCardView.layer.cornerRadius = 16
-        favoriteButton.layer.cornerRadius = 24
+        favoriteButton.layer.cornerRadius = 28
     }
 
 // Actions

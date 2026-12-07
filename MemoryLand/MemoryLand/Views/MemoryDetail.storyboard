@@ -105,7 +105,7 @@
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We got there right before sunset and the whole canyon turned orange." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-tx-001" userLabel="Memory Text">
                                                                 <rect key="frame" x="0.0" y="31.333333333333311" width="321" height="36.666666666666657"/>
-                                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="17"/>
                                                                 <color key="textColor" name="TitleDark"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
@@ -211,8 +211,8 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HRT-bt-001" userLabel="Favorite Button">
                                 <rect key="frame" x="20" y="762" width="48" height="48"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="48" id="HRT-ht-003"/>
-                                    <constraint firstAttribute="width" constant="48" id="HRT-wd-002"/>
+                                    <constraint firstAttribute="height" constant="56" id="HRT-ht-003"/>
+                                    <constraint firstAttribute="width" constant="56" id="HRT-wd-002"/>
                                 </constraints>
                                 <buttonConfiguration key="configuration" style="plain" image="heart" catalog="system" cornerStyle="capsule">
                                     <backgroundConfiguration key="background">
@@ -227,7 +227,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SHR-bt-001" userLabel="Share Button">
                                 <rect key="frame" x="80" y="762" width="293" height="48"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="48" id="SHR-ht-002"/>
+                                    <constraint firstAttribute="height" constant="56" id="SHR-ht-002"/>
                                 </constraints>
                                 <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system" title="Share this memory" imagePadding="8" cornerStyle="capsule">
                                     <backgroundConfiguration key="background">
