@@ -6,24 +6,198 @@
 //
 
 import UIKit
+import SafariServices
 
+/// Discover tab: "Main Tourist Attractions", loaded from Wikipedia.
 class DiscoverViewController: UIViewController {
+
+    // MARK: - Outlets
+
+    @IBOutlet private weak var titleLabel: UILabel!
+    @IBOutlet private weak var subtitleLabel: UILabel!
+    @IBOutlet private weak var loadingIndicator: UIActivityIndicatorView!
+    @IBOutlet private weak var tableView: UITableView!
+
+    @IBOutlet private weak var stateView: UIView!
+    @IBOutlet private weak var stateIconContainer: UIView!
+    @IBOutlet private weak var stateIconView: UIImageView!
+    @IBOutlet private weak var stateTitleLabel: UILabel!
+    @IBOutlet private weak var stateMessageLabel: UILabel!
+    @IBOutlet private weak var retryButton: UIButton!
+
+    // MARK: - Data
+
+    /// Real Wikipedia by default. Swap in `MockPlaceInfoService()` to work offline.
+    var service: any PlaceInfoLoading = WikiService()
+
+    private var attractions: [PlaceInfo] = []
+    private let skeletonRowCount = 4
+
+    private var screenState: ScreenState = .loading {
+        didSet { render() }
+    }
+
+    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        setUpStyle()
+        tableView.dataSource = self
+        tableView.delegate = self
+        loadAttractions()
     }
-    
 
-    /*
-    // MARK: - Navigation
+    // MARK: - Loading
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    private func loadAttractions() {
+        screenState = .loading
+
+        // The service calls back on the main thread, so the UI can be updated right here.
+        service.loadInfos(for: Attractions.wikipediaTitles) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let infos):
+                self.attractions = infos
+                self.screenState = infos.isEmpty ? .empty : .loaded
+            case .failure:
+                self.attractions = []
+                self.screenState = .error
+            }
+        }
     }
-    */
 
+    // MARK: - Rendering
+
+    private func render() {
+        titleLabel.text = "Main Tourist Attractions"
+
+        var showsList = false
+
+        switch screenState {
+        case .loading:
+            showsList = true
+            loadingIndicator.startAnimating()
+            subtitleLabel.text = "Loading places from Wikipedia…"
+        case .loaded:
+            showsList = true
+            loadingIndicator.stopAnimating()
+            subtitleLabel.text = "\(attractions.count) places · descriptions from Wikipedia"
+        case .empty:
+            loadingIndicator.stopAnimating()
+            subtitleLabel.text = "Descriptions from Wikipedia"
+            showStateMessage(icon: "mappin.slash",
+                             title: "Nothing to show yet",
+                             message: "Wikipedia didn't send back any attractions.",
+                             canRetry: true)
+        case .error:
+            loadingIndicator.stopAnimating()
+            subtitleLabel.text = "Couldn't reach Wikipedia"
+            showStateMessage(icon: "wifi.slash",
+                             title: "Couldn't load place info",
+                             message: "Check your connection and try again. Your saved memories are still here.",
+                             canRetry: true)
+        }
+
+        tableView.isHidden = !showsList
+        stateView.isHidden = showsList
+        tableView.reloadData()
+    }
+
+    private func showStateMessage(icon: String, title: String, message: String, canRetry: Bool) {
+        stateIconView.image = UIImage(systemName: icon)
+        stateTitleLabel.text = title
+        stateMessageLabel.text = message
+        retryButton.isHidden = !canRetry
+    }
+
+    // MARK: - Styling
+
+    private func setUpStyle() {
+        titleLabel.font = Theme.title(24)
+        titleLabel.textColor = .white
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = 0.6
+
+        subtitleLabel.font = Theme.text(13)
+        subtitleLabel.textColor = .white
+        loadingIndicator.color = .white
+
+        tableView.backgroundColor = .clear
+        tableView.showsVerticalScrollIndicator = false
+
+        stateIconContainer.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
+        stateIconContainer.layer.cornerRadius = 36
+        stateIconView.tintColor = Theme.favoritesRed
+        stateIconView.contentMode = .scaleAspectFit
+
+        stateTitleLabel.font = Theme.text(18, weight: "Bold")
+        stateTitleLabel.textColor = .white
+        stateMessageLabel.font = Theme.text(14)
+        stateMessageLabel.textColor = Theme.lavender
+        stateMessageLabel.numberOfLines = 0
+
+        var retryConfig = UIButton.Configuration.filled()
+        retryConfig.title = "Try again"
+        retryConfig.baseBackgroundColor = Theme.rust
+        retryConfig.baseForegroundColor = .white
+        retryConfig.cornerStyle = .capsule
+        retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
+        retryButton.configuration = retryConfig
+
+        navigationController?.navigationBar.tintColor = .white
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        navigationItem.standardAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+        navigationItem.compactAppearance = appearance
+    }
+
+    // MARK: - Actions
+
+    @IBAction private func retryTapped() {
+        loadAttractions()
+    }
+}
+
+// MARK: - UITableViewDataSource
+
+extension DiscoverViewController: UITableViewDataSource {
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        switch screenState {
+        case .loading: return skeletonRowCount
+        case .loaded: return attractions.count
+        case .empty, .error: return 0
+        }
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: AttractionCell.reuseIdentifier,
+                                                       for: indexPath) as? AttractionCell else {
+            return UITableViewCell()
+        }
+
+        switch screenState {
+        case .loading:
+            cell.showSkeleton()
+        case .loaded:
+            cell.configure(with: attractions[indexPath.row])
+        case .empty, .error:
+            break
+        }
+        return cell
+    }
+}
+
+// MARK: - UITableViewDelegate
+
+extension DiscoverViewController: UITableViewDelegate {
+
+    /// Tap a row to read the full article on Wikipedia.
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        guard case .loaded = screenState,
+              let url = attractions[indexPath.row].pageURL else { return }
+        present(SFSafariViewController(url: url), animated: true)
+    }
 }
