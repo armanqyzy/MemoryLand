@@ -140,7 +140,7 @@ enum SampleData {
                         note: "The fountain show at night, right after the desert drive.",
                         date: date(2026, 9, 8),
                         categories: [.city],
-                        photoNames: ["las-vegas-1"]
+                        photoNames: ["las-vegas-1", "las-vegas-2", "las-vegas-3"]
                     )
                 ]
             )
