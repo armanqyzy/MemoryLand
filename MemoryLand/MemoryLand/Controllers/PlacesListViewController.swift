@@ -45,6 +45,7 @@ class PlacesListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpStyle()
+        tableView.delegate = self
         tableView.dataSource = self
         loadPlaces()
     }
@@ -228,9 +229,9 @@ extension PlacesListViewController: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: PlaceCell.reuseIdentifier,
-                                                       for: indexPath) as? PlaceCell else {
-            return UITableViewCell()
-        }
+            for: indexPath) as? PlaceCell else {
+                return UITableViewCell()
+            }
 
         switch screenState {
         case .loading:
@@ -245,5 +246,22 @@ extension PlacesListViewController: UITableViewDataSource {
             break
         }
         return cell
+    }
+// UITableViewDelegate
+
+    extension PlacesListViewController: UITableViewDelegate {
+
+        func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+            guard case .loaded = screenState else { return }
+            let place = visiblePlaces[indexPath.row]
+
+            let storyboard = UIStoryboard(name: "MemoryDetail", bundle: nil)
+            guard let detailVC = storyboard.instantiateViewController(withIdentifier: "MemoryDetailViewController") as? MemoryDetailViewController else {
+                return
+            }
+            detailVC.place = place
+            detailVC.friendName = friend.name
+            navigationController?.pushViewController(detailVC, animated: true)
+        }
     }
 }
