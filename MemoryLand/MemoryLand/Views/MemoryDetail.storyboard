@@ -22,13 +22,28 @@
                                     <constraint firstAttribute="height" constant="320" id="Wwn-Nr-d4I"/>
                                 </constraints>
                             </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ICQ-7x-NBD">
+                                <rect key="frame" x="16" y="71" width="40" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="K3g-IO-Scd"/>
+                                    <constraint firstAttribute="width" constant="40" id="svR-on-C7B"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="chevron.left" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <color key="baseForegroundColor" name="TitleDark"/>
+                                </buttonConfiguration>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" name="Navy"/>
                         <constraints>
-                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="Pht-tp-001"/>
+                            <constraint firstItem="ICQ-7x-NBD" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="12" id="Ao9-c8-5fX"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
-                            <constraint firstItem="5EZ-qb-Rvc" firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
+                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="Pht-tp-001"/>
+                            <constraint firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
+                            <constraint firstItem="ICQ-7x-NBD" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="eQL-O5-jap"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -38,9 +53,13 @@
         </scene>
     </scenes>
     <resources>
+        <image name="chevron.left" width="128" height="128"/>
         <image name="grand-canyon-1" width="306" height="384"/>
         <namedColor name="Navy">
             <color red="0.0039215686274509803" green="0.22352941176470589" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TitleDark">
+            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>
