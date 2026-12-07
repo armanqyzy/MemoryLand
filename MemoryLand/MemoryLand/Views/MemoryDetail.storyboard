@@ -12,7 +12,7 @@
         <scene sceneID="s0d-6b-0kx">
             <objects>
                 <viewController storyboardIdentifier="MemoryDetailViewController" hidesBottomBarWhenPushed="YES" id="Y6W-OH-hqX" customClass="MemoryDetailViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="5EZ-qb-Rvc">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -22,7 +22,7 @@
                                     <constraint firstAttribute="height" constant="320" id="Wwn-Nr-d4I"/>
                                 </constraints>
                             </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ICQ-7x-NBD">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ICQ-7x-NBD" userLabel="Back Button">
                                 <rect key="frame" x="16" y="71" width="40" height="40"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="K3g-IO-Scd"/>
@@ -35,15 +35,69 @@
                                     <color key="baseForegroundColor" name="TitleDark"/>
                                 </buttonConfiguration>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EDT-bt-001" userLabel="Edit Button">
+                                <rect key="frame" x="307" y="73" width="70" height="36"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="36" id="EDT-ht-002"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" title="Edit" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="14"/>
+                                    <color key="baseForegroundColor" name="TitleDark"/>
+                                </buttonConfiguration>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1/3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CNT-lb-001" userLabel="Photo Counter Label">
+                                <rect key="frame" x="355" y="293" width="22" height="15"/>
+                                <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="12"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HRT-bt-001" userLabel="Favorite Button">
+                                <rect key="frame" x="20" y="762" width="48" height="48"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="48" id="HRT-wd-002"/>
+                                    <constraint firstAttribute="height" constant="48" id="HRT-ht-003"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="heart" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <color key="baseForegroundColor" name="Rust"/>
+                                </buttonConfiguration>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SHR-bt-001" userLabel="Share Button">
+                                <rect key="frame" x="80" y="762" width="293" height="48"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="SHR-ht-002"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" title="Share this memory" imagePadding="8" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" name="Rust"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="15"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" name="Navy"/>
                         <constraints>
-                            <constraint firstItem="ICQ-7x-NBD" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="12" id="Ao9-c8-5fX"/>
-                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="Pht-tp-001"/>
-                            <constraint firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
+                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
+                            <constraint firstItem="5EZ-qb-Rvc" firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
+                            <constraint firstItem="ICQ-7x-NBD" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="12" id="Ao9-c8-5fX"/>
                             <constraint firstItem="ICQ-7x-NBD" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="eQL-O5-jap"/>
+                            <constraint firstItem="EDT-bt-001" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="14" id="EDT-tp-003"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="EDT-bt-001" secondAttribute="trailing" constant="16" id="EDT-tr-004"/>
+                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="bottom" secondItem="CNT-lb-001" secondAttribute="bottom" constant="12" id="CNT-bt-002"/>
+                            <constraint firstItem="tRn-M4-0Uf" firstAttribute="trailing" secondItem="CNT-lb-001" secondAttribute="trailing" constant="16" id="CNT-tr-003"/>
+                            <constraint firstItem="HRT-bt-001" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="HRT-ld-004"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="HRT-bt-001" secondAttribute="bottom" constant="8" id="HRT-bt-005"/>
+                            <constraint firstItem="SHR-bt-001" firstAttribute="leading" secondItem="HRT-bt-001" secondAttribute="trailing" constant="12" id="SHR-ld-003"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="SHR-bt-001" secondAttribute="trailing" constant="20" id="SHR-tr-004"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="SHR-bt-001" secondAttribute="bottom" constant="8" id="SHR-bt-005"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -53,13 +107,18 @@
         </scene>
     </scenes>
     <resources>
-        <image name="chevron.left" width="128" height="128"/>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
         <image name="grand-canyon-1" width="306" height="384"/>
+        <image name="heart" catalog="system" width="128" height="107"/>
+        <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>
         <namedColor name="Navy">
-            <color red="0.0039215686274509803" green="0.22352941176470589" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.00392156862745098" green="0.2235294117647059" blue="0.6392156862745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Rust">
+            <color red="0.7686274509803922" green="0.26666666666666666" blue="0.12156862745098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TitleDark">
-            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.13333333333333333" green="0.1450980392156863" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>
