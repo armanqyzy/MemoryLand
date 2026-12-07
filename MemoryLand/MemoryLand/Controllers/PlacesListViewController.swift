@@ -247,21 +247,22 @@ extension PlacesListViewController: UITableViewDataSource {
         }
         return cell
     }
-// UITableViewDelegate
+}
 
-    extension PlacesListViewController: UITableViewDelegate {
+// MARK: - UITableViewDelegate
 
-        func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-            guard case .loaded = screenState else { return }
-            let place = visiblePlaces[indexPath.row]
+extension PlacesListViewController: UITableViewDelegate {
 
-            let storyboard = UIStoryboard(name: "MemoryDetail", bundle: nil)
-            guard let detailVC = storyboard.instantiateViewController(withIdentifier: "MemoryDetailViewController") as? MemoryDetailViewController else {
-                return
-            }
-            detailVC.place = place
-            detailVC.friendName = friend.name
-            navigationController?.pushViewController(detailVC, animated: true)
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard case .loaded = screenState else { return }
+        let place = visiblePlaces[indexPath.row]
+
+        let storyboard = UIStoryboard(name: "MemoryDetail", bundle: nil)
+        guard let detailVC = storyboard.instantiateViewController(withIdentifier: "MemoryDetailViewController") as? MemoryDetailViewController else {
+            return
         }
+        detailVC.place = place
+        detailVC.friendName = friend.name
+        navigationController?.pushViewController(detailVC, animated: true)
     }
 }
