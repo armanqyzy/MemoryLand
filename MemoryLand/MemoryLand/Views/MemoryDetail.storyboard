@@ -182,6 +182,9 @@
                                     </backgroundConfiguration>
                                     <color key="baseForegroundColor" name="TitleDark"/>
                                 </buttonConfiguration>
+                            <connections>
+                                <action selector="backTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-bk-001"/>
+                            </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EDT-bt-001" userLabel="Edit Button">
                                 <rect key="frame" x="324" y="73" width="53" height="36"/>
@@ -195,6 +198,9 @@
                                     <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="14"/>
                                     <color key="baseForegroundColor" name="TitleDark"/>
                                 </buttonConfiguration>
+                            <connections>
+                                <action selector="editTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-ed-002"/>
+                            </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1/3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CNT-lb-001" userLabel="Photo Counter Label">
                                 <rect key="frame" x="360.66666666666669" y="293.33333333333331" width="16.333333333333314" height="14.666666666666686"/>
@@ -214,6 +220,9 @@
                                     </backgroundConfiguration>
                                     <color key="baseForegroundColor" name="Rust"/>
                                 </buttonConfiguration>
+                            <connections>
+                                <action selector="favoriteTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-fv-003"/>
+                            </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SHR-bt-001" userLabel="Share Button">
                                 <rect key="frame" x="80" y="762" width="293" height="48"/>
@@ -227,6 +236,9 @@
                                     <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="15"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
+                            <connections>
+                                <action selector="shareTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-sh-004"/>
+                            </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
@@ -266,8 +278,16 @@
                         <outlet property="titleLabel" destination="TTL-lb-001" id="b1n-Ci-4X1"/>
                     </connections>
                 </viewController>
-                <swipeGestureRecognizer direction="left" id="SWL-gr-001" userLabel="Swipe Left Gesture"/>
-                <swipeGestureRecognizer direction="right" id="SWR-gr-001" userLabel="Swipe Right Gesture"/>
+                <swipeGestureRecognizer direction="left" id="SWL-gr-001" userLabel="Swipe Left Gesture">
+                    <connections>
+                        <action selector="photoSwipedLeft:" destination="Y6W-OH-hqX" id="ACT-sl-005"/>
+                    </connections>
+                </swipeGestureRecognizer>
+                <swipeGestureRecognizer direction="right" id="SWR-gr-001" userLabel="Swipe Right Gesture">
+                    <connections>
+                        <action selector="photoSwipedRight:" destination="Y6W-OH-hqX" id="ACT-sr-006"/>
+                    </connections>
+                </swipeGestureRecognizer>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="140" y="92"/>
