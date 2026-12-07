@@ -181,6 +181,21 @@ class PlacesListViewController: UIViewController {
         retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
         retryButton.configuration = retryConfig
 
+        // Filter button with the icon from Figma: a UIButton inside the bar button item.
+        var filterConfig = UIButton.Configuration.plain()
+        filterConfig.image = UIImage(systemName: "line.3.horizontal.decrease")
+        filterConfig.imagePadding = 6
+        filterConfig.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 13)
+        filterConfig.baseForegroundColor = Theme.titleDark
+        var filterTitle = AttributeContainer()
+        filterTitle.font = Theme.text(15, weight: "Medium")
+        filterConfig.attributedTitle = AttributedString("Filter", attributes: filterTitle)
+        let filterButton = UIButton(configuration: filterConfig, primaryAction: UIAction { [weak self] _ in
+            guard let self = self else { return }
+            self.filterTapped(self.filterBarButton)
+        })
+        filterBarButton.customView = filterButton
+
         navigationController?.navigationBar.tintColor = .white
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()

@@ -54,6 +54,8 @@ class PlaceCell: UITableViewCell {
         favoriteButton.setImage(outline, for: .highlighted)
         favoriteButton.setImage(filled, for: .selected)
         favoriteButton.setImage(filled, for: [.selected, .highlighted])
+        // A system button paints a tinted square behind the selected state; clear tint hides it.
+        favoriteButton.tintColor = .clear
     }
 
     override func prepareForReuse() {
@@ -115,13 +117,13 @@ class PlaceCell: UITableViewCell {
         nameLabel.layer.cornerRadius = 0
         nameLabel.layer.masksToBounds = false
 
-        subtitleLabel.font = Theme.card(12)
+        subtitleLabel.font = Theme.text(13)
         subtitleLabel.textColor = Theme.textGray
         subtitleLabel.backgroundColor = .clear
         subtitleLabel.layer.cornerRadius = 0
         subtitleLabel.layer.masksToBounds = false
 
-        memoriesLabel.font = Theme.card(12)
+        memoriesLabel.font = Theme.text(12, weight: "Medium")
         memoriesLabel.textColor = UIColor(named: "TagText") ?? Theme.rust
         memoriesLabel.backgroundColor = .clear
         memoriesPillView.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
