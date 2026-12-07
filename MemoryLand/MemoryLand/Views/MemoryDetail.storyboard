@@ -11,9 +11,6 @@
         <array key="Montserrat-Bold.ttf">
             <string>Montserrat-Bold</string>
         </array>
-        <array key="Montserrat-Medium.ttf">
-            <string>Montserrat-Medium</string>
-        </array>
         <array key="Montserrat-Regular.ttf">
             <string>Montserrat-Regular</string>
         </array>
@@ -44,123 +41,122 @@
                                 <rect key="frame" x="0.0" y="320" width="393" height="430"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="STK-vw-001" userLabel="Content Stack View">
-                                        <rect key="frame" x="20" y="20" width="353" height="380"/>
+                                        <rect key="frame" x="20" y="20" width="353" height="373"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Grand Canyon National Park" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TTL-lb-001" userLabel="Title Label">
-                                                <rect key="frame" x="0.0" y="0.0" width="321" height="20"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="63.666666666666664"/>
                                                 <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="26"/>
                                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="8" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="TAG-st-001" userLabel="Tags Stack View">
-                                                <rect key="frame" x="0.0" y="0.0" width="353" height="28"/>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="TAG-st-001" userLabel="Tags Stack View">
+                                                <rect key="frame" x="0.0" y="79.666666666666686" width="353" height="50"/>
                                                 <subviews>
                                                     <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DAT-bt-001" userLabel="Date Tag">
-                                                <rect key="frame" x="0.0" y="0.0" width="100" height="28"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="September 3, 2026" cornerStyle="capsule">
-                                                    <backgroundConfiguration key="background">
-                                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                    </backgroundConfiguration>
-                                                    <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
-                                                    <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
-                                                    <color key="baseForegroundColor" name="TitleDark"/>
-                                                </buttonConfiguration>
-                                            </button>
+                                                        <rect key="frame" x="0.0" y="4.3333333333333144" width="95.666666666666671" height="41.333333333333336"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="September 3, 2026" cornerStyle="capsule">
+                                                            <backgroundConfiguration key="background">
+                                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                                            <color key="baseForegroundColor" name="TitleDark"/>
+                                                        </buttonConfiguration>
+                                                    </button>
                                                     <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-001" userLabel="Category Tag">
-                                                <rect key="frame" x="0.0" y="0.0" width="100" height="28"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="Nature" cornerStyle="capsule">
-                                                    <backgroundConfiguration key="background">
-                                                        <color key="backgroundColor" name="TagBlueBackground"/>
-                                                    </backgroundConfiguration>
-                                                    <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
-                                                    <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
-                                                    <color key="baseForegroundColor" name="TagBlueText"/>
-                                                </buttonConfiguration>
-                                            </button>
+                                                        <rect key="frame" x="103.66666666666669" y="11.666666666666631" width="66.333333333333314" height="26.666666666666671"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Nature" cornerStyle="capsule">
+                                                            <backgroundConfiguration key="background">
+                                                                <color key="backgroundColor" name="TagBlueBackground"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                                            <color key="baseForegroundColor" name="TagBlueText"/>
+                                                        </buttonConfiguration>
+                                                    </button>
                                                     <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LOC-bt-001" userLabel="Location Tag">
-                                                <rect key="frame" x="0.0" y="0.0" width="100" height="28"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="Arizona" cornerStyle="capsule">
-                                                    <backgroundConfiguration key="background">
-                                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                    </backgroundConfiguration>
-                                                    <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
-                                                    <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
-                                                    <color key="baseForegroundColor" name="TitleDark"/>
-                                                </buttonConfiguration>
-                                            </button>
+                                                        <rect key="frame" x="178" y="11.666666666666631" width="70.333333333333314" height="26.666666666666671"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Arizona" cornerStyle="capsule">
+                                                            <backgroundConfiguration key="background">
+                                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                                            <color key="baseForegroundColor" name="TitleDark"/>
+                                                        </buttonConfiguration>
+                                                    </button>
                                                     <view contentMode="scaleToFill" horizontalHuggingPriority="1" horizontalCompressionResistancePriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="SPC-vw-001" userLabel="Tags Spacer">
-                                                        <rect key="frame" x="0.0" y="0.0" width="10" height="28"/>
+                                                        <rect key="frame" x="256.33333333333331" y="0.0" width="96.666666666666686" height="50"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     </view>
                                                 </subviews>
                                             </stackView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-cd-001" userLabel="Memory Card">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="100"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-st-001">
-                                                <rect key="frame" x="16" y="16" width="321" height="68"/>
+                                                <rect key="frame" x="0.0" y="145.66666666666669" width="353" height="100"/>
                                                 <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ANARA'S MEMORY" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-hd-001" userLabel="Anara'S Memory Header">
-                                                <rect key="frame" x="0.0" y="0.0" width="321" height="20"/>
-                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
-                                                <color key="textColor" name="MemoryBlue"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We got there right before sunset and the whole canyon turned orange." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-tx-001" userLabel="Memory Text">
-                                                <rect key="frame" x="0.0" y="0.0" width="321" height="20"/>
-                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
-                                                <color key="textColor" name="TitleDark"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                                    
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-st-001">
+                                                        <rect key="frame" x="16" y="16" width="321" height="68"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ANARA'S MEMORY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-hd-001" userLabel="Anara'S Memory Header">
+                                                                <rect key="frame" x="0.0" y="0.0" width="321" height="25.333333333333332"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+                                                                <color key="textColor" name="MemoryBlue"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We got there right before sunset and the whole canyon turned orange." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-tx-001" userLabel="Memory Text">
+                                                                <rect key="frame" x="0.0" y="31.333333333333311" width="321" height="36.666666666666657"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+                                                                <color key="textColor" name="TitleDark"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
                                                 </subviews>
-                                            </stackView>
-                                        </subviews>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <constraints>
-                                            <constraint firstItem="MEM-st-001" firstAttribute="top" secondItem="MEM-cd-001" secondAttribute="top" constant="16" id="MEM-c1-t"/>
-                                            <constraint firstItem="MEM-st-001" firstAttribute="leading" secondItem="MEM-cd-001" secondAttribute="leading" constant="16" id="MEM-c2-l"/>
-                                            <constraint firstItem="MEM-cd-001" firstAttribute="trailing" secondItem="MEM-st-001" secondAttribute="trailing" constant="16" id="MEM-c3-r"/>
-                                            <constraint firstItem="MEM-cd-001" firstAttribute="bottom" secondItem="MEM-st-001" secondAttribute="bottom" constant="16" id="MEM-c4-b"/>
-                                        </constraints>
-                                    </view>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstItem="MEM-st-001" firstAttribute="top" secondItem="MEM-cd-001" secondAttribute="top" constant="16" id="MEM-c1-t"/>
+                                                    <constraint firstItem="MEM-st-001" firstAttribute="leading" secondItem="MEM-cd-001" secondAttribute="leading" constant="16" id="MEM-c2-l"/>
+                                                    <constraint firstAttribute="trailing" secondItem="MEM-st-001" secondAttribute="trailing" constant="16" id="MEM-c3-r"/>
+                                                    <constraint firstAttribute="bottom" secondItem="MEM-st-001" secondAttribute="bottom" constant="16" id="MEM-c4-b"/>
+                                                </constraints>
+                                            </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-cd-001" userLabel="About Card">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="100"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-st-001">
-                                                <rect key="frame" x="16" y="16" width="321" height="68"/>
+                                                <rect key="frame" x="0.0" y="261.66666666666663" width="353" height="111.33333333333331"/>
                                                 <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ABOUT THIS PLACE" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-hd-001" userLabel="About This Place Header">
-                                                <rect key="frame" x="0.0" y="0.0" width="321" height="20"/>
-                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
-                                                <color key="textColor" name="AboutRed"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A steep-sided canyon carved by the Colorado River in Arizona." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-tx-001" userLabel="About Text">
-                                                <rect key="frame" x="0.0" y="0.0" width="321" height="20"/>
-                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
-                                                <color key="textColor" name="TitleDark"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RDM-bt-001" userLabel="Read On Wikipedia Button">
-                                                        <rect key="frame" x="0.0" y="0.0" width="321" height="24"/>
-                                                        <buttonConfiguration key="configuration" style="plain" title="Read on Wikipedia">
-                                                            <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
-                                                            <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="13"/>
-                                                            <color key="baseForegroundColor" name="LinkTeal"/>
-                                                        </buttonConfiguration>
-                                                    </button>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-st-001">
+                                                        <rect key="frame" x="16" y="16" width="321" height="79.333333333333329"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ABOUT THIS PLACE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-hd-001" userLabel="About This Place Header">
+                                                                <rect key="frame" x="0.0" y="0.0" width="321" height="14.666666666666666"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+                                                                <color key="textColor" name="AboutRed"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A steep-sided canyon carved by the Colorado River in Arizona." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-tx-001" userLabel="About Text">
+                                                                <rect key="frame" x="0.0" y="20.666666666666739" width="321" height="36.666666666666657"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+                                                                <color key="textColor" name="TitleDark"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RDM-bt-001" userLabel="Read On Wikipedia Button">
+                                                                <rect key="frame" x="0.0" y="63.333333333333371" width="321" height="16"/>
+                                                                <buttonConfiguration key="configuration" style="plain" title="Read on Wikipedia">
+                                                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="13"/>
+                                                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                                                    <color key="baseForegroundColor" name="LinkTeal"/>
+                                                                </buttonConfiguration>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
                                                 </subviews>
-                                            </stackView>
-                                        </subviews>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <constraints>
-                                            <constraint firstItem="ABT-st-001" firstAttribute="top" secondItem="ABT-cd-001" secondAttribute="top" constant="16" id="ABT-c1-t"/>
-                                            <constraint firstItem="ABT-st-001" firstAttribute="leading" secondItem="ABT-cd-001" secondAttribute="leading" constant="16" id="ABT-c2-l"/>
-                                            <constraint firstItem="ABT-cd-001" firstAttribute="trailing" secondItem="ABT-st-001" secondAttribute="trailing" constant="16" id="ABT-c3-r"/>
-                                            <constraint firstItem="ABT-cd-001" firstAttribute="bottom" secondItem="ABT-st-001" secondAttribute="bottom" constant="16" id="ABT-c4-b"/>
-                                        </constraints>
-                                    </view>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstItem="ABT-st-001" firstAttribute="top" secondItem="ABT-cd-001" secondAttribute="top" constant="16" id="ABT-c1-t"/>
+                                                    <constraint firstItem="ABT-st-001" firstAttribute="leading" secondItem="ABT-cd-001" secondAttribute="leading" constant="16" id="ABT-c2-l"/>
+                                                    <constraint firstAttribute="trailing" secondItem="ABT-st-001" secondAttribute="trailing" constant="16" id="ABT-c3-r"/>
+                                                    <constraint firstAttribute="bottom" secondItem="ABT-st-001" secondAttribute="bottom" constant="16" id="ABT-c4-b"/>
+                                                </constraints>
+                                            </view>
                                         </subviews>
                                     </stackView>
                                 </subviews>
@@ -180,7 +176,7 @@
                                     <constraint firstAttribute="height" constant="40" id="K3g-IO-Scd"/>
                                     <constraint firstAttribute="width" constant="40" id="svR-on-C7B"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="plain" image="chevron.left" cornerStyle="capsule">
+                                <buttonConfiguration key="configuration" style="plain" image="chevron.left" catalog="system" cornerStyle="capsule">
                                     <backgroundConfiguration key="background">
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     </backgroundConfiguration>
@@ -201,7 +197,7 @@
                                 </buttonConfiguration>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1/3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CNT-lb-001" userLabel="Photo Counter Label">
-                                <rect key="frame" x="360.66666666666669" y="293" width="16.333333333333314" height="15"/>
+                                <rect key="frame" x="360.66666666666669" y="293.33333333333331" width="16.333333333333314" height="14.666666666666686"/>
                                 <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="12"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -212,7 +208,7 @@
                                     <constraint firstAttribute="height" constant="48" id="HRT-ht-003"/>
                                     <constraint firstAttribute="width" constant="48" id="HRT-wd-002"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="plain" image="heart" cornerStyle="capsule">
+                                <buttonConfiguration key="configuration" style="plain" image="heart" catalog="system" cornerStyle="capsule">
                                     <backgroundConfiguration key="background">
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     </backgroundConfiguration>
@@ -224,7 +220,7 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="48" id="SHR-ht-002"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" title="Share this memory" imagePadding="8" cornerStyle="capsule">
+                                <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system" title="Share this memory" imagePadding="8" cornerStyle="capsule">
                                     <backgroundConfiguration key="background">
                                         <color key="backgroundColor" name="Rust"/>
                                     </backgroundConfiguration>
@@ -236,10 +232,6 @@
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" name="Navy"/>
                         <constraints>
-                            <constraint firstItem="SCR-vw-001" firstAttribute="top" secondItem="tRn-M4-0Uf" secondAttribute="bottom" id="SCR-c1-t"/>
-                            <constraint firstItem="SCR-vw-001" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="SCR-c2-l"/>
-                            <constraint firstItem="5EZ-qb-Rvc" firstAttribute="trailing" secondItem="SCR-vw-001" secondAttribute="trailing" id="SCR-c3-r"/>
-                            <constraint firstItem="SHR-bt-001" firstAttribute="top" secondItem="SCR-vw-001" secondAttribute="bottom" constant="12" id="SCR-c4-b"/>
                             <constraint firstItem="ICQ-7x-NBD" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="12" id="Ao9-c8-5fX"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="bottom" secondItem="CNT-lb-001" secondAttribute="bottom" constant="12" id="CNT-bt-002"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="trailing" secondItem="CNT-lb-001" secondAttribute="trailing" constant="16" id="CNT-tr-003"/>
@@ -250,12 +242,29 @@
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="Pht-tp-001"/>
                             <constraint firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
+                            <constraint firstItem="SCR-vw-001" firstAttribute="top" secondItem="tRn-M4-0Uf" secondAttribute="bottom" id="SCR-c1-t"/>
+                            <constraint firstItem="SCR-vw-001" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="SCR-c2-l"/>
+                            <constraint firstAttribute="trailing" secondItem="SCR-vw-001" secondAttribute="trailing" id="SCR-c3-r"/>
+                            <constraint firstItem="SHR-bt-001" firstAttribute="top" secondItem="SCR-vw-001" secondAttribute="bottom" constant="12" id="SCR-c4-b"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="SHR-bt-001" secondAttribute="bottom" constant="8" id="SHR-bt-005"/>
                             <constraint firstItem="SHR-bt-001" firstAttribute="leading" secondItem="HRT-bt-001" secondAttribute="trailing" constant="12" id="SHR-ld-003"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="SHR-bt-001" secondAttribute="trailing" constant="20" id="SHR-tr-004"/>
                             <constraint firstItem="ICQ-7x-NBD" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="eQL-O5-jap"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="aboutCardView" destination="ABT-cd-001" id="XLp-JQ-bLJ"/>
+                        <outlet property="photoCounterLabel" destination="CNT-lb-001" id="CNT-ol-009"/>
+                        <outlet property="categoryTagButton" destination="CAT-bt-001" id="6yd-n2-9eh"/>
+                        <outlet property="dateTagButton" destination="DAT-bt-001" id="RLn-jk-Ijx"/>
+                        <outlet property="favoriteButton" destination="HRT-bt-001" id="L0n-07-0cR"/>
+                        <outlet property="locationTagButton" destination="LOC-bt-001" id="M6o-11-Cru"/>
+                        <outlet property="memoryCardView" destination="MEM-cd-001" id="Pfh-m4-wYi"/>
+                        <outlet property="memoryHeaderLabel" destination="MEM-hd-001" id="tzW-s8-C9E"/>
+                        <outlet property="memoryTextLabel" destination="MEM-tx-001" id="iSL-Ev-v7M"/>
+                        <outlet property="photoImageView" destination="tRn-M4-0Uf" id="6QT-jL-dCl"/>
+                        <outlet property="titleLabel" destination="TTL-lb-001" id="b1n-Ci-4X1"/>
+                    </connections>
                 </viewController>
                 <swipeGestureRecognizer direction="left" id="SWL-gr-001" userLabel="Swipe Left Gesture"/>
                 <swipeGestureRecognizer direction="right" id="SWR-gr-001" userLabel="Swipe Right Gesture"/>
@@ -265,33 +274,33 @@
         </scene>
     </scenes>
     <resources>
-        <image name="chevron.left" width="128" height="128"/>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
         <image name="grand-canyon-1" width="306" height="384"/>
-        <image name="heart" width="128" height="128"/>
-        <image name="square.and.arrow.up" width="128" height="128"/>
+        <image name="heart" catalog="system" width="128" height="107"/>
+        <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>
+        <namedColor name="AboutRed">
+            <color red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LinkTeal">
+            <color red="0.11372549019607843" green="0.41960784313725491" blue="0.47058823529411764" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="MemoryBlue">
+            <color red="0.0" green="0.30196078431372547" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="Navy">
             <color red="0.0039215686274509803" green="0.22352941176470589" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Rust">
             <color red="0.7686274509803922" green="0.26666666666666666" blue="0.12156862745098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="TitleDark">
-            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="AboutRed">
-            <color red="1.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="LinkTeal">
-            <color red="0.11372549019607843" green="0.4196078431372549" blue="0.47058823529411764" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="MemoryBlue">
-            <color red="0.0" green="0.30196078431372547" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="TagBlueBackground">
-            <color red="0.8627450980392157" green="0.9215686274509803" blue="0.9254901960784314" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.86274509803921573" green="0.92156862745098034" blue="0.92549019607843142" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TagBlueText">
-            <color red="0.08235294117647059" green="0.3333333333333333" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.082352941176470587" green="0.33333333333333331" blue="0.37647058823529411" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TitleDark">
+            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>
