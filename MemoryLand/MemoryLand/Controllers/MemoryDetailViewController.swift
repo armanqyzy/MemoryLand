@@ -94,11 +94,12 @@ class MemoryDetailViewController: UIViewController {
     }
 
     private func updateFavoriteButton() {
-        let isFavorite = place?.isFavorite ?? false
-        let imageName = isFavorite ? "heart.fill" : "heart"
-        favoriteButton.setImage(UIImage(systemName: imageName), for: .normal)
+        guard let place = place, var config = favoriteButton.configuration else { return }
+        let imageName = FavoritesStore.shared.isFavorite(place) ? "heart.fill" : "heart"
+        config.image = UIImage(systemName: imageName)
+        favoriteButton.configuration = config
     }
-
+    
     private func formatted(_ date: Date) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM d, yyyy"
@@ -122,10 +123,11 @@ class MemoryDetailViewController: UIViewController {
     }
 
     @IBAction private func favoriteTapped(_ sender: UIButton) {
-        place?.isFavorite.toggle()
+        guard let place = place else { return }
+        FavoritesStore.shared.toggle(place)
         updateFavoriteButton()
     }
-
+    
     @IBAction private func shareTapped(_ sender: UIButton) {
         guard let place = place, let memory = memory else { return }
         var items: [Any] = ["\(memory.title), \(place.location): \(memory.note)"]
