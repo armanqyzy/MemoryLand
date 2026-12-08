@@ -23,6 +23,10 @@ class AttractionCell: UITableViewCell {
     @IBOutlet private weak var skeletonBarTwo: UIView!
     @IBOutlet private weak var skeletonBarThree: UIView!
 
+    /// The URL this reusable cell currently represents. Prevents an old image
+    /// completion from updating a cell after it has been scrolled onto another row.
+    private var representedImageURL: URL?
+
     // MARK: - Lifecycle
 
     override func awakeFromNib() {
@@ -53,7 +57,15 @@ class AttractionCell: UITableViewCell {
     override func prepareForReuse() {
         super.prepareForReuse()
         thumbnailImageView.kf.cancelDownloadTask()
+        representedImageURL = nil
         thumbnailImageView.image = nil
+        thumbnailImageView.backgroundColor = Theme.lavender
+        thumbnailImageView.contentMode = .scaleAspectFill
+        thumbnailImageView.tintColor = nil
+        nameLabel.text = nil
+        descriptionLabel.text = nil
+        textStackView.isHidden = false
+        skeletonView.isHidden = true
     }
 
     // MARK: - Configure
@@ -64,22 +76,31 @@ class AttractionCell: UITableViewCell {
         nameLabel.text = info.title
         descriptionLabel.text = info.extract
 
+        thumbnailImageView.kf.cancelDownloadTask()
+        thumbnailImageView.tintColor = nil
         thumbnailImageView.image = nil
         guard let url = info.imageURL else {
+            representedImageURL = nil
             showPhotoPlaceholder()
             return
         }
 
+        representedImageURL = url
         thumbnailImageView.contentMode = .scaleAspectFill
         thumbnailImageView.kf.setImage(with: url, options: [.transition(.fade(0.2))]) { [weak self] result in
+            guard let self = self, self.representedImageURL == url else { return }
             if case .failure(let error) = result, !error.isTaskCancelled {
-                self?.showPhotoPlaceholder()
+                self.showPhotoPlaceholder()
             }
         }
     }
 
     /// Placeholder bars while Wikipedia is loading (same look as the loading screen in Figma).
     func showSkeleton() {
+        thumbnailImageView.kf.cancelDownloadTask()
+        representedImageURL = nil
+        nameLabel.text = nil
+        descriptionLabel.text = nil
         showContent(false)
     }
 

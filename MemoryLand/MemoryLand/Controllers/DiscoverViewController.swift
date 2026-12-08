@@ -32,6 +32,8 @@ class DiscoverViewController: UIViewController {
 
     private var attractions: [PlaceInfo] = []
     private let skeletonRowCount = 4
+    /// Ignore callbacks from an earlier request if the user retries before it finishes.
+    private var requestID = UUID()
 
     private var screenState: ScreenState = .loading {
         didSet { render() }
@@ -50,11 +52,14 @@ class DiscoverViewController: UIViewController {
     // MARK: - Loading
 
     private func loadAttractions() {
+        requestID = UUID()
+        let currentRequestID = requestID
+        attractions = []
         screenState = .loading
 
         // The service calls back on the main thread, so the UI can be updated right here.
         service.loadInfos(for: Attractions.wikipediaTitles) { [weak self] result in
-            guard let self = self else { return }
+            guard let self = self, self.requestID == currentRequestID else { return }
             switch result {
             case .success(let infos):
                 self.attractions = infos
@@ -77,6 +82,7 @@ class DiscoverViewController: UIViewController {
         case .loading:
             showsList = true
             loadingIndicator.startAnimating()
+            loadingIndicator.isHidden = false
             subtitleLabel.text = "Loading places from Wikipedia…"
         case .loaded:
             showsList = true
@@ -91,10 +97,10 @@ class DiscoverViewController: UIViewController {
                              canRetry: true)
         case .error:
             loadingIndicator.stopAnimating()
-            subtitleLabel.text = "Couldn't reach Wikipedia"
+            subtitleLabel.text = "Descriptions from Wikipedia"
             showStateMessage(icon: "wifi.slash",
                              title: "Couldn't load place info",
-                             message: "Check your connection and try again. Your saved memories are still here.",
+                             message: "Check your connection and try again.",
                              canRetry: true)
         }
 
@@ -121,9 +127,14 @@ class DiscoverViewController: UIViewController {
         subtitleLabel.font = Theme.text(13)
         subtitleLabel.textColor = .white
         loadingIndicator.color = .white
+        loadingIndicator.hidesWhenStopped = true
+        loadingIndicator.accessibilityLabel = "Loading places"
 
         tableView.backgroundColor = .clear
         tableView.showsVerticalScrollIndicator = false
+        tableView.separatorStyle = .none
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 150
 
         stateIconContainer.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
         stateIconContainer.layer.cornerRadius = 36
@@ -135,6 +146,9 @@ class DiscoverViewController: UIViewController {
         stateMessageLabel.font = Theme.text(14)
         stateMessageLabel.textColor = Theme.lavender
         stateMessageLabel.numberOfLines = 0
+        stateTitleLabel.textAlignment = .center
+        stateMessageLabel.textAlignment = .center
+        stateView.isHidden = true
 
         var retryConfig = UIButton.Configuration.filled()
         retryConfig.title = "Try again"
@@ -143,6 +157,7 @@ class DiscoverViewController: UIViewController {
         retryConfig.cornerStyle = .capsule
         retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
         retryButton.configuration = retryConfig
+        retryButton.accessibilityHint = "Reload attraction information"
 
         navigationController?.navigationBar.tintColor = .white
         let appearance = UINavigationBarAppearance()
