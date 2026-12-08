@@ -49,6 +49,14 @@ class PlacesListViewController: UIViewController {
         tableView.dataSource = self
         loadPlaces()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // heart can change on memory detail screen so refresh the list
+        if screenState == .loaded || screenState == .empty {
+            applyFilters()
+        }
+    }
 
     // MARK: - Loading and filtering
 
@@ -64,7 +72,7 @@ class PlacesListViewController: UIViewController {
         var places = friend.places
 
         if showsFavoritesOnly {
-            places = places.filter { $0.isFavorite }
+            places = places.filter { FavoritesStore.shared.isFavorite($0) }
         }
 
         switch sortOrder {
@@ -80,9 +88,8 @@ class PlacesListViewController: UIViewController {
         screenState = places.isEmpty ? .empty : .loaded
     }
 
-    private func toggleFavorite(placeID: UUID) {
-        guard let index = friend.places.firstIndex(where: { $0.id == placeID }) else { return }
-        friend.places[index].isFavorite.toggle()
+    private func toggleFavorite(_ place: Place) {
+        FavoritesStore.shared.toggle(place)
         applyFilters()
     }
 
@@ -255,7 +262,7 @@ extension PlacesListViewController: UITableViewDataSource {
             let place = visiblePlaces[indexPath.row]
             cell.configure(with: place)
             cell.onFavoriteTapped = { [weak self] in
-                self?.toggleFavorite(placeID: place.id)
+                self?.toggleFavorite(place)
             }
         case .empty, .error:
             break
