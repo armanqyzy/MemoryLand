@@ -30,6 +30,30 @@ class EditMemoryViewController: UIViewController {
 // Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        showMemory()
+    }
+
+// Showing data
+    private func showMemory() {
+        guard let memory = memory else { return }
+
+        titleTextField.text = memory.title
+        datePicker.date = memory.date
+        noteTextView.text = memory.note
+        selectedCategories = memory.categories
+        showPhotos(memory.photoNames)
+    }
+
+    /// Adds a small rounded picture after the "+" button for every photo of the memory.
+    private func showPhotos(_ photoNames: [String]) {
+        for name in photoNames {
+            let imageView = UIImageView(image: UIImage(named: name))
+            imageView.contentMode = .scaleAspectFill
+            imageView.clipsToBounds = true
+            imageView.layer.cornerRadius = 12
+            imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
+            photosStackView.addArrangedSubview(imageView)
+        }
     }
 
 // Actions
