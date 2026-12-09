@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Montserrat-Bold.ttf">
+            <string>Montserrat-Bold</string>
+        </array>
+        <array key="Montserrat-Medium.ttf">
+            <string>Montserrat-Medium</string>
+        </array>
+        <array key="Montserrat-Regular.ttf">
+            <string>Montserrat-Regular</string>
+        </array>
+        <array key="Montserrat-SemiBold.ttf">
+            <string>Montserrat-SemiBold</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Edit Memory View Controller-->
+        <scene sceneID="EMV-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="EditMemoryViewController" id="EMV-vc-001" customClass="EditMemoryViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="EMV-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CNL-bt-001" userLabel="Cancel Button">
+    <rect key="frame" x="20" y="71" width="58" height="34"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="16"/>
+    <state key="normal" title="Cancel">
+        <color key="titleColor" name="TextGray"/>
+    </state>
+    <connections>
+        <action selector="cancelTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CNL-ac-001"/>
+    </connections>
+</button>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Edit memory" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HDR-lb-001" userLabel="Header Label">
+    <rect key="frame" x="146" y="78" width="101" height="21"/>
+    <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="17"/>
+    <color key="textColor" name="TitleDark"/>
+    <nil key="highlightedColor"/>
+</label>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SAV-bt-001" userLabel="Save Button">
+    <rect key="frame" x="331" y="71" width="42" height="34"/>
+    <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="16"/>
+    <state key="normal" title="Save">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="saveTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="SAV-ac-001"/>
+    </connections>
+</button>
+
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="EMV-sa-001"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+<constraint firstItem="CNL-bt-001" firstAttribute="leading" secondItem="EMV-sa-001" secondAttribute="leading" constant="20" id="CNL-c1-l"/>
+<constraint firstItem="CNL-bt-001" firstAttribute="top" secondItem="EMV-sa-001" secondAttribute="top" constant="12" id="CNL-c2-t"/>
+<constraint firstItem="EMV-sa-001" firstAttribute="trailing" secondItem="SAV-bt-001" secondAttribute="trailing" constant="20" id="SAV-c1-r"/>
+<constraint firstItem="SAV-bt-001" firstAttribute="centerY" secondItem="CNL-bt-001" secondAttribute="centerY" id="SAV-c2-y"/>
+<constraint firstItem="HDR-lb-001" firstAttribute="centerX" secondItem="EMV-vw-001" secondAttribute="centerX" id="HDR-c1-x"/>
+<constraint firstItem="HDR-lb-001" firstAttribute="centerY" secondItem="CNL-bt-001" secondAttribute="centerY" id="HDR-c2-y"/>
+
+                        </constraints>
+                    </view>
+                    <connections>
+<outlet property="saveButton" destination="SAV-bt-001" id="SAV-ol-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="EMV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="92"/>
+        </scene>
+    </scenes>
+    <resources>
+        
+        <namedColor name="FormPink">
+            <color red="1" green="0.87058823529411766" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Navy">
+            <color red="0.0039215686274509803" green="0.22352941176470589" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextGray">
+            <color red="0.36862745098039218" green="0.38039215686274508" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TitleDark">
+            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
