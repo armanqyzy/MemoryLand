@@ -31,6 +31,7 @@ class EditMemoryViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         noteTextView.delegate = self
+        titleTextField.delegate = self
         setUpStyle()
         showMemory()
     }
@@ -46,6 +47,7 @@ class EditMemoryViewController: UIViewController {
         showPhotos(memory.photoNames)
         updateCategoryButtons()
         updateCounter()
+        updateSaveButton()
     }
 
     /// Adds a small rounded picture after the "+" button for every photo of the memory.
@@ -83,6 +85,12 @@ class EditMemoryViewController: UIViewController {
         counterLabel.textColor = count >= maxNoteLength ? Theme.rust : Theme.textGray
     }
 
+    /// A memory can't be saved without a title.
+    private func updateSaveButton() {
+        let title = titleTextField.text ?? ""
+        saveButton.isEnabled = !title.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
 // Styling
     private func setUpStyle() {
         titleTextField.layer.cornerRadius = 12
@@ -93,6 +101,7 @@ class EditMemoryViewController: UIViewController {
         noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
 
         photosStackView.arrangedSubviews.first?.layer.cornerRadius = 12
+        saveButton.setTitleColor(Theme.textGray, for: .disabled)
 
         for button in categoryButtons {
             button.layer.cornerRadius = 18
@@ -127,6 +136,7 @@ class EditMemoryViewController: UIViewController {
     }
 
     @IBAction private func titleChanged(_ sender: UITextField) {
+        updateSaveButton()
     }
 }
 
@@ -143,5 +153,14 @@ extension EditMemoryViewController: UITextViewDelegate {
         guard let stringRange = Range(range, in: currentText) else { return false }
         let newText = currentText.replacingCharacters(in: stringRange, with: text)
         return newText.count <= maxNoteLength
+    }
+}
+
+// Title text field
+extension EditMemoryViewController: UITextFieldDelegate {
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
     }
 }
