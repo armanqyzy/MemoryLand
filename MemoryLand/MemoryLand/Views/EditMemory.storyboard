@@ -60,7 +60,7 @@
     <rect key="frame" x="0" y="117" width="393" height="735"/>
     <subviews>
         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="FRM-st-001" userLabel="Form Stack">
-            <rect key="frame" x="20" y="8" width="353" height="295"/>
+            <rect key="frame" x="20" y="8" width="353" height="422"/>
 <subviews>
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="PHS-st-001" userLabel="Photos Section">
     <rect key="frame" x="0" y="0" width="353" height="95"/>
@@ -132,6 +132,104 @@
 </datePicker>
     </subviews>
 </stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CTS-st-001" userLabel="Category Section">
+    <rect key="frame" x="0" y="295" width="353" height="103"/>
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CATEGORY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CTS-lb-001">
+    <rect key="frame" x="0" y="0" width="353" height="15"/>
+    <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+    <color key="textColor" name="TextGray"/>
+    <nil key="highlightedColor"/>
+</label>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CTR-st-001" userLabel="Category Rows">
+    <rect key="frame" x="0" y="23" width="353" height="80"/>
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR1-st-001">
+    <rect key="frame" x="0" y="0" width="353" height="36"/>
+    <subviews>
+<button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-000" userLabel="Nature Button">
+    <rect key="frame" x="0.0" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="Nature">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-000"/>
+    </connections>
+</button>
+<button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-001" userLabel="City Button">
+    <rect key="frame" x="120.33" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="City">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-001"/>
+    </connections>
+</button>
+<button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-002" userLabel="Food Button">
+    <rect key="frame" x="240.66" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="Food">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-002"/>
+    </connections>
+</button>
+    </subviews>
+    <constraints>
+        <constraint firstAttribute="height" constant="36" id="CR1-ht-001"/>
+    </constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR2-st-001">
+    <rect key="frame" x="0" y="44" width="353" height="36"/>
+    <subviews>
+<button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-003" userLabel="People Button">
+    <rect key="frame" x="0.0" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="People">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-003"/>
+    </connections>
+</button>
+<button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-004" userLabel="Road trip Button">
+    <rect key="frame" x="120.33" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="Road trip">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-004"/>
+    </connections>
+</button>
+<button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-005" userLabel="Education Button">
+    <rect key="frame" x="240.66" y="0" width="112.33" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <state key="normal" title="Education">
+        <color key="titleColor" name="Navy"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-005"/>
+    </connections>
+</button>
+    </subviews>
+    <constraints>
+        <constraint firstAttribute="height" constant="36" id="CR2-ht-001"/>
+    </constraints>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
 </subviews>
         </stackView>
     </subviews>
@@ -166,6 +264,12 @@
 <outlet property="photosStackView" destination="PHO-st-001" id="PHO-ol-001"/>
 <outlet property="titleTextField" destination="TTL-tf-001" id="TTL-ol-001"/>
 <outlet property="datePicker" destination="DAT-dp-001" id="DAT-ol-001"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-000" collectionClass="NSMutableArray" id="CAT-oc-000"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-001" collectionClass="NSMutableArray" id="CAT-oc-001"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-002" collectionClass="NSMutableArray" id="CAT-oc-002"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-003" collectionClass="NSMutableArray" id="CAT-oc-003"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-004" collectionClass="NSMutableArray" id="CAT-oc-004"/>
+<outletCollection property="categoryButtons" destination="CAT-bt-005" collectionClass="NSMutableArray" id="CAT-oc-005"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EMV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
