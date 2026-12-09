@@ -114,6 +114,7 @@ class EditMemoryViewController: UIViewController {
 
 // Actions
     @IBAction private func cancelTapped(_ sender: UIButton) {
+        dismiss(animated: true)
     }
 
     @IBAction private func saveTapped(_ sender: UIButton) {

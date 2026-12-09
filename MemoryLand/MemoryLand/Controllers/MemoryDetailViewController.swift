@@ -119,7 +119,12 @@ class MemoryDetailViewController: UIViewController {
     }
 
     @IBAction private func editTapped(_ sender: UIButton) {
-        // we'll do it on dec 9th i guess
+        let storyboard = UIStoryboard(name: "EditMemory", bundle: nil)
+        guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
+            return
+        }
+        editVC.memory = memory
+        present(editVC, animated: true)
     }
 
     @IBAction private func favoriteTapped(_ sender: UIButton) {
