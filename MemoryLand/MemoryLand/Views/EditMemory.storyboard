@@ -147,43 +147,58 @@
     <color key="textColor" name="TextGray"/>
     <nil key="highlightedColor"/>
 </label>
-<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CTR-st-001" userLabel="Category Rows">
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CTR-st-001" userLabel="Category Rows">
     <rect key="frame" x="0" y="23" width="353" height="80"/>
     <subviews>
-<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR1-st-001">
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR1-st-001">
     <rect key="frame" x="0" y="0" width="353" height="36"/>
     <subviews>
 <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-000" userLabel="Nature Button">
-    <rect key="frame" x="0.0" y="0" width="112.33" height="36"/>
+    <rect key="frame" x="0" y="0" width="80" height="36"/>
     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
     <state key="normal" title="Nature">
-        <color key="titleColor" name="Navy"/>
+        <color key="titleColor" name="TitleDark"/>
     </state>
     <connections>
         <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-000"/>
     </connections>
 </button>
 <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-001" userLabel="City Button">
-    <rect key="frame" x="120.33" y="0" width="112.33" height="36"/>
+    <rect key="frame" x="88" y="0" width="80" height="36"/>
     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
     <state key="normal" title="City">
-        <color key="titleColor" name="Navy"/>
+        <color key="titleColor" name="TitleDark"/>
     </state>
     <connections>
         <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-001"/>
     </connections>
 </button>
 <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-002" userLabel="Food Button">
-    <rect key="frame" x="240.66" y="0" width="112.33" height="36"/>
+    <rect key="frame" x="176" y="0" width="80" height="36"/>
     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
     <state key="normal" title="Food">
-        <color key="titleColor" name="Navy"/>
+        <color key="titleColor" name="TitleDark"/>
     </state>
     <connections>
         <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-002"/>
+    </connections>
+</button>
+<button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-003" userLabel="People Button">
+    <rect key="frame" x="264" y="0" width="80" height="36"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
+    <state key="normal" title="People">
+        <color key="titleColor" name="TitleDark"/>
+    </state>
+    <connections>
+        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-003"/>
     </connections>
 </button>
     </subviews>
@@ -191,37 +206,28 @@
         <constraint firstAttribute="height" constant="36" id="CR1-ht-001"/>
     </constraints>
 </stackView>
-<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR2-st-001">
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CR2-st-001">
     <rect key="frame" x="0" y="44" width="353" height="36"/>
     <subviews>
-<button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-003" userLabel="People Button">
-    <rect key="frame" x="0.0" y="0" width="112.33" height="36"/>
-    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
-    <state key="normal" title="People">
-        <color key="titleColor" name="Navy"/>
-    </state>
-    <connections>
-        <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-003"/>
-    </connections>
-</button>
 <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-004" userLabel="Road trip Button">
-    <rect key="frame" x="120.33" y="0" width="112.33" height="36"/>
+    <rect key="frame" x="0" y="0" width="80" height="36"/>
     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
     <state key="normal" title="Road trip">
-        <color key="titleColor" name="Navy"/>
+        <color key="titleColor" name="TitleDark"/>
     </state>
     <connections>
         <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-004"/>
     </connections>
 </button>
 <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CAT-bt-005" userLabel="Education Button">
-    <rect key="frame" x="240.66" y="0" width="112.33" height="36"/>
+    <rect key="frame" x="88" y="0" width="80" height="36"/>
     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="13"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
+    <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
     <state key="normal" title="Education">
-        <color key="titleColor" name="Navy"/>
+        <color key="titleColor" name="TitleDark"/>
     </state>
     <connections>
         <action selector="categoryTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="CAT-ac-005"/>
