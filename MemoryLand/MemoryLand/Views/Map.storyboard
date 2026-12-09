@@ -3,8 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -15,23 +14,50 @@
                     <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="fSC-4k-H2m">
+                                <rect key="frame" x="66" y="127" width="261" height="36"/>
+                                <segments>
+                                    <segment title="Anara"/>
+                                    <segment title="Louay"/>
+                                </segments>
+                                <connections>
+                                    <action selector="friendChanged:" destination="Y6W-OH-hqX" eventType="valueChanged" id="r2S-7v-BmQ"/>
+                                </connections>
+                            </segmentedControl>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aP1-Mk-9vB">
+                                <rect key="frame" x="0.0" y="175" width="393" height="643"/>
+                            </mapView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="fSC-4k-H2m" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="12" id="A8y-qw-Y7k"/>
+                            <constraint firstItem="fSC-4k-H2m" firstAttribute="centerX" secondItem="vDu-zF-Fre" secondAttribute="centerX" id="B9z-rx-C8L"/>
+                            <constraint firstItem="fSC-4k-H2m" firstAttribute="width" constant="261" id="C0a-sy-D9M"/>
+                            <constraint firstItem="fSC-4k-H2m" firstAttribute="height" constant="36" id="D1b-tz-E0N"/>
+                            <constraint firstItem="aP1-Mk-9vB" firstAttribute="top" secondItem="fSC-4k-H2m" secondAttribute="bottom" constant="12" id="E2c-ua-F1O"/>
+                            <constraint firstItem="aP1-Mk-9vB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="F3d-vb-G2P"/>
+                            <constraint firstItem="aP1-Mk-9vB" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" id="G4e-wc-H3Q"/>
+                            <constraint firstItem="aP1-Mk-9vB" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" id="H5f-xd-I4R"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="gac-td-RwQ"/>
-                    <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
+                    <navigationItem key="navigationItem" title="Map" id="gac-td-RwQ"/>
+                    <connections>
+                        <outlet property="friendSegmentedControl" destination="fSC-4k-H2m" id="I6g-ye-J5S"/>
+                        <outlet property="mapView" destination="aP1-Mk-9vB" id="J7h-zf-K6T"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1066.4122137404579" y="91.549295774647888"/>
         </scene>
-        <!--Map-->
+        <!--Map Navigation Controller-->
         <scene sceneID="R8s-Md-TRB">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="yTU-EZ-rr0" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Map" image="mappin.and.ellipse" id="Hck-yK-k1d"/>
                     <toolbarItems/>
-                    <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="jni-HM-zPs">
                         <rect key="frame" x="0.0" y="59" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
