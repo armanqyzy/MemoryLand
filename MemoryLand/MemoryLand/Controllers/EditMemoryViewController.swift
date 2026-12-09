@@ -118,6 +118,15 @@ class EditMemoryViewController: UIViewController {
     }
 
     @IBAction private func saveTapped(_ sender: UIButton) {
+        let newMemory = Memory(
+            title: titleTextField.text ?? "",
+            note: noteTextView.text ?? "",
+            date: datePicker.date,
+            categories: selectedCategories,
+            photoNames: memory?.photoNames ?? []
+        )
+        onSave?(newMemory)
+        dismiss(animated: true)
     }
 
     @IBAction private func addPhotoTapped(_ sender: UIButton) {

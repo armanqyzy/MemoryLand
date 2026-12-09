@@ -73,6 +73,14 @@ class MemoryDetailViewController: UIViewController {
         updateFavoriteButton()
     }
 
+    /// Puts the edited memory in place of the old one and shows it again.
+    private func updateMemory(_ newMemory: Memory) {
+        guard place?.memories.isEmpty == false else { return }
+        place?.memories[0] = newMemory
+        photoIndex = 0
+        showPlace()
+    }
+
     private func showPhoto() {
         guard !photoNames.isEmpty else {
             photoCounterLabel.isHidden = true
@@ -124,6 +132,9 @@ class MemoryDetailViewController: UIViewController {
             return
         }
         editVC.memory = memory
+        editVC.onSave = { [weak self] newMemory in
+            self?.updateMemory(newMemory)
+        }
         present(editVC, animated: true)
     }
 
