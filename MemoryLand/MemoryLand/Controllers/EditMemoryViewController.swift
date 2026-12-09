@@ -13,7 +13,7 @@ class EditMemoryViewController: UIViewController {
     @IBOutlet private weak var photosStackView: UIStackView!
     @IBOutlet private weak var addPhotoButton: UIButton!
     @IBOutlet private weak var titleTextField: UITextField!
-    @IBOutlet private weak var datePicker: UIDatePicker!
+    @IBOutlet private weak var dateTextField: UITextField!
     @IBOutlet private var categoryButtons: [UIButton]!
     @IBOutlet private weak var noteTextView: UITextView!
     @IBOutlet private weak var counterLabel: UILabel!
@@ -26,6 +26,8 @@ class EditMemoryViewController: UIViewController {
     var onSave: ((Memory) -> Void)?
 
     private let maxNoteLength = 500
+    /// Opens instead of the keyboard when the date field is tapped.
+    private let datePicker = UIDatePicker()
     private var selectedCategories: [Category] = []
 
 // Lifecycle
@@ -34,6 +36,7 @@ class EditMemoryViewController: UIViewController {
         noteTextView.delegate = self
         titleTextField.delegate = self
         setUpStyle()
+        setUpDatePicker()
         showMemory()
     }
 
@@ -43,12 +46,20 @@ class EditMemoryViewController: UIViewController {
 
         titleTextField.text = memory.title
         datePicker.date = memory.date
+        showDate()
         noteTextView.text = memory.note
         selectedCategories = memory.categories
         showPhotos(memory.photoNames)
         updateCategoryButtons()
         updateCounter()
         updateSaveButton()
+    }
+
+    /// "September 3, 2026", the same format as on the detail screen.
+    private func showDate() {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMMM d, yyyy"
+        dateTextField.text = formatter.string(from: datePicker.date)
     }
 
     /// Adds a small rounded picture for every photo of the memory, the "+" stays last.
@@ -100,6 +111,9 @@ class EditMemoryViewController: UIViewController {
         styleField(titleTextField)
         addPadding(to: titleTextField)
 
+        styleField(dateTextField)
+        addPadding(to: dateTextField)
+
         styleField(noteTextView)
         noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
 
@@ -112,6 +126,24 @@ class EditMemoryViewController: UIViewController {
             guard button.tag < Category.allCases.count else { continue }
             button.setTitle(Category.allCases[button.tag].rawValue, for: .normal)
         }
+    }
+
+    /// The date looks like a normal field, but tapping it opens a wheel picker with Done.
+    private func setUpDatePicker() {
+        datePicker.datePickerMode = .date
+        datePicker.preferredDatePickerStyle = .wheels
+        datePicker.maximumDate = Date()
+        datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
+
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        let space = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let done = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dateDoneTapped))
+        toolbar.items = [space, done]
+
+        dateTextField.inputView = datePicker
+        dateTextField.inputAccessoryView = toolbar
+        dateTextField.tintColor = .clear
     }
 
     /// White rounded box with a thin border, like the fields in Figma.
@@ -154,6 +186,14 @@ class EditMemoryViewController: UIViewController {
         )
         onSave?(newMemory)
         dismiss(animated: true)
+    }
+
+    @objc private func dateChanged() {
+        showDate()
+    }
+
+    @objc private func dateDoneTapped() {
+        dateTextField.resignFirstResponder()
     }
 
     @IBAction private func addPhotoTapped(_ sender: UIButton) {

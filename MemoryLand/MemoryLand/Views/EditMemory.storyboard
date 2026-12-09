@@ -60,7 +60,7 @@
     <rect key="frame" x="0" y="117" width="393" height="735"/>
     <subviews>
         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="FRM-st-001" userLabel="Form Stack">
-            <rect key="frame" x="20" y="8" width="353" height="628"/>
+            <rect key="frame" x="20" y="8" width="353" height="642"/>
 <subviews>
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="PHS-st-001" userLabel="Photos Section">
     <rect key="frame" x="0" y="0" width="353" height="95"/>
@@ -117,23 +117,29 @@
 </textField>
     </subviews>
 </stackView>
-<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DTS-st-001" userLabel="Date Section">
-    <rect key="frame" x="0" y="214" width="353" height="57"/>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DTS-st-001" userLabel="Date Section">
+    <rect key="frame" x="0" y="214" width="353" height="71"/>
     <subviews>
 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="DATE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DTS-lb-001">
-    <rect key="frame" x="0" y="0" width="40" height="15"/>
+    <rect key="frame" x="0" y="0" width="353" height="15"/>
     <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
     <color key="textColor" name="TextGray"/>
     <nil key="highlightedColor"/>
 </label>
-<datePicker contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" datePickerMode="date" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="DAT-dp-001" userLabel="Date Picker">
-    <rect key="frame" x="0" y="23" width="120" height="34"/>
-    <color key="tintColor" name="Navy"/>
-</datePicker>
+<textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="DAT-tf-001" userLabel="Date Text Field">
+    <rect key="frame" x="0" y="23" width="353" height="48"/>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <color key="textColor" name="TitleDark"/>
+    <constraints>
+        <constraint firstAttribute="height" constant="48" id="DAT-ht-001"/>
+    </constraints>
+    <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="16"/>
+    <textInputTraits key="textInputTraits"/>
+</textField>
     </subviews>
 </stackView>
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CTS-st-001" userLabel="Category Section">
-    <rect key="frame" x="0" y="295" width="353" height="103"/>
+    <rect key="frame" x="0" y="309" width="353" height="103"/>
     <subviews>
 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CATEGORY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CTS-lb-001">
     <rect key="frame" x="0" y="0" width="353" height="15"/>
@@ -231,7 +237,7 @@
     </subviews>
 </stackView>
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="STS-st-001" userLabel="Story Section">
-    <rect key="frame" x="0" y="422" width="353" height="206"/>
+    <rect key="frame" x="0" y="436" width="353" height="206"/>
     <subviews>
 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YOUR MEMORY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="STS-lb-001">
     <rect key="frame" x="0" y="0" width="353" height="15"/>
@@ -291,7 +297,7 @@
 <outlet property="photosStackView" destination="PHO-st-001" id="PHO-ol-001"/>
 <outlet property="addPhotoButton" destination="ADD-bt-001" id="ADD-ol-001"/>
 <outlet property="titleTextField" destination="TTL-tf-001" id="TTL-ol-001"/>
-<outlet property="datePicker" destination="DAT-dp-001" id="DAT-ol-001"/>
+<outlet property="dateTextField" destination="DAT-tf-001" id="DAT-ol-002"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-000" collectionClass="NSMutableArray" id="CAT-oc-000"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-001" collectionClass="NSMutableArray" id="CAT-oc-001"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-002" collectionClass="NSMutableArray" id="CAT-oc-002"/>
