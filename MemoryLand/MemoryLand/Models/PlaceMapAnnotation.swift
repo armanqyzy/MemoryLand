@@ -7,23 +7,22 @@
 
 import MapKit
 
-final class PlaceMapAnnotation: NSObject, MKAnnotation {
-    dynamic var coordinate: CLLocationCoordinate2D
+/// One place on the map. MapKit reads coordinate, title and subtitle from here.
+class PlaceMapAnnotation: NSObject, MKAnnotation {
+    let coordinate: CLLocationCoordinate2D
+    let title: String?
+    let subtitle: String?
+    /// The place itself, so the pin card can show it later.
+    let place: Place
+    /// The number shown inside the pin.
     let number: Int
-    let placeName: String
-    let placeLocation: String
-
-    var title: String? { placeName }
-    var subtitle: String? { placeLocation }
 
     init(place: Place, number: Int) {
-        self.coordinate = CLLocationCoordinate2D(
-            latitude: place.latitude,
-            longitude: place.longitude
-        )
+        coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
+        title = place.name
+        subtitle = place.location
+        self.place = place
         self.number = number
-        self.placeName = place.name
-        self.placeLocation = place.location
         super.init()
     }
 }
