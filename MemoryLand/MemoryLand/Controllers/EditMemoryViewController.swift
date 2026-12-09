@@ -43,6 +43,7 @@ class EditMemoryViewController: UIViewController {
         noteTextView.text = memory.note
         selectedCategories = memory.categories
         showPhotos(memory.photoNames)
+        updateCategoryButtons()
     }
 
     /// Adds a small rounded picture after the "+" button for every photo of the memory.
@@ -54,6 +55,22 @@ class EditMemoryViewController: UIViewController {
             imageView.layer.cornerRadius = 12
             imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
             photosStackView.addArrangedSubview(imageView)
+        }
+    }
+
+    /// Selected categories are filled with navy, the rest stay white with a navy border.
+    private func updateCategoryButtons() {
+        for button in categoryButtons {
+            guard button.tag < Category.allCases.count else { continue }
+            let category = Category.allCases[button.tag]
+
+            if selectedCategories.contains(category) {
+                button.backgroundColor = Theme.navy
+                button.setTitleColor(.white, for: .normal)
+            } else {
+                button.backgroundColor = .white
+                button.setTitleColor(Theme.navy, for: .normal)
+            }
         }
     }
 
@@ -89,6 +106,15 @@ class EditMemoryViewController: UIViewController {
     }
 
     @IBAction private func categoryTapped(_ sender: UIButton) {
+        guard sender.tag < Category.allCases.count else { return }
+        let category = Category.allCases[sender.tag]
+
+        if let index = selectedCategories.firstIndex(of: category) {
+            selectedCategories.remove(at: index)
+        } else {
+            selectedCategories.append(category)
+        }
+        updateCategoryButtons()
     }
 
     @IBAction private func titleChanged(_ sender: UITextField) {
