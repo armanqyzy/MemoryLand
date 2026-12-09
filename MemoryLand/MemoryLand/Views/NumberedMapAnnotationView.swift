@@ -8,40 +8,41 @@
 import MapKit
 import UIKit
 
-final class NumberedMapAnnotationView: MKAnnotationView {
-    static let reuseIdentifier = "NumberedMapAnnotationView"
+/// Our own pin: a rust circle with a white border and the place number inside.
+class NumberedMapAnnotationView: MKAnnotationView {
+
+    static let reuseIdentifier = "NumberedPin"
 
     private let numberLabel = UILabel()
-    private let markerDiameter: CGFloat = 38
+    private let size: CGFloat = 38
 
+    /// MapKit gives a reused pin a new annotation, so we update the number every time.
     override var annotation: MKAnnotation? {
-        didSet { updateNumber() }
+        didSet {
+            showNumber()
+        }
     }
 
     override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
         super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
-        configureView()
-        updateNumber()
+        setUpStyle()
+        showNumber()
     }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        configureView()
-        updateNumber()
+        setUpStyle()
     }
 
-    private func configureView() {
-        frame = CGRect(x: 0, y: 0, width: markerDiameter, height: markerDiameter)
-        bounds = frame
-        centerOffset = CGPoint(x: 0, y: -markerDiameter / 2)
+    private func setUpStyle() {
+        frame = CGRect(x: 0, y: 0, width: size, height: size)
+        // move the circle up so it stands on the place, not covers it
+        centerOffset = CGPoint(x: 0, y: -size / 2)
         canShowCallout = true
+        // without this MapKit hides pins that overlap (New York and Niagara Falls)
         displayPriority = .required
-        collisionMode = .circle
 
-        backgroundColor = .clear
-        image = nil
-
-        layer.cornerRadius = markerDiameter / 2
+        layer.cornerRadius = size / 2
         layer.backgroundColor = Theme.rust.cgColor
         layer.borderColor = UIColor.white.cgColor
         layer.borderWidth = 2.5
@@ -50,35 +51,18 @@ final class NumberedMapAnnotationView: MKAnnotationView {
         layer.shadowRadius = 3
         layer.shadowOffset = CGSize(width: 0, height: 2)
 
-        numberLabel.translatesAutoresizingMaskIntoConstraints = false
+        numberLabel.frame = CGRect(x: 0, y: 0, width: size, height: size)
         numberLabel.textAlignment = .center
         numberLabel.textColor = .white
         numberLabel.font = Theme.text(15, weight: "Bold")
-        numberLabel.adjustsFontSizeToFitWidth = true
-        numberLabel.minimumScaleFactor = 0.7
         addSubview(numberLabel)
-
-        NSLayoutConstraint.activate([
-            numberLabel.leadingAnchor.constraint(equalTo: leadingAnchor),
-            numberLabel.trailingAnchor.constraint(equalTo: trailingAnchor),
-            numberLabel.topAnchor.constraint(equalTo: topAnchor),
-            numberLabel.bottomAnchor.constraint(equalTo: bottomAnchor)
-        ])
     }
 
-    private func updateNumber() {
-        guard let placeAnnotation = annotation as? PlaceMapAnnotation else {
+    private func showNumber() {
+        guard let pin = annotation as? PlaceMapAnnotation else {
             numberLabel.text = nil
             return
         }
-        numberLabel.text = "\(placeAnnotation.number)"
-        accessibilityLabel = "\(placeAnnotation.number), \(placeAnnotation.placeName)"
-    }
-
-    override func prepareForReuse() {
-        super.prepareForReuse()
-        numberLabel.text = nil
-        accessibilityLabel = nil
-        annotation = nil
+        numberLabel.text = "\(pin.number)"
     }
 }
