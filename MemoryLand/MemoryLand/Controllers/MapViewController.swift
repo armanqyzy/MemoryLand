@@ -42,7 +42,8 @@ class MapViewController: UIViewController {
     private func showPlaces(of friend: Friend) {
         mapView.removeAnnotations(mapView.annotations)
 
-        let places = friend.places
+        // newest first, like the places list, so pin 1 is the first row there
+        let places = friend.places.sorted { $0.visitDate > $1.visitDate }
         var number = 1
         for place in places {
             let pin = PlaceMapAnnotation(place: place, number: number)
