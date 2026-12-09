@@ -60,7 +60,7 @@
     <rect key="frame" x="0" y="117" width="393" height="735"/>
     <subviews>
         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="FRM-st-001" userLabel="Form Stack">
-            <rect key="frame" x="20" y="8" width="353" height="422"/>
+            <rect key="frame" x="20" y="8" width="353" height="628"/>
 <subviews>
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="PHS-st-001" userLabel="Photos Section">
     <rect key="frame" x="0" y="0" width="353" height="95"/>
@@ -230,6 +230,33 @@
 </stackView>
     </subviews>
 </stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="STS-st-001" userLabel="Story Section">
+    <rect key="frame" x="0" y="422" width="353" height="206"/>
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YOUR STORY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="STS-lb-001">
+    <rect key="frame" x="0" y="0" width="353" height="15"/>
+    <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+    <color key="textColor" name="TextGray"/>
+    <nil key="highlightedColor"/>
+</label>
+<textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="NOT-tv-001" userLabel="Note Text View">
+    <rect key="frame" x="0" y="23" width="353" height="160"/>
+    <color key="backgroundColor" name="FormPink"/>
+    <constraints>
+        <constraint firstAttribute="height" constant="160" id="NOT-ht-001"/>
+    </constraints>
+    <color key="textColor" name="TitleDark"/>
+    <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+</textView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 / 500" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CNT-lb-001" userLabel="Counter Label">
+    <rect key="frame" x="0" y="191" width="353" height="15"/>
+    <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="12"/>
+    <color key="textColor" name="TextGray"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
 </subviews>
         </stackView>
     </subviews>
@@ -270,6 +297,8 @@
 <outletCollection property="categoryButtons" destination="CAT-bt-003" collectionClass="NSMutableArray" id="CAT-oc-003"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-004" collectionClass="NSMutableArray" id="CAT-oc-004"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-005" collectionClass="NSMutableArray" id="CAT-oc-005"/>
+<outlet property="noteTextView" destination="NOT-tv-001" id="NOT-ol-001"/>
+<outlet property="counterLabel" destination="CNT-lb-001" id="CNT-ol-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EMV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
