@@ -11,6 +11,7 @@ class EditMemoryViewController: UIViewController {
 
 // Outlets
     @IBOutlet private weak var photosStackView: UIStackView!
+    @IBOutlet private weak var addPhotoButton: UIButton!
     @IBOutlet private weak var titleTextField: UITextField!
     @IBOutlet private weak var datePicker: UIDatePicker!
     @IBOutlet private var categoryButtons: [UIButton]!
@@ -50,7 +51,7 @@ class EditMemoryViewController: UIViewController {
         updateSaveButton()
     }
 
-    /// Adds a small rounded picture after the "+" button for every photo of the memory.
+    /// Adds a small rounded picture for every photo of the memory, the "+" stays last.
     private func showPhotos(_ photoNames: [String]) {
         for name in photoNames {
             let imageView = UIImageView(image: UIImage(named: name))
@@ -58,7 +59,8 @@ class EditMemoryViewController: UIViewController {
             imageView.clipsToBounds = true
             imageView.layer.cornerRadius = 12
             imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
-            photosStackView.addArrangedSubview(imageView)
+            let plusIndex = photosStackView.arrangedSubviews.count - 1
+            photosStackView.insertArrangedSubview(imageView, at: plusIndex)
         }
     }
 
@@ -101,7 +103,7 @@ class EditMemoryViewController: UIViewController {
         styleField(noteTextView)
         noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
 
-        photosStackView.arrangedSubviews.first?.layer.cornerRadius = 12
+        addDashedBorder(to: addPhotoButton)
         saveButton.setTitleColor(Theme.textGray, for: .disabled)
 
         for button in categoryButtons {
@@ -117,6 +119,18 @@ class EditMemoryViewController: UIViewController {
         field.layer.cornerRadius = 12
         field.layer.borderWidth = 1
         field.layer.borderColor = Theme.fieldBorder.cgColor
+    }
+
+    /// The "+" tile in Figma has a dashed border. layer.borderWidth can't be dashed, so we draw it.
+    private func addDashedBorder(to view: UIView) {
+        let border = CAShapeLayer()
+        let frame = CGRect(x: 0.5, y: 0.5, width: 71, height: 71)
+        border.path = UIBezierPath(roundedRect: frame, cornerRadius: 12).cgPath
+        border.strokeColor = Theme.textGray.withAlphaComponent(0.5).cgColor
+        border.fillColor = UIColor.clear.cgColor
+        border.lineWidth = 1
+        border.lineDashPattern = [4, 4]
+        view.layer.addSublayer(border)
     }
 
     /// Space on the left so the text doesn't stick to the border.

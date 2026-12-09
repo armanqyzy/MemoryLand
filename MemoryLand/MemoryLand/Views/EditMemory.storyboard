@@ -76,8 +76,8 @@
     <subviews>
         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ADD-bt-001" userLabel="Add Photo Button">
             <rect key="frame" x="0" y="0" width="72" height="72"/>
-            <color key="backgroundColor" name="FormPink"/>
-            <color key="tintColor" name="Navy"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <color key="tintColor" name="TextGray"/>
             <constraints>
                 <constraint firstAttribute="width" constant="72" id="ADD-wd-001"/>
             </constraints>
@@ -289,6 +289,7 @@
                     <connections>
 <outlet property="saveButton" destination="SAV-bt-001" id="SAV-ol-001"/>
 <outlet property="photosStackView" destination="PHO-st-001" id="PHO-ol-001"/>
+<outlet property="addPhotoButton" destination="ADD-bt-001" id="ADD-ol-001"/>
 <outlet property="titleTextField" destination="TTL-tf-001" id="TTL-ol-001"/>
 <outlet property="datePicker" destination="DAT-dp-001" id="DAT-ol-001"/>
 <outletCollection property="categoryButtons" destination="CAT-bt-000" collectionClass="NSMutableArray" id="CAT-oc-000"/>
