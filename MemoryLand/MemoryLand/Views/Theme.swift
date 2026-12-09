@@ -18,6 +18,7 @@ enum Theme {
     static let titleDark = UIColor(named: "TitleDark") ?? .black
     static let favoritesRed = UIColor(named: "FavoritesRed") ?? .systemRed
     static let lavender = UIColor(named: "Lavender") ?? .systemGray5
+    static let fieldBorder = UIColor(red: 0.91, green: 0.84, blue: 0.84, alpha: 1)
 
 //fonts
     static func text(_ size: CGFloat, weight: String = "Regular") -> UIFont {

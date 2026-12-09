@@ -62,7 +62,7 @@ class EditMemoryViewController: UIViewController {
         }
     }
 
-    /// Selected categories are filled with navy, the rest stay white with a navy border.
+    /// Selected categories are filled with navy, the rest are white like in Figma.
     private func updateCategoryButtons() {
         for button in categoryButtons {
             guard button.tag < Category.allCases.count else { continue }
@@ -71,9 +71,11 @@ class EditMemoryViewController: UIViewController {
             if selectedCategories.contains(category) {
                 button.backgroundColor = Theme.navy
                 button.setTitleColor(.white, for: .normal)
+                button.layer.borderColor = Theme.navy.cgColor
             } else {
                 button.backgroundColor = .white
-                button.setTitleColor(Theme.navy, for: .normal)
+                button.setTitleColor(Theme.titleDark, for: .normal)
+                button.layer.borderColor = Theme.fieldBorder.cgColor
             }
         }
     }
@@ -93,11 +95,10 @@ class EditMemoryViewController: UIViewController {
 
 // Styling
     private func setUpStyle() {
-        titleTextField.layer.cornerRadius = 12
-        titleTextField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 14, height: 48))
-        titleTextField.leftViewMode = .always
+        styleField(titleTextField)
+        addPadding(to: titleTextField)
 
-        noteTextView.layer.cornerRadius = 12
+        styleField(noteTextView)
         noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
 
         photosStackView.arrangedSubviews.first?.layer.cornerRadius = 12
@@ -106,10 +107,22 @@ class EditMemoryViewController: UIViewController {
         for button in categoryButtons {
             button.layer.cornerRadius = 18
             button.layer.borderWidth = 1
-            button.layer.borderColor = Theme.navy.cgColor
             guard button.tag < Category.allCases.count else { continue }
             button.setTitle(Category.allCases[button.tag].rawValue, for: .normal)
         }
+    }
+
+    /// White rounded box with a thin border, like the fields in Figma.
+    private func styleField(_ field: UIView) {
+        field.layer.cornerRadius = 12
+        field.layer.borderWidth = 1
+        field.layer.borderColor = Theme.fieldBorder.cgColor
+    }
+
+    /// Space on the left so the text doesn't stick to the border.
+    private func addPadding(to textField: UITextField) {
+        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 48))
+        textField.leftViewMode = .always
     }
 
 // Actions
