@@ -2,7 +2,7 @@
 //  MapViewController.swift
 //  MemoryLand
 //
-//  Displays each friend's saved places as numbered map pins.
+//  Created by Anara Arman on 06.12.2026.
 //
 
 import MapKit

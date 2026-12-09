@@ -2,7 +2,7 @@
 //  NumberedMapAnnotationView.swift
 //  MemoryLand
 //
-//  Rust-colored numbered marker used by the Map screen.
+//  Created by Louay Ziani on 09.12.2026.
 //
 
 import MapKit

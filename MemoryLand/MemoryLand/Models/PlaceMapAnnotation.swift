@@ -2,7 +2,7 @@
 //  PlaceMapAnnotation.swift
 //  MemoryLand
 //
-//  Represents one saved place on the friends map.
+//  Created by Louay Ziani on 09.12.2026.
 //
 
 import MapKit
