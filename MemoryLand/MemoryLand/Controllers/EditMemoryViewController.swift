@@ -30,6 +30,7 @@ class EditMemoryViewController: UIViewController {
 // Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        setUpStyle()
         showMemory()
     }
 
@@ -53,6 +54,26 @@ class EditMemoryViewController: UIViewController {
             imageView.layer.cornerRadius = 12
             imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
             photosStackView.addArrangedSubview(imageView)
+        }
+    }
+
+// Styling
+    private func setUpStyle() {
+        titleTextField.layer.cornerRadius = 12
+        titleTextField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 14, height: 48))
+        titleTextField.leftViewMode = .always
+
+        noteTextView.layer.cornerRadius = 12
+        noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
+
+        photosStackView.arrangedSubviews.first?.layer.cornerRadius = 12
+
+        for button in categoryButtons {
+            button.layer.cornerRadius = 18
+            button.layer.borderWidth = 1
+            button.layer.borderColor = Theme.navy.cgColor
+            guard button.tag < Category.allCases.count else { continue }
+            button.setTitle(Category.allCases[button.tag].rawValue, for: .normal)
         }
     }
 
