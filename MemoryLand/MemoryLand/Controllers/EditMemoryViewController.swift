@@ -30,6 +30,7 @@ class EditMemoryViewController: UIViewController {
 // Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        noteTextView.delegate = self
         setUpStyle()
         showMemory()
     }
@@ -44,6 +45,7 @@ class EditMemoryViewController: UIViewController {
         selectedCategories = memory.categories
         showPhotos(memory.photoNames)
         updateCategoryButtons()
+        updateCounter()
     }
 
     /// Adds a small rounded picture after the "+" button for every photo of the memory.
@@ -72,6 +74,13 @@ class EditMemoryViewController: UIViewController {
                 button.setTitleColor(Theme.navy, for: .normal)
             }
         }
+    }
+
+    /// Shows "68 / 500" under the story and turns red when the limit is reached.
+    private func updateCounter() {
+        let count = (noteTextView.text ?? "").count
+        counterLabel.text = "\(count) / \(maxNoteLength)"
+        counterLabel.textColor = count >= maxNoteLength ? Theme.rust : Theme.textGray
     }
 
 // Styling
@@ -118,5 +127,21 @@ class EditMemoryViewController: UIViewController {
     }
 
     @IBAction private func titleChanged(_ sender: UITextField) {
+    }
+}
+
+// Story text view
+extension EditMemoryViewController: UITextViewDelegate {
+
+    func textViewDidChange(_ textView: UITextView) {
+        updateCounter()
+    }
+
+    /// Called before the text changes: we don't let the story grow past 500 characters.
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let currentText = textView.text ?? ""
+        guard let stringRange = Range(range, in: currentText) else { return false }
+        let newText = currentText.replacingCharacters(in: stringRange, with: text)
+        return newText.count <= maxNoteLength
     }
 }
