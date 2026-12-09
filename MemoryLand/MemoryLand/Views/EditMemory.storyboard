@@ -60,8 +60,40 @@
     <rect key="frame" x="0" y="117" width="393" height="735"/>
     <subviews>
         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="FRM-st-001" userLabel="Form Stack">
-            <rect key="frame" x="20" y="8" width="353" height="0"/>
-
+            <rect key="frame" x="20" y="8" width="353" height="119"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="PHS-st-001" userLabel="Photos Section">
+    <rect key="frame" x="0" y="0" width="353" height="95"/>
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PHOTOS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHS-lb-001">
+    <rect key="frame" x="0" y="0" width="60" height="15"/>
+    <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+    <color key="textColor" name="TextGray"/>
+    <nil key="highlightedColor"/>
+</label>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="PHO-st-001" userLabel="Photos Stack View">
+    <rect key="frame" x="0" y="23" width="72" height="72"/>
+    <subviews>
+        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ADD-bt-001" userLabel="Add Photo Button">
+            <rect key="frame" x="0" y="0" width="72" height="72"/>
+            <color key="backgroundColor" name="FormPink"/>
+            <color key="tintColor" name="Navy"/>
+            <constraints>
+                <constraint firstAttribute="width" constant="72" id="ADD-wd-001"/>
+            </constraints>
+            <state key="normal" image="plus" catalog="system"/>
+            <connections>
+                <action selector="addPhotoTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="ADD-ac-001"/>
+            </connections>
+        </button>
+    </subviews>
+    <constraints>
+        <constraint firstAttribute="height" constant="72" id="PHO-ht-001"/>
+    </constraints>
+</stackView>
+    </subviews>
+</stackView>
+</subviews>
         </stackView>
     </subviews>
     <constraints>
@@ -92,6 +124,7 @@
                     </view>
                     <connections>
 <outlet property="saveButton" destination="SAV-bt-001" id="SAV-ol-001"/>
+<outlet property="photosStackView" destination="PHO-st-001" id="PHO-ol-001"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EMV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -100,7 +133,7 @@
         </scene>
     </scenes>
     <resources>
-        
+        <image name="plus" catalog="system" width="128" height="119"/>
         <namedColor name="FormPink">
             <color red="1" green="0.87058823529411766" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
