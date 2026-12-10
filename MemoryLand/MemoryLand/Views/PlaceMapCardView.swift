@@ -2,6 +2,8 @@
 //  PlaceMapCardView.swift
 //  MemoryLand
 //
+//  Created by Louay Ziani on 10.12.2026.
+//
 //  A compact preview card displayed after selecting a numbered map pin.
 //
 

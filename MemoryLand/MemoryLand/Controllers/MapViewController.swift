@@ -20,7 +20,7 @@ class MapViewController: UIViewController {
     private let friends = SampleData.friends
     private var currentFriend: Friend = SampleData.anara
     private var selectedPlace: Place?
-    private var placeCardView: PlaceMapCardView!
+    private let placeCardView = PlaceMapCardView()
 
     /// The middle of the USA, zoomed out so all the states fit on screen.
     private let usaRegion = MKCoordinateRegion(
@@ -67,18 +67,16 @@ class MapViewController: UIViewController {
     // MARK: - Place card
 
     private func setUpPlaceCard() {
-        let card = PlaceMapCardView()
-        card.isHidden = true
-        card.onOpen = { [weak self] in
+        placeCardView.isHidden = true
+        placeCardView.onOpen = { [weak self] in
             self?.openSelectedPlace()
         }
-        view.addSubview(card)
+        view.addSubview(placeCardView)
         NSLayoutConstraint.activate([
-            card.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
-            card.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-            card.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14)
+            placeCardView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            placeCardView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            placeCardView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14)
         ])
-        placeCardView = card
     }
 
     private func showCard(for place: Place) {
