@@ -32,6 +32,8 @@ class EditMemoryViewController: UIViewController {
     /// Opens instead of the keyboard when the date field is tapped.
     private let datePicker = UIDatePicker()
     private var selectedCategories: [Category] = []
+    /// Photos of the memory, including the ones picked in this form.
+    private var photoNames: [String] = []
 
 // Lifecycle
     override func viewDidLoad() {
@@ -52,7 +54,10 @@ class EditMemoryViewController: UIViewController {
         showDate()
         noteTextView.text = memory.note
         selectedCategories = memory.categories
-        showPhotos(memory.photoNames)
+
+        photoNames = memory.photoNames
+        showPhotos(photoNames)
+
         updateCategoryButtons()
         updateCounter()
         updateSaveButton()
@@ -65,19 +70,25 @@ class EditMemoryViewController: UIViewController {
         dateTextField.text = formatter.string(from: datePicker.date)
     }
 
-    /// Adds a small rounded picture for every photo of the memory, the "+" stays last.
+    /// Adds a small rounded picture for every photo of the memory.
     private func showPhotos(_ photoNames: [String]) {
         for name in photoNames {
-            let imageView = UIImageView(image: UIImage(named: name))
-            imageView.contentMode = .scaleAspectFill
-            imageView.clipsToBounds = true
-            imageView.layer.cornerRadius = 12
-            imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
-            let plusIndex = photosStackView.arrangedSubviews.count - 1
-            photosStackView.insertArrangedSubview(imageView, at: plusIndex)
+            addPhotoView(named: name)
         }
     }
 
+    /// Adds one picture to the photos row, the "+" always stays last.
+    private func addPhotoView(named name: String) {
+        let imageView = UIImageView(image: PhotoStore.image(named: name))
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+        imageView.layer.cornerRadius = 12
+        imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
+        let plusIndex = photosStackView.arrangedSubviews.count - 1
+        photosStackView.insertArrangedSubview(imageView, at: plusIndex)
+    }
+    
+    
     /// Selected categories are filled with navy, the rest are white like in Figma.
     private func updateCategoryButtons() {
         for button in categoryButtons {
@@ -185,7 +196,7 @@ class EditMemoryViewController: UIViewController {
             note: noteTextView.text ?? "",
             date: datePicker.date,
             categories: selectedCategories,
-            photoNames: memory?.photoNames ?? []
+            photoNames: photoNames
         )
         delegate?.didSaveMemory(newMemory)
         dismiss(animated: true)
@@ -200,9 +211,12 @@ class EditMemoryViewController: UIViewController {
     }
 
     @IBAction private func addPhotoTapped(_ sender: UIButton) {
-        // picking photos from the gallery is a separate task
+        let picker = UIImagePickerController()
+        picker.sourceType = .photoLibrary
+        picker.delegate = self
+        present(picker, animated: true)
     }
-
+    
     @IBAction private func categoryTapped(_ sender: UIButton) {
         guard sender.tag < Category.allCases.count else { return }
         let category = Category.allCases[sender.tag]
@@ -242,5 +256,23 @@ extension EditMemoryViewController: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
+    }
+}
+
+// Photo picker
+extension EditMemoryViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+
+    /// The user picked a photo: save it as a file and show it in the row.
+    func imagePickerController(_ picker: UIImagePickerController,
+                               didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+        picker.dismiss(animated: true)
+        guard let image = info[.originalImage] as? UIImage,
+              let name = PhotoStore.save(image) else { return }
+        photoNames.append(name)
+        addPhotoView(named: name)
+    }
+
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
     }
 }

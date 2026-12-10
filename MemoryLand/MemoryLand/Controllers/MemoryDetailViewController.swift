@@ -92,7 +92,7 @@ class MemoryDetailViewController: UIViewController {
             photoCounterLabel.isHidden = true
             return
         }
-        photoImageView.image = UIImage(named: photoNames[photoIndex])
+        photoImageView.image = PhotoStore.image(named: photoNames[photoIndex])
         photoCounterLabel.text = "\(photoIndex + 1)/\(photoNames.count)"
         photoCounterLabel.isHidden = photoNames.count < 2
     }
