@@ -92,6 +92,13 @@ class PlacesListViewController: UIViewController {
         FavoritesStore.shared.toggle(place)
         applyFilters()
     }
+  
+    /// Puts the edited place in place of the old one, found by its id.
+    private func replacePlace(_ changedPlace: Place) {
+        guard let index = friend.places.firstIndex(where: { $0.id == changedPlace.id }) else { return }
+        friend.places[index] = changedPlace
+        applyFilters()
+    }
 
     // MARK: - Rendering
 
@@ -285,6 +292,9 @@ extension PlacesListViewController: UITableViewDelegate {
         }
         detailVC.place = place
         detailVC.friendName = friend.name
+        detailVC.onPlaceChanged = { [weak self] changedPlace in
+            self?.replacePlace(changedPlace)
+        }
         navigationController?.pushViewController(detailVC, animated: true)
     }
 }

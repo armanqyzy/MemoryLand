@@ -24,6 +24,9 @@ class MemoryDetailViewController: UIViewController {
 
 // Data
     var place: Place?
+    /// Called when the place changes here, so the list can update too.
+    var onPlaceChanged: ((Place) -> Void)?
+    
     var friendName = "Anara"
 
     private var photoIndex = 0
@@ -79,6 +82,9 @@ class MemoryDetailViewController: UIViewController {
         place?.memories[0] = newMemory
         photoIndex = 0
         showPlace()
+        if let place = place {
+            onPlaceChanged?(place)
+        }
     }
 
     private func showPhoto() {
