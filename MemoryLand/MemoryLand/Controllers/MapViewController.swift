@@ -10,12 +10,17 @@ import UIKit
 
 class MapViewController: UIViewController {
 
-// Outlets
+    // MARK: - Outlets
+
     @IBOutlet private weak var mapView: MKMapView!
     @IBOutlet private weak var friendSegmentedControl: UISegmentedControl!
 
-// Data
+    // MARK: - Data
+
     private let friends = SampleData.friends
+    private var currentFriend: Friend = SampleData.anara
+    private var selectedPlace: Place?
+    private var placeCardView: PlaceMapCardView!
 
     /// The middle of the USA, zoomed out so all the states fit on screen.
     private let usaRegion = MKCoordinateRegion(
@@ -23,7 +28,8 @@ class MapViewController: UIViewController {
         span: MKCoordinateSpan(latitudeDelta: 27, longitudeDelta: 58)
     )
 
-// Lifecycle
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         mapView.delegate = self
@@ -32,28 +38,95 @@ class MapViewController: UIViewController {
         mapView.setRegion(usaRegion, animated: false)
 
         setUpStyle()
+        setUpPlaceCard()
+
         if let firstFriend = friends.first {
+            currentFriend = firstFriend
             showPlaces(of: firstFriend)
         }
     }
 
-// Showing pins
+    // MARK: - Map pins
+
     /// Removes the old pins and puts one numbered pin on every place of the friend.
     private func showPlaces(of friend: Friend) {
+        currentFriend = friend
+        selectedPlace = nil
+        placeCardView.isHidden = true
+        mapView.deselectAnnotation(mapView.selectedAnnotations.first, animated: false)
         mapView.removeAnnotations(mapView.annotations)
 
-        // newest first, like the places list, so pin 1 is the first row there
+        // Newest first, matching the places list order.
         let places = friend.places.sorted { $0.visitDate > $1.visitDate }
-        var number = 1
-        for place in places {
-            let pin = PlaceMapAnnotation(place: place, number: number)
-            mapView.addAnnotation(pin)
-            number += 1
+        for (index, place) in places.enumerated() {
+            mapView.addAnnotation(PlaceMapAnnotation(place: place, number: index + 1))
         }
         mapView.setRegion(usaRegion, animated: true)
     }
 
-// Styling
+    // MARK: - Place card
+
+    private func setUpPlaceCard() {
+        let card = PlaceMapCardView()
+        card.isHidden = true
+        card.onOpen = { [weak self] in
+            self?.openSelectedPlace()
+        }
+        view.addSubview(card)
+        NSLayoutConstraint.activate([
+            card.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            card.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            card.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14)
+        ])
+        placeCardView = card
+    }
+
+    private func showCard(for place: Place) {
+        selectedPlace = place
+        placeCardView.configure(with: place)
+        placeCardView.isHidden = false
+        view.bringSubviewToFront(placeCardView)
+    }
+
+    private func hideCard() {
+        selectedPlace = nil
+        placeCardView.isHidden = true
+    }
+
+    // MARK: - Navigation
+
+    private func openSelectedPlace() {
+        guard let place = selectedPlace,
+              let detailVC = UIStoryboard(name: "MemoryDetail", bundle: nil)
+                .instantiateViewController(withIdentifier: "MemoryDetailViewController") as? MemoryDetailViewController else {
+            return
+        }
+
+        detailVC.place = place
+        detailVC.friendName = currentFriend.name
+        detailVC.onPlaceChanged = { [weak self] updatedPlace in
+            guard let self = self,
+                  let index = self.currentFriend.places.firstIndex(where: { $0.id == updatedPlace.id }) else { return }
+            self.currentFriend.places[index] = updatedPlace
+            self.showCard(for: updatedPlace)
+        }
+        navigationController?.pushViewController(detailVC, animated: true)
+    }
+
+    @objc private func listTapped() {
+        let storyboard = UIStoryboard(name: "Places", bundle: nil)
+        guard let placesVC = storyboard.instantiateViewController(
+            withIdentifier: "PlacesListViewController"
+        ) as? PlacesListViewController else {
+            assertionFailure("PlacesListViewController storyboard scene is missing its identifier.")
+            return
+        }
+        placesVC.friend = currentFriend
+        navigationController?.pushViewController(placesVC, animated: true)
+    }
+
+    // MARK: - Styling
+
     private func setUpStyle() {
         title = "Map"
 
@@ -65,14 +138,28 @@ class MapViewController: UIViewController {
         navigationItem.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.tintColor = .white
 
+        let listButton = UIBarButtonItem(
+            title: "List",
+            style: .plain,
+            target: self,
+            action: #selector(listTapped)
+        )
+        listButton.tintColor = .white
+        navigationItem.rightBarButtonItem = listButton
+
         let font = Theme.text(14, weight: "Medium")
         friendSegmentedControl.backgroundColor = Theme.rust
         friendSegmentedControl.selectedSegmentTintColor = .white
-        friendSegmentedControl.setTitleTextAttributes([.foregroundColor: UIColor.white, .font: font], for: .normal)
-        friendSegmentedControl.setTitleTextAttributes([.foregroundColor: Theme.titleDark, .font: font], for: .selected)
+        friendSegmentedControl.setTitleTextAttributes(
+            [.foregroundColor: UIColor.white, .font: font], for: .normal
+        )
+        friendSegmentedControl.setTitleTextAttributes(
+            [.foregroundColor: Theme.titleDark, .font: font], for: .selected
+        )
     }
 
-// Actions
+    // MARK: - Actions
+
     /// Segment 0 is Anara, segment 1 is Louay (same order as SampleData.friends).
     @IBAction private func friendChanged(_ sender: UISegmentedControl) {
         let index = sender.selectedSegmentIndex
@@ -81,10 +168,10 @@ class MapViewController: UIViewController {
     }
 }
 
-// Map view
+// MARK: - MKMapViewDelegate
+
 extension MapViewController: MKMapViewDelegate {
 
-    /// Gives every place our own pin instead of the default red one.
     func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
         guard annotation is PlaceMapAnnotation else { return nil }
 
@@ -94,5 +181,17 @@ extension MapViewController: MKMapViewDelegate {
             return pinView
         }
         return NumberedMapAnnotationView(annotation: annotation, reuseIdentifier: identifier)
+    }
+
+    func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+        guard let annotation = view.annotation as? PlaceMapAnnotation else { return }
+        showCard(for: annotation.place)
+    }
+
+    func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
+        // MapKit deselects the previous pin before selecting another one.
+        // Keep the card visible if another place is already selected.
+        guard mapView.selectedAnnotations.isEmpty else { return }
+        hideCard()
     }
 }
