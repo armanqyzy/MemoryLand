@@ -28,7 +28,7 @@
         <!--Places List View Controller-->
         <scene sceneID="pqF-lx-72Y">
             <objects>
-                <viewController id="CsX-Rp-JG2" customClass="PlacesListViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="PlacesListViewController" id="CsX-Rp-JG2" customClass="PlacesListViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Tr8-hz-UjE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
