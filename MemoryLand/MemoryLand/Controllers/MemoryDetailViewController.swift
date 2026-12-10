@@ -132,9 +132,7 @@ class MemoryDetailViewController: UIViewController {
             return
         }
         editVC.memory = memory
-        editVC.onSave = { [weak self] newMemory in
-            self?.updateMemory(newMemory)
-        }
+        editVC.delegate = self
         present(editVC, animated: true)
     }
 
@@ -166,8 +164,14 @@ class MemoryDetailViewController: UIViewController {
         showPhoto()
     }
 }
+    extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
 
-    /*
+        func didSaveMemory(_ memory: Memory) {
+            updateMemory(memory)
+        }
+    }
+    
+/*
     // MARK: - Navigation
 
     // In a storyboard-based application, you will often want to do a little preparation before navigation

@@ -7,6 +7,9 @@
 
 import UIKit
 
+protocol EditMemoryViewControllerDelegate: AnyObject {
+    func didSaveMemory(_ memory: Memory)
+}
 class EditMemoryViewController: UIViewController {
 
 // Outlets
@@ -22,9 +25,9 @@ class EditMemoryViewController: UIViewController {
 // Data
     /// The memory we are editing. Set by the screen that opens this form.
     var memory: Memory?
-    /// Called with the edited memory when the user taps Save.
-    var onSave: ((Memory) -> Void)?
-
+    /// screen that opened the form, and it gets the edited memory on save
+    weak var delegate: EditMemoryViewControllerDelegate?
+    
     private let maxNoteLength = 500
     /// Opens instead of the keyboard when the date field is tapped.
     private let datePicker = UIDatePicker()
@@ -184,7 +187,7 @@ class EditMemoryViewController: UIViewController {
             categories: selectedCategories,
             photoNames: memory?.photoNames ?? []
         )
-        onSave?(newMemory)
+        delegate?.didSaveMemory(newMemory)
         dismiss(animated: true)
     }
 
