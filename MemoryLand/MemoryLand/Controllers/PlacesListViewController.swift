@@ -31,8 +31,7 @@ class PlacesListViewController: UIViewController {
     var friend: Friend = SampleData.anara
 
     private var visiblePlaces: [Place] = []
-    private var sortOrder: SortOrder = .newest
-    private var showsFavoritesOnly = false
+    private var filterOptions = PlaceFilterOptions()
 
     private var screenState: ScreenState = .loading {
         didSet { render() }
@@ -69,23 +68,8 @@ class PlacesListViewController: UIViewController {
     }
 
     private func applyFilters() {
-        var places = friend.places
-
-        if showsFavoritesOnly {
-            places = places.filter { FavoritesStore.shared.isFavorite($0) }
-        }
-
-        switch sortOrder {
-        case .newest:
-            places.sort { $0.visitDate > $1.visitDate }
-        case .aToZ:
-            places.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-        case .mostMemories:
-            places.sort { $0.memories.count > $1.memories.count }
-        }
-
-        visiblePlaces = places
-        screenState = places.isEmpty ? .empty : .loaded
+        visiblePlaces = PlaceFiltering.apply(options: filterOptions, to: friend.places)
+        screenState = visiblePlaces.isEmpty ? .empty : .loaded
     }
 
     private func toggleFavorite(_ place: Place) {
@@ -115,22 +99,15 @@ class PlacesListViewController: UIViewController {
         case .loaded:
             showsList = true
             controlsEnabled = true
-            let count = friend.places.count
-            subtitleLabel.text = "\(count) \(count == 1 ? "place" : "places") · descriptions from Wikipedia"
+            let count = visiblePlaces.count
+            subtitleLabel.text = "Showing \(count) of \(friend.places.count) places"
         case .empty:
             controlsEnabled = true
-            subtitleLabel.text = "\(friend.places.count) places · descriptions from Wikipedia"
-            if showsFavoritesOnly {
-                showStateMessage(icon: "heart",
-                                 title: "No favorites yet",
-                                 message: "Tap the heart on a place you loved, and it will show up here.",
-                                 canRetry: false)
-            } else {
-                showStateMessage(icon: "mappin.slash",
-                                 title: "No places yet",
-                                 message: "Places with memories will show up here.",
-                                 canRetry: false)
-            }
+            subtitleLabel.text = "No places match your filters"
+            showStateMessage(icon: "line.3.horizontal.decrease.circle",
+                             title: "No matching places",
+                             message: "Try changing or resetting your filters.",
+                             canRetry: false)
         case .error:
             subtitleLabel.text = "Couldn't reach Wikipedia"
             showStateMessage(icon: "wifi.slash",
@@ -222,21 +199,22 @@ class PlacesListViewController: UIViewController {
     // MARK: - Actions
 
     @IBAction private func segmentChanged(_ sender: UISegmentedControl) {
-        showsFavoritesOnly = (sender.selectedSegmentIndex == 1)
+        filterOptions.favoritesOnly = (sender.selectedSegmentIndex == 1)
         applyFilters()
     }
 
     @IBAction private func filterTapped(_ sender: UIBarButtonItem) {
-        let sheet = UIAlertController(title: "Sort by", message: nil, preferredStyle: .actionSheet)
-        for order in SortOrder.allCases {
-            sheet.addAction(UIAlertAction(title: order.rawValue, style: .default) { [weak self] _ in
-                self?.sortOrder = order
-                self?.applyFilters()
-            })
+        let filterController = FilterSortViewController(
+            options: filterOptions,
+            availablePlaceCount: friend.places.count
+        )
+        filterController.onApply = { [weak self] selectedOptions in
+            guard let self = self else { return }
+            self.filterOptions = selectedOptions
+            self.segmentedControl.selectedSegmentIndex = selectedOptions.favoritesOnly ? 1 : 0
+            self.applyFilters()
         }
-        sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        sheet.popoverPresentationController?.barButtonItem = sender
-        present(sheet, animated: true)
+        present(filterController, animated: true)
     }
 
     @IBAction private func retryTapped() {
