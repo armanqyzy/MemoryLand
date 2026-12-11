@@ -255,7 +255,7 @@ enum SampleData {
                         note: "Half the evening went into fixing ties and taking photos before we even left.",
                         date: date(2023, 4, 21),
                         categories: [.people],
-                        photoNames: ["hhs-prom-4"]
+                        photoNames: ["hhs-prom-4", "hhs-prom-5"]
                     )
                 ]
             ),
@@ -274,7 +274,8 @@ enum SampleData {
                         note: "The emotional dusk of my fun-filled school year. I am gonna miss my classmates and of course my favorite teachers!!! 10 year reunion in 2033 : WE WILL BE THERE!!!",
                         date: date(2023, 5, 12),
                         categories: [.education, .people],
-                        photoNames: ["graduation-1", "graduation-2", "graduation-3"]
+                        photoNames: ["graduation-1", "graduation-2", "graduation-3", "graduation-4",
+                                     "graduation-5", "graduation-6", "graduation-7"]
                     )
                 ]
             ),
@@ -293,7 +294,7 @@ enum SampleData {
                         note: "Spent the whole afternoon inside and still did not see half of it.",
                         date: date(2023, 2, 17),
                         categories: [.education, .people],
-                        photoNames: ["smithsonian-1"]
+                        photoNames: ["smithsonian-1", "smithsonian-2", "smithsonian-3", "smithsonian-4"]
                     ),
                     Memory(
                         title: "YES group in DC",
