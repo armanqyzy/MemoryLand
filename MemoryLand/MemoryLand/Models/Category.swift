@@ -8,7 +8,7 @@
 import Foundation
 
 /// Tags a memory can have. Raw value is the title shown on the chips in the UI.
-enum Category: String, CaseIterable {
+enum Category: String, CaseIterable, Hashable {
     case nature = "Nature"
     case city = "City"
     case food = "Food"
