@@ -2,47 +2,46 @@
 //  FilterSortViewController.swift
 //  MemoryLand
 //
-//  A configurable sheet for filtering and sorting saved places.
+//  Created by Louay Ziani on 11.12.2026.
+//
+//  Sheet for filtering and sorting saved places. The layout lives in FilterSort.storyboard,
+//  this class only sets the styles and works with PlaceFilterOptions.
 //
 
 import UIKit
 
-final class FilterSortViewController: UIViewController {
+class FilterSortViewController: UIViewController {
 
-    // The parent receives the complete selection only when the user taps Apply.
+    @IBOutlet private weak var headingLabel: UILabel!
+    @IBOutlet private var sectionLabels: [UILabel]!
+    @IBOutlet private weak var sortControl: UISegmentedControl!
+    /// Six chips. Each button's tag is the index of its category in Category.allCases.
+    @IBOutlet private var categoryButtons: [UIButton]!
+    @IBOutlet private weak var stateField: UITextField!
+    @IBOutlet private weak var favoritesLabel: UILabel!
+    @IBOutlet private weak var favoritesSwitch: UISwitch!
+    @IBOutlet private weak var countLabel: UILabel!
+    @IBOutlet private weak var countStepper: UIStepper!
+    @IBOutlet private weak var resetButton: UIButton!
+    @IBOutlet private weak var applyButton: UIButton!
+
+    /// The parent receives the complete selection only when the user taps Apply.
     var onApply: ((PlaceFilterOptions) -> Void)?
 
-    private var options: PlaceFilterOptions
-    private let availablePlaceCount: Int
-    private var categoryButtons: [Category: UIButton] = [:]
+    /// Set by the places list before the sheet is shown.
+    var options = PlaceFilterOptions()
+    var availablePlaceCount = 1
 
-    private let sortControl = UISegmentedControl(items: SortOrder.allCases.map(\.rawValue))
-    private let stateField = UITextField()
-    private let favoritesSwitch = UISwitch()
-    private let countStepper = UIStepper()
-    private let countLabel = UILabel()
-
-    init(options: PlaceFilterOptions, availablePlaceCount: Int) {
-        self.options = options
-        self.availablePlaceCount = max(1, availablePlaceCount)
-        super.init(nibName: nil, bundle: nil)
-        modalPresentationStyle = .pageSheet
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
+    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configureSheet()
-        buildInterface()
-        updateCountLabel()
-        updateCategoryButtons()
+        setUpStyle()
+        showOptions()
     }
 
     private func configureSheet() {
-        view.backgroundColor = UIColor.systemBackground
         if let sheet = sheetPresentationController {
             sheet.detents = [.medium(), .large()]
             sheet.prefersGrabberVisible = true
@@ -50,152 +49,103 @@ final class FilterSortViewController: UIViewController {
         }
     }
 
-    private func buildInterface() {
-        let scrollView = UIScrollView()
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(scrollView)
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
+    /// Puts the current options into the controls.
+    private func showOptions() {
+        let maxCount = max(1, availablePlaceCount)
 
-        let content = UIStackView()
-        content.axis = .vertical
-        content.spacing = 18
-        content.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.addSubview(content)
-        NSLayoutConstraint.activate([
-            content.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 22),
-            content.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 22),
-            content.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -22),
-            content.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -24)
-        ])
-
-        let heading = UILabel()
-        heading.text = "Filter & sort"
-        heading.font = Theme.title(23)
-        heading.textColor = Theme.titleDark
-        content.addArrangedSubview(heading)
-
-        content.addArrangedSubview(sectionTitle("Sort by"))
         sortControl.selectedSegmentIndex = SortOrder.allCases.firstIndex(of: options.sortOrder) ?? 0
+        stateField.text = options.state
+        favoritesSwitch.isOn = options.favoritesOnly
+
+        countStepper.minimumValue = 1
+        countStepper.maximumValue = Double(maxCount)
+        countStepper.stepValue = 1
+        countStepper.value = Double(min(max(1, options.maximumPlaces), maxCount))
+
+        updateCountLabel()
+        updateCategoryButtons()
+    }
+
+    // MARK: - Styling
+
+    private func setUpStyle() {
+        headingLabel.font = Theme.title(23)
+        headingLabel.textColor = Theme.titleDark
+
+        for label in sectionLabels {
+            label.font = Theme.text(14, weight: "SemiBold")
+            label.textColor = Theme.titleDark
+        }
+
         sortControl.selectedSegmentTintColor = Theme.rust
         sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: Theme.titleDark], for: .normal)
         sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: UIColor.white], for: .selected)
-        content.addArrangedSubview(sortControl)
 
-        content.addArrangedSubview(sectionTitle("Category"))
-        let categoryRows = UIStackView()
-        categoryRows.axis = .vertical
-        categoryRows.spacing = 9
-        let categories = Category.allCases
-        for start in stride(from: 0, to: categories.count, by: 3) {
-            let row = UIStackView()
-            row.axis = .horizontal
-            row.spacing = 8
-            row.distribution = .fillEqually
-            for category in categories[start..<min(start + 3, categories.count)] {
-                let button = UIButton(type: .system)
-                button.setTitle(category.rawValue, for: .normal)
-                button.titleLabel?.font = Theme.text(11, weight: "Medium")
-                button.layer.cornerRadius = 15
-                button.layer.borderWidth = 1
-                button.layer.borderColor = Theme.fieldBorder.cgColor
-                button.contentEdgeInsets = UIEdgeInsets(top: 9, left: 8, bottom: 9, right: 8)
-                button.addAction(UIAction { [weak self] _ in
-                    self?.toggleCategory(category)
-                }, for: .touchUpInside)
-                categoryButtons[category] = button
-                row.addArrangedSubview(button)
-            }
-            while row.arrangedSubviews.count < 3 {
-                let spacer = UIView()
-                row.addArrangedSubview(spacer)
-            }
-            categoryRows.addArrangedSubview(row)
-        }
-        content.addArrangedSubview(categoryRows)
-
-        content.addArrangedSubview(sectionTitle("State"))
-        stateField.placeholder = "Enter a state (e.g. Arizona)"
-        stateField.text = options.state
         stateField.font = Theme.text(13)
-        stateField.borderStyle = .roundedRect
-        stateField.autocorrectionType = .no
-        stateField.returnKeyType = .done
-        stateField.clearButtonMode = .whileEditing
-        stateField.heightAnchor.constraint(equalToConstant: 42).isActive = true
-        content.addArrangedSubview(stateField)
 
-        let favoritesRow = UIStackView()
-        favoritesRow.axis = .horizontal
-        favoritesRow.alignment = .center
-        let favoritesLabel = UILabel()
-        favoritesLabel.text = "Favorites only"
         favoritesLabel.font = Theme.text(14, weight: "Medium")
         favoritesLabel.textColor = Theme.titleDark
-        favoritesRow.addArrangedSubview(favoritesLabel)
-        favoritesRow.addArrangedSubview(UIView())
-        favoritesSwitch.isOn = options.favoritesOnly
         favoritesSwitch.onTintColor = Theme.rust
-        favoritesRow.addArrangedSubview(favoritesSwitch)
-        content.addArrangedSubview(favoritesRow)
 
-        let countHeader = UIStackView()
-        countHeader.axis = .horizontal
-        let countTitle = sectionTitle("Show N places")
-        countHeader.addArrangedSubview(countTitle)
-        countHeader.addArrangedSubview(UIView())
         countLabel.font = Theme.text(13, weight: "SemiBold")
         countLabel.textColor = Theme.rust
-        countHeader.addArrangedSubview(countLabel)
-        content.addArrangedSubview(countHeader)
 
-        countStepper.minimumValue = 1
-        countStepper.maximumValue = Double(availablePlaceCount)
-        countStepper.stepValue = 1
-        countStepper.value = Double(min(max(1, options.maximumPlaces), availablePlaceCount))
-        countStepper.addTarget(self, action: #selector(countChanged), for: .valueChanged)
-        content.addArrangedSubview(countStepper)
-
-        let buttons = UIStackView()
-        buttons.axis = .horizontal
-        buttons.spacing = 12
-        buttons.distribution = .fillEqually
-        let resetButton = makeButton(title: "Reset", filled: false)
-        resetButton.addTarget(self, action: #selector(resetTapped), for: .touchUpInside)
-        let applyButton = makeButton(title: "Apply", filled: true)
-        applyButton.addTarget(self, action: #selector(applyTapped), for: .touchUpInside)
-        buttons.addArrangedSubview(resetButton)
-        buttons.addArrangedSubview(applyButton)
-        content.addArrangedSubview(buttons)
+        styleButton(resetButton, title: "Reset", filled: false)
+        styleButton(applyButton, title: "Apply", filled: true)
     }
 
-    private func sectionTitle(_ title: String) -> UILabel {
-        let label = UILabel()
-        label.text = title
-        label.font = Theme.text(14, weight: "SemiBold")
-        label.textColor = Theme.titleDark
-        return label
-    }
-
-    private func makeButton(title: String, filled: Bool) -> UIButton {
-        var configuration = UIButton.Configuration.filled()
-        configuration.title = title
-        configuration.cornerStyle = .capsule
-        configuration.baseBackgroundColor = filled ? Theme.rust : Theme.lavender
-        configuration.baseForegroundColor = filled ? .white : Theme.titleDark
-        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+    private func styleButton(_ button: UIButton, title: String, filled: Bool) {
+        var config = UIButton.Configuration.filled()
+        config.title = title
+        config.cornerStyle = .capsule
+        config.baseBackgroundColor = filled ? Theme.rust : Theme.lavender
+        config.baseForegroundColor = filled ? .white : Theme.titleDark
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming
             outgoing.font = Theme.text(13, weight: "SemiBold")
             return outgoing
         }
-        return UIButton(configuration: configuration)
+        button.configuration = config
     }
 
-    private func toggleCategory(_ category: Category) {
+    /// Selected chips are rust, the others only have a thin border.
+    private func updateCategoryButtons() {
+        let categories = Category.allCases
+
+        for button in categoryButtons {
+            guard button.tag >= 0, button.tag < categories.count else { continue }
+            let category = categories[button.tag]
+            let selected = options.selectedCategories.contains(category)
+
+            var config = UIButton.Configuration.plain()
+            config.title = category.rawValue
+            config.cornerStyle = .capsule
+            config.contentInsets = NSDirectionalEdgeInsets(top: 9, leading: 6, bottom: 9, trailing: 6)
+            config.baseForegroundColor = selected ? .white : Theme.titleDark
+            config.background.backgroundColor = selected ? Theme.rust : .clear
+            config.background.strokeColor = selected ? Theme.rust : Theme.fieldBorder
+            config.background.strokeWidth = 1
+            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+                var outgoing = incoming
+                outgoing.font = Theme.text(11, weight: "Medium")
+                return outgoing
+            }
+            button.configuration = config
+            button.accessibilityValue = selected ? "Selected" : "Not selected"
+        }
+    }
+
+    private func updateCountLabel() {
+        countLabel.text = "\(Int(countStepper.value)) / \(max(1, availablePlaceCount))"
+    }
+
+    // MARK: - Actions
+
+    @IBAction private func categoryTapped(_ sender: UIButton) {
+        let categories = Category.allCases
+        guard sender.tag >= 0, sender.tag < categories.count else { return }
+        let category = categories[sender.tag]
+
         if options.selectedCategories.contains(category) {
             options.selectedCategories.remove(category)
         } else {
@@ -204,42 +154,31 @@ final class FilterSortViewController: UIViewController {
         updateCategoryButtons()
     }
 
-    private func updateCategoryButtons() {
-        for (category, button) in categoryButtons {
-            let selected = options.selectedCategories.contains(category)
-            button.backgroundColor = selected ? Theme.rust : .clear
-            button.setTitleColor(selected ? .white : Theme.titleDark, for: .normal)
-            button.layer.borderColor = (selected ? Theme.rust : Theme.fieldBorder).cgColor
-            button.accessibilityValue = selected ? "Selected" : "Not selected"
-        }
+    /// Return key on the keyboard hides it.
+    @IBAction private func stateFieldReturn(_ sender: UITextField) {
+        sender.resignFirstResponder()
     }
 
-    @objc private func countChanged() {
+    @IBAction private func countChanged(_ sender: UIStepper) {
         updateCountLabel()
     }
 
-    private func updateCountLabel() {
-        let count = Int(countStepper.value)
-        countLabel.text = "\(count) / \(availablePlaceCount)"
-    }
-
-    @objc private func resetTapped() {
+    @IBAction private func resetTapped(_ sender: UIButton) {
         options = PlaceFilterOptions()
-        sortControl.selectedSegmentIndex = 0
-        stateField.text = ""
-        favoritesSwitch.setOn(false, animated: true)
-        countStepper.value = Double(availablePlaceCount)
-        options.maximumPlaces = Int.max
-        updateCountLabel()
-        updateCategoryButtons()
+        // Default maximumPlaces is Int.max, so the stepper goes back to "all places".
+        showOptions()
     }
 
-    @objc private func applyTapped() {
+    @IBAction private func applyTapped(_ sender: UIButton) {
         view.endEditing(true)
-        options.sortOrder = SortOrder.allCases[ max(0, sortControl.selectedSegmentIndex) ]
+
+        let orders = SortOrder.allCases
+        let index = sortControl.selectedSegmentIndex
+        options.sortOrder = (index >= 0 && index < orders.count) ? orders[index] : .newest
         options.state = (stateField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         options.favoritesOnly = favoritesSwitch.isOn
         options.maximumPlaces = Int(countStepper.value)
+
         onApply?(options)
         dismiss(animated: true)
     }
