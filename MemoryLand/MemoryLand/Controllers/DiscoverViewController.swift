@@ -44,6 +44,7 @@ class DiscoverViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpStyle()
+        setUpMapButton()
         tableView.dataSource = self
         tableView.delegate = self
         loadAttractions()
@@ -167,10 +168,49 @@ class DiscoverViewController: UIViewController {
         navigationItem.compactAppearance = appearance
     }
 
+    /// "Map →" button in the top right corner that goes back to the main map.
+    private func setUpMapButton() {
+        var config = UIButton.Configuration.plain()
+        config.title = "Map"
+        config.image = UIImage(systemName: "arrow.right")
+        config.imagePlacement = .trailing
+        config.imagePadding = 6
+        config.baseForegroundColor = .white
+        config.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8)
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = Theme.text(16, weight: "Medium")
+            return outgoing
+        }
+
+        let button = UIButton(configuration: config)
+        button.addTarget(self, action: #selector(mapTapped), for: .touchUpInside)
+        button.accessibilityLabel = "Map"
+        button.accessibilityHint = "Go back to the main map"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
+    }
+
     // MARK: - Actions
 
     @IBAction private func retryTapped() {
         loadAttractions()
+    }
+
+    /// Switches to the Map tab and makes sure it shows the main map (not a pushed screen).
+    @objc private func mapTapped() {
+        guard let tabBarController = tabBarController else { return }
+
+        let mapIndex = tabBarController.viewControllers?.firstIndex { controller in
+            if let nav = controller as? UINavigationController {
+                return nav.viewControllers.first is MapViewController
+            }
+            return controller is MapViewController
+        } ?? 0
+
+        if let mapNav = tabBarController.viewControllers?[mapIndex] as? UINavigationController {
+            mapNav.popToRootViewController(animated: false)
+        }
+        tabBarController.selectedIndex = mapIndex
     }
 }
 
