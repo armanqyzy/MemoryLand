@@ -294,6 +294,13 @@ enum SampleData {
                         date: date(2023, 2, 17),
                         categories: [.education, .people],
                         photoNames: ["smithsonian-1"]
+                    ),
+                    Memory(
+                        title: "YES group in DC",
+                        note: "The whole Moroccan YES group together, flag and all.",
+                        date: date(2023, 2, 16),
+                        categories: [.people],
+                        photoNames: ["yes-group-1", "yes-group-2"]
                     )
                 ]
             )
