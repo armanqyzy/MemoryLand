@@ -11,21 +11,58 @@ class FriendsViewController: UIViewController {
 
     @IBOutlet private weak var tableView: UITableView!
 
+    private let friends = SampleData.friends
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        title = "Friends"
+        tableView.dataSource = self
+        tableView.delegate = self
     }
-    
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    /// opens the places list of the tapped friend (same as the List button on the map).
+    private func openPlaces(of friend: Friend) {
+        let storyboard = UIStoryboard(name: "Places", bundle: nil)
+        guard let placesVC = storyboard.instantiateViewController(
+            withIdentifier: "PlacesListViewController"
+        ) as? PlacesListViewController else {
+            return
+        }
+        placesVC.friend = friend
+        navigationController?.pushViewController(placesVC, animated: true)
     }
-    */
+}
 
+// UITableViewDataSource
+
+extension FriendsViewController: UITableViewDataSource {
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        // All friends plus one "More friends coming" cell at the end
+        return friends.count + 1
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.row < friends.count {
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: FriendCell.reuseIdentifier,
+                for: indexPath) as? FriendCell else {
+                    return UITableViewCell()
+                }
+            cell.configure(with: friends[indexPath.row])
+            return cell
+        } else {
+            return tableView.dequeueReusableCell(withIdentifier: "MoreFriendsCell", for: indexPath)
+        }
+    }
+}
+
+// UITableViewDelegate
+
+extension FriendsViewController: UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // the last cell is not a friend, so nothing happens on tap
+        guard indexPath.row < friends.count else { return }
+        openPlaces(of: friends[indexPath.row])
+    }
 }
