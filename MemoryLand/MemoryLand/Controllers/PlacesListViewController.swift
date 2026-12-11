@@ -104,10 +104,18 @@ class PlacesListViewController: UIViewController {
         case .empty:
             controlsEnabled = true
             subtitleLabel.text = "No places match your filters"
-            showStateMessage(icon: "line.3.horizontal.decrease.circle",
-                             title: "No matching places",
-                             message: "Try changing or resetting your filters.",
-                             canRetry: false)
+            let hasFavorites = friend.places.contains { FavoritesStore.shared.isFavorite($0) }
+            if filterOptions.favoritesOnly && !hasFavorites {
+                showStateMessage(icon: "heart",
+                                 title: "No favorites yet",
+                                 message: "Tap the heart on a place you loved, and it will show up here.",
+                                 canRetry: false)
+            } else {
+                showStateMessage(icon: "line.3.horizontal.decrease.circle",
+                                 title: "No matching places",
+                                 message: "Try changing or resetting your filters.",
+                                 canRetry: false)
+            }
         case .error:
             subtitleLabel.text = "Couldn't reach Wikipedia"
             showStateMessage(icon: "wifi.slash",
@@ -204,10 +212,14 @@ class PlacesListViewController: UIViewController {
     }
 
     @IBAction private func filterTapped(_ sender: UIBarButtonItem) {
-        let filterController = FilterSortViewController(
-            options: filterOptions,
-            availablePlaceCount: friend.places.count
-        )
+        let storyboard = UIStoryboard(name: "FilterSort", bundle: nil)
+        guard let filterController = storyboard.instantiateViewController(
+            withIdentifier: "FilterSortViewController"
+        ) as? FilterSortViewController else {
+            return
+        }
+        filterController.options = filterOptions
+        filterController.availablePlaceCount = friend.places.count
         filterController.onApply = { [weak self] selectedOptions in
             guard let self = self else { return }
             self.filterOptions = selectedOptions
