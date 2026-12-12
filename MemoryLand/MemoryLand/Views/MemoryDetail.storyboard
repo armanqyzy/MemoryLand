@@ -35,6 +35,7 @@
                                 <connections>
                                     <outletCollection property="gestureRecognizers" destination="SWL-gr-001" appends="YES" id="SWL-oc-002"/>
                                     <outletCollection property="gestureRecognizers" destination="SWR-gr-001" appends="YES" id="SWR-oc-002"/>
+                                    <outletCollection property="gestureRecognizers" destination="TAP-gr-001" appends="YES" id="TAP-oc-002"/>
                                 </connections>
                             </imageView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SCR-vw-001" userLabel="Content Scroll View">
@@ -288,6 +289,11 @@
                         <action selector="photoSwipedRight:" destination="Y6W-OH-hqX" id="ACT-sr-006"/>
                     </connections>
                 </swipeGestureRecognizer>
+                <tapGestureRecognizer id="TAP-gr-001" userLabel="Photo Tap Gesture">
+                    <connections>
+                        <action selector="photoTapped:" destination="Y6W-OH-hqX" id="ACT-tp-007"/>
+                    </connections>
+                </tapGestureRecognizer>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="140" y="92"/>

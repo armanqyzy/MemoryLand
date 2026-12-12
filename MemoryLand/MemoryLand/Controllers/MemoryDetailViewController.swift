@@ -158,6 +158,24 @@ class MemoryDetailViewController: UIViewController {
         present(shareSheet, animated: true)
     }
 
+    /// Tap on the photo opens it full screen, starting from the same photo.
+    @IBAction private func photoTapped(_ sender: UITapGestureRecognizer) {
+        guard let place = place, let memory = memory, !photoNames.isEmpty else { return }
+        let storyboard = UIStoryboard(name: "PhotoViewer", bundle: nil)
+        guard let viewerVC = storyboard.instantiateViewController(withIdentifier: "PhotoViewerViewController") as? PhotoViewerViewController else {
+            return
+        }
+        viewerVC.photoNames = photoNames
+        viewerVC.photoIndex = photoIndex
+        viewerVC.caption = "\(memory.title), \(place.location)"
+        viewerVC.onClose = { [weak self] index in
+            self?.photoIndex = index
+            self?.showPhoto()
+        }
+        viewerVC.modalPresentationStyle = .fullScreen
+        present(viewerVC, animated: true)
+    }
+
     @IBAction private func photoSwipedLeft(_ sender: UISwipeGestureRecognizer) {
         guard photoIndex < photoNames.count - 1 else { return }
         photoIndex += 1
