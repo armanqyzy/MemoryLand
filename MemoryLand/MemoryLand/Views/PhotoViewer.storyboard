@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Montserrat-Medium.ttf">
+            <string>Montserrat-Medium</string>
+        </array>
+        <array key="Montserrat-SemiBold.ttf">
+            <string>Montserrat-SemiBold</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Photo Viewer View Controller-->
+        <scene sceneID="PHV-sn-001">
+            <objects>
+                <viewController storyboardIdentifier="PhotoViewerViewController" id="PHV-vc-001" customClass="PhotoViewerViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PHV-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-cl-001" userLabel="Close Button">
+                                <rect key="frame" x="16" y="67" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="PHV-cl-w01"/>
+                                    <constraint firstAttribute="height" constant="44" id="PHV-cl-h01"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system">
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="closeTapped:" destination="PHV-vc-001" eventType="touchUpInside" id="PHV-ac-001"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1 of 3" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-ct-001" userLabel="Counter Label">
+                                <rect key="frame" x="171" y="80" width="51" height="18"/>
+                                <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="15"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="249" verticalHuggingPriority="249" horizontalCompressionResistancePriority="249" verticalCompressionResistancePriority="249" image="grand-canyon-1" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-im-001" userLabel="Photo Image View">
+                                <rect key="frame" x="0.0" y="127" width="393" height="550"/>
+                                <connections>
+                                    <outletCollection property="gestureRecognizers" destination="PHV-sl-001" appends="YES" id="PHV-oc-001"/>
+                                    <outletCollection property="gestureRecognizers" destination="PHV-sr-001" appends="YES" id="PHV-oc-002"/>
+                                </connections>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sunset at the canyon, Arizona" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-cp-001" userLabel="Caption Label">
+                                <rect key="frame" x="24" y="693" width="345" height="37"/>
+                                <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="15"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-sc-001" userLabel="Thumbnails Scroll View">
+                                <rect key="frame" x="16" y="746" width="361" height="56"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-st-001" userLabel="Thumbnails Stack View">
+                                        <rect key="frame" x="0.0" y="0.0" width="0.0" height="56"/>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="PHV-sc-h01"/>
+                                    <constraint firstItem="PHV-st-001" firstAttribute="top" secondItem="PHV-cg-001" secondAttribute="top" id="PHV-st-c01"/>
+                                    <constraint firstItem="PHV-st-001" firstAttribute="leading" secondItem="PHV-cg-001" secondAttribute="leading" id="PHV-st-c02"/>
+                                    <constraint firstItem="PHV-cg-001" firstAttribute="trailing" secondItem="PHV-st-001" secondAttribute="trailing" id="PHV-st-c03"/>
+                                    <constraint firstItem="PHV-cg-001" firstAttribute="bottom" secondItem="PHV-st-001" secondAttribute="bottom" id="PHV-st-c04"/>
+                                    <constraint firstItem="PHV-st-001" firstAttribute="height" secondItem="PHV-fg-001" secondAttribute="height" id="PHV-st-c05"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="PHV-cg-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="PHV-fg-001"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="PHV-sa-001"/>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="PHV-cl-001" firstAttribute="top" secondItem="PHV-sa-001" secondAttribute="top" constant="8" id="PHV-c01"/>
+                            <constraint firstItem="PHV-cl-001" firstAttribute="leading" secondItem="PHV-sa-001" secondAttribute="leading" constant="16" id="PHV-c02"/>
+                            <constraint firstItem="PHV-ct-001" firstAttribute="centerX" secondItem="PHV-vw-001" secondAttribute="centerX" id="PHV-c03"/>
+                            <constraint firstItem="PHV-ct-001" firstAttribute="centerY" secondItem="PHV-cl-001" secondAttribute="centerY" id="PHV-c04"/>
+                            <constraint firstItem="PHV-im-001" firstAttribute="top" secondItem="PHV-cl-001" secondAttribute="bottom" constant="16" id="PHV-c05"/>
+                            <constraint firstItem="PHV-im-001" firstAttribute="leading" secondItem="PHV-vw-001" secondAttribute="leading" id="PHV-c06"/>
+                            <constraint firstAttribute="trailing" secondItem="PHV-im-001" secondAttribute="trailing" id="PHV-c07"/>
+                            <constraint firstItem="PHV-cp-001" firstAttribute="top" secondItem="PHV-im-001" secondAttribute="bottom" constant="16" id="PHV-c08"/>
+                            <constraint firstItem="PHV-cp-001" firstAttribute="leading" secondItem="PHV-sa-001" secondAttribute="leading" constant="24" id="PHV-c09"/>
+                            <constraint firstItem="PHV-sa-001" firstAttribute="trailing" secondItem="PHV-cp-001" secondAttribute="trailing" constant="24" id="PHV-c10"/>
+                            <constraint firstItem="PHV-sc-001" firstAttribute="top" secondItem="PHV-cp-001" secondAttribute="bottom" constant="16" id="PHV-c11"/>
+                            <constraint firstItem="PHV-sc-001" firstAttribute="leading" secondItem="PHV-sa-001" secondAttribute="leading" constant="16" id="PHV-c12"/>
+                            <constraint firstItem="PHV-sa-001" firstAttribute="trailing" secondItem="PHV-sc-001" secondAttribute="trailing" constant="16" id="PHV-c13"/>
+                            <constraint firstItem="PHV-sa-001" firstAttribute="bottom" secondItem="PHV-sc-001" secondAttribute="bottom" constant="16" id="PHV-c14"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="captionLabel" destination="PHV-cp-001" id="PHV-ol-001"/>
+                        <outlet property="counterLabel" destination="PHV-ct-001" id="PHV-ol-002"/>
+                        <outlet property="photoImageView" destination="PHV-im-001" id="PHV-ol-003"/>
+                        <outlet property="thumbnailsScrollView" destination="PHV-sc-001" id="PHV-ol-004"/>
+                        <outlet property="thumbnailsStackView" destination="PHV-st-001" id="PHV-ol-005"/>
+                    </connections>
+                </viewController>
+                <swipeGestureRecognizer direction="left" id="PHV-sl-001" userLabel="Swipe Left Gesture">
+                    <connections>
+                        <action selector="photoSwipedLeft:" destination="PHV-vc-001" id="PHV-ac-002"/>
+                    </connections>
+                </swipeGestureRecognizer>
+                <swipeGestureRecognizer direction="right" id="PHV-sr-001" userLabel="Swipe Right Gesture">
+                    <connections>
+                        <action selector="photoSwipedRight:" destination="PHV-vc-001" id="PHV-ac-003"/>
+                    </connections>
+                </swipeGestureRecognizer>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PHV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="92"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="grand-canyon-1" width="306" height="384"/>
+        <image name="xmark" catalog="system" width="128" height="113"/>
+    </resources>
+</document>
