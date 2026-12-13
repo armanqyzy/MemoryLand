@@ -17,7 +17,7 @@ class MapViewController: UIViewController {
 
     // MARK: - Data
 
-    private let friends = SampleData.friends
+    private var friends = SampleData.friends
     private var currentFriend: Friend = SampleData.anara
     private var selectedPlace: Place?
     private let placeCardView = PlaceMapCardView()
@@ -43,6 +43,23 @@ class MapViewController: UIViewController {
         if let firstFriend = friends.first {
             currentFriend = firstFriend
             showPlaces(of: firstFriend)
+        }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        refreshFromStore()
+    }
+
+    /// Memories can be edited on other screens (the list, the detail screen).
+    /// Reads the saved version again so the card and the next screens show it.
+    private func refreshFromStore() {
+        friends = SampleData.friends
+        guard let freshFriend = friends.first(where: { $0.name == currentFriend.name }) else { return }
+        currentFriend = freshFriend
+        if let selectedID = selectedPlace?.id,
+           let freshPlace = freshFriend.places.first(where: { $0.id == selectedID }) {
+            showCard(for: freshPlace)
         }
     }
 
@@ -80,6 +97,8 @@ class MapViewController: UIViewController {
     }
 
     private func showCard(for place: Place) {
+        // the pin keeps the place it was created with, so take the latest version of it
+        let place = currentFriend.places.first(where: { $0.id == place.id }) ?? place
         selectedPlace = place
         placeCardView.configure(with: place)
         placeCardView.isHidden = false
