@@ -71,7 +71,7 @@ class PlaceCell: UITableViewCell {
         nameLabel.text = place.name
         subtitleLabel.text = "\(place.location) · \(PlaceCell.dateFormatter.string(from: place.visitDate))"
         memoriesLabel.text = place.memoriesText
-        favoriteButton.isSelected = FavoritesStore.shared.isFavorite(place)
+        favoriteButton.isSelected = MemoryStore.shared.isFavorite(place)
         
         if let photo = UIImage(named: place.coverPhotoName) {
             thumbnailImageView.image = photo
