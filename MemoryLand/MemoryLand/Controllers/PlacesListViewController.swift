@@ -73,7 +73,7 @@ class PlacesListViewController: UIViewController {
     }
 
     private func toggleFavorite(_ place: Place) {
-        FavoritesStore.shared.toggle(place)
+        MemoryStore.shared.toggleFavorite(place)
         applyFilters()
     }
   
@@ -104,7 +104,7 @@ class PlacesListViewController: UIViewController {
         case .empty:
             controlsEnabled = true
             subtitleLabel.text = "No places match your filters"
-            let hasFavorites = friend.places.contains { FavoritesStore.shared.isFavorite($0) }
+            let hasFavorites = friend.places.contains { MemoryStore.shared.isFavorite($0) }
             if filterOptions.favoritesOnly && !hasFavorites {
                 showStateMessage(icon: "heart",
                                  title: "No favorites yet",
