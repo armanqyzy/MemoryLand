@@ -24,6 +24,12 @@ struct Place {
     var isFavorite: Bool
     var memories: [Memory]
 
+    /// Name used to save things about this place. `id` is new on every launch,
+    /// the Wikipedia title stays the same, so it is what the store uses.
+    var storageKey: String {
+        "place:\(wikipediaTitle)"
+    }
+
     /// "3 memories" / "1 memory" for the pill on the card.
     var memoriesText: String {
         memories.count == 1 ? "1 memory" : "\(memories.count) memories"
