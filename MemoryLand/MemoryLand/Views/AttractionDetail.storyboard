@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Montserrat-Bold.ttf">
+            <string>Montserrat-Bold</string>
+        </array>
+        <array key="Montserrat-Regular.ttf">
+            <string>Montserrat-Regular</string>
+        </array>
+        <array key="Montserrat-SemiBold.ttf">
+            <string>Montserrat-SemiBold</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Attraction Detail View Controller-->
+        <scene sceneID="atd-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="AttractionDetailViewController" hidesBottomBarWhenPushed="YES" id="ATD-vc-001" customClass="AttractionDetailViewController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ATD-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-ph-001" userLabel="Photo">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="320"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="320" id="ATD-ph-002"/>
+                                </constraints>
+                            </imageView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-sv-001" userLabel="Content Scroll View">
+                                <rect key="frame" x="0.0" y="320" width="393" height="430"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-st-001" userLabel="Content Stack View">
+                                        <rect key="frame" x="20" y="20" width="353" height="260"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Statue of Liberty" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-tl-001" userLabel="Title Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
+                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="26"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Monument in New York City" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-sl-001" userLabel="Subtitle Label">
+                                                <rect key="frame" x="0.0" y="44" width="353" height="20"/>
+                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+                                                <color key="textColor" white="1" alpha="0.84999999999999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-cd-001" userLabel="About Card">
+                                                <rect key="frame" x="0.0" y="76" width="353" height="184"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-cs-001">
+                                                        <rect key="frame" x="16" y="16" width="321" height="152"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="FROM WIKIPEDIA" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-ch-001" userLabel="From Wikipedia Header">
+                                                                <rect key="frame" x="0.0" y="0.0" width="321" height="14.666666666666666"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Bold" family="Montserrat" pointSize="12"/>
+                                                                <color key="textColor" name="AboutRed"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A huge copper statue on Liberty Island in New York Harbor." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-ct-001" userLabel="About Text">
+                                                                <rect key="frame" x="0.0" y="20.666666666666668" width="321" height="36.666666666666657"/>
+                                                                <fontDescription key="fontDescription" name="Montserrat-Regular" family="Montserrat" pointSize="15"/>
+                                                                <color key="textColor" name="TitleDark"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-cb-001" userLabel="Read On Wikipedia Button">
+                                                                <rect key="frame" x="0.0" y="63.333333333333336" width="321" height="16"/>
+                                                                <buttonConfiguration key="configuration" style="plain" title="Read on Wikipedia">
+                                                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="13"/>
+                                                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                                                    <color key="baseForegroundColor" name="LinkTeal"/>
+                                                                </buttonConfiguration>
+                                                                <connections>
+                                                                    <action selector="readOnWikipediaTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-004"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstItem="ATD-cs-001" firstAttribute="top" secondItem="ATD-cd-001" secondAttribute="top" constant="16" id="ATD-cc-001"/>
+                                                    <constraint firstItem="ATD-cs-001" firstAttribute="leading" secondItem="ATD-cd-001" secondAttribute="leading" constant="16" id="ATD-cc-002"/>
+                                                    <constraint firstAttribute="trailing" secondItem="ATD-cs-001" secondAttribute="trailing" constant="16" id="ATD-cc-003"/>
+                                                    <constraint firstAttribute="bottom" secondItem="ATD-cs-001" secondAttribute="bottom" constant="16" id="ATD-cc-004"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="ATD-st-001" firstAttribute="top" secondItem="ATD-sg-001" secondAttribute="top" constant="20" id="ATD-sc-001"/>
+                                    <constraint firstItem="ATD-st-001" firstAttribute="leading" secondItem="ATD-sg-001" secondAttribute="leading" constant="20" id="ATD-sc-002"/>
+                                    <constraint firstItem="ATD-sg-001" firstAttribute="trailing" secondItem="ATD-st-001" secondAttribute="trailing" constant="20" id="ATD-sc-003"/>
+                                    <constraint firstItem="ATD-sg-001" firstAttribute="bottom" secondItem="ATD-st-001" secondAttribute="bottom" constant="20" id="ATD-sc-004"/>
+                                    <constraint firstItem="ATD-st-001" firstAttribute="width" secondItem="ATD-sg-002" secondAttribute="width" constant="-40" id="ATD-sc-005"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="ATD-sg-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="ATD-sg-002"/>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-bk-001" userLabel="Back Button">
+                                <rect key="frame" x="16" y="71" width="40" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="ATD-bk-002"/>
+                                    <constraint firstAttribute="width" constant="40" id="ATD-bk-003"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="chevron.left" catalog="system" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <color key="baseForegroundColor" name="TitleDark"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="backTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-001"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-hb-001" userLabel="Favorite Button">
+                                <rect key="frame" x="20" y="762" width="56" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="ATD-hb-002"/>
+                                    <constraint firstAttribute="width" constant="56" id="ATD-hb-003"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="heart" catalog="system" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <color key="baseForegroundColor" name="Rust"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="favoriteTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-002"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-sb-001" userLabel="Share Button">
+                                <rect key="frame" x="88" y="762" width="285" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="ATD-sb-002"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system" title="Share this place" imagePadding="8" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" name="Rust"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="15"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="shareTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-003"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ATD-sa-001"/>
+                        <color key="backgroundColor" name="Navy"/>
+                        <constraints>
+                            <constraint firstItem="ATD-ph-001" firstAttribute="top" secondItem="ATD-vw-001" secondAttribute="top" id="ATD-lc-001"/>
+                            <constraint firstItem="ATD-ph-001" firstAttribute="leading" secondItem="ATD-vw-001" secondAttribute="leading" id="ATD-lc-002"/>
+                            <constraint firstAttribute="trailing" secondItem="ATD-ph-001" secondAttribute="trailing" id="ATD-lc-003"/>
+                            <constraint firstItem="ATD-sv-001" firstAttribute="top" secondItem="ATD-ph-001" secondAttribute="bottom" id="ATD-lc-004"/>
+                            <constraint firstItem="ATD-sv-001" firstAttribute="leading" secondItem="ATD-vw-001" secondAttribute="leading" id="ATD-lc-005"/>
+                            <constraint firstAttribute="trailing" secondItem="ATD-sv-001" secondAttribute="trailing" id="ATD-lc-006"/>
+                            <constraint firstItem="ATD-sb-001" firstAttribute="top" secondItem="ATD-sv-001" secondAttribute="bottom" constant="12" id="ATD-lc-007"/>
+                            <constraint firstItem="ATD-bk-001" firstAttribute="top" secondItem="ATD-sa-001" secondAttribute="top" constant="12" id="ATD-lc-008"/>
+                            <constraint firstItem="ATD-bk-001" firstAttribute="leading" secondItem="ATD-sa-001" secondAttribute="leading" constant="16" id="ATD-lc-009"/>
+                            <constraint firstItem="ATD-hb-001" firstAttribute="leading" secondItem="ATD-sa-001" secondAttribute="leading" constant="20" id="ATD-lc-010"/>
+                            <constraint firstItem="ATD-sa-001" firstAttribute="bottom" secondItem="ATD-hb-001" secondAttribute="bottom" constant="8" id="ATD-lc-011"/>
+                            <constraint firstItem="ATD-sb-001" firstAttribute="leading" secondItem="ATD-hb-001" secondAttribute="trailing" constant="12" id="ATD-lc-012"/>
+                            <constraint firstItem="ATD-sa-001" firstAttribute="trailing" secondItem="ATD-sb-001" secondAttribute="trailing" constant="20" id="ATD-lc-013"/>
+                            <constraint firstItem="ATD-sa-001" firstAttribute="bottom" secondItem="ATD-sb-001" secondAttribute="bottom" constant="8" id="ATD-lc-014"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="aboutCardView" destination="ATD-cd-001" id="ATD-ol-001"/>
+                        <outlet property="aboutTextLabel" destination="ATD-ct-001" id="ATD-ol-002"/>
+                        <outlet property="favoriteButton" destination="ATD-hb-001" id="ATD-ol-003"/>
+                        <outlet property="photoImageView" destination="ATD-ph-001" id="ATD-ol-004"/>
+                        <outlet property="readOnWikipediaButton" destination="ATD-cb-001" id="ATD-ol-005"/>
+                        <outlet property="subtitleLabel" destination="ATD-sl-001" id="ATD-ol-006"/>
+                        <outlet property="titleLabel" destination="ATD-tl-001" id="ATD-ol-007"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ATD-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="92"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
+        <image name="heart" catalog="system" width="128" height="107"/>
+        <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>
+        <namedColor name="AboutRed">
+            <color red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="LinkTeal">
+            <color red="0.11372549019607843" green="0.41960784313725491" blue="0.47058823529411764" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Navy">
+            <color red="0.0039215686274509803" green="0.22352941176470589" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Rust">
+            <color red="0.7686274509803922" green="0.26666666666666666" blue="0.12156862745098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TitleDark">
+            <color red="0.13333333333333333" green="0.14509803921568629" blue="0.16862745098039217" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
