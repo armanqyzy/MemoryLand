@@ -46,4 +46,16 @@ nonisolated struct PlaceInfo: Codable {
 
     /// The article itself, for "Read on Wikipedia".
     var pageURL: URL? { contentURLs?.desktop.page }
+
+    /// A sharper version of the photo for the detail screen.
+    /// Wikipedia's thumbnails are only about 330 px wide, but Wikimedia can serve the same
+    /// picture at 960 px if the number at the start of the file name is changed.
+    /// Nil when the thumbnail URL doesn't look like that; the detail screen then keeps the thumbnail.
+    var largeImageURL: URL? {
+        guard let url = thumbnail?.source else { return nil }
+        let fileName = url.lastPathComponent
+        guard let sizeRange = fileName.range(of: #"^\d+px-"#, options: .regularExpression) else { return nil }
+        let largeFileName = "960px-" + fileName[sizeRange.upperBound...]
+        return url.deletingLastPathComponent().appendingPathComponent(largeFileName)
+    }
 }
