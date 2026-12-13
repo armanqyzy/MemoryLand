@@ -16,3 +16,8 @@ enum Category: String, CaseIterable, Hashable {
     case roadTrip = "Road trip"
     case education = "Education"
 }
+
+// MARK: - Codable
+
+/// A String raw value is all that's needed to save a category.
+extension Category: Codable {}

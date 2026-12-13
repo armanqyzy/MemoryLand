@@ -17,3 +17,17 @@ struct Memory {
     /// Names of images in Assets.xcassets.
     let photoNames: [String]
 }
+
+// MARK: - Codable
+
+extension Memory: Codable {
+
+    /// `id` is left out on purpose: it is created again every time a memory is loaded.
+    enum CodingKeys: String, CodingKey {
+        case title
+        case note
+        case date
+        case categories
+        case photoNames
+    }
+}
