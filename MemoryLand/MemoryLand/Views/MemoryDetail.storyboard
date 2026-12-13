@@ -146,6 +146,9 @@
                                                                     <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                                                     <color key="baseForegroundColor" name="LinkTeal"/>
                                                                 </buttonConfiguration>
+                                                                <connections>
+                                                                    <action selector="readOnWikipediaTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-rd-008"/>
+                                                                </connections>
                                                             </button>
                                                         </subviews>
                                                     </stackView>
@@ -267,6 +270,8 @@
                     </view>
                     <connections>
                         <outlet property="aboutCardView" destination="ABT-cd-001" id="XLp-JQ-bLJ"/>
+                        <outlet property="aboutTextLabel" destination="ABT-tx-001" id="ABT-ol-010"/>
+                        <outlet property="readOnWikipediaButton" destination="RDM-bt-001" id="RDM-ol-011"/>
                         <outlet property="photoCounterLabel" destination="CNT-lb-001" id="CNT-ol-009"/>
                         <outlet property="categoryTagButton" destination="CAT-bt-001" id="6yd-n2-9eh"/>
                         <outlet property="dateTagButton" destination="DAT-bt-001" id="RLn-jk-Ijx"/>
