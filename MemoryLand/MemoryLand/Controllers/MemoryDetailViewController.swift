@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SafariServices
 
 class MemoryDetailViewController: UIViewController {
 
@@ -20,6 +21,8 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var memoryHeaderLabel: UILabel!
     @IBOutlet private weak var memoryTextLabel: UILabel!
     @IBOutlet private weak var aboutCardView: UIView!
+    @IBOutlet private weak var aboutTextLabel: UILabel!
+    @IBOutlet private weak var readOnWikipediaButton: UIButton!
     @IBOutlet private weak var favoriteButton: UIButton!
 
 // Data
@@ -29,7 +32,17 @@ class MemoryDetailViewController: UIViewController {
     
     var friendName = "Anara"
 
+    /// Real Wikipedia by default. Swap in `MockPlaceInfoService()` to work offline.
+    var service: any PlaceInfoLoading = WikiService()
+
     private var photoIndex = 0
+
+    /// What Wikipedia said about the place, for the "About this place" card.
+    private var placeInfo: PlaceInfo?
+
+    private var aboutState: ScreenState = .loading {
+        didSet { renderAbout() }
+    }
 
     private var memory: Memory? {
         place?.memories.first
@@ -46,6 +59,7 @@ class MemoryDetailViewController: UIViewController {
         // Do any additional setup after loading the view.
         setUpStyle()
         showPlace()
+        loadAbout()
     }
 
 
@@ -70,21 +84,63 @@ class MemoryDetailViewController: UIViewController {
         memoryHeaderLabel.text = "\(friendName.uppercased())'S MEMORY"
         memoryTextLabel.text = memory.note
 
-//LOUAY FILL THIS AFTER (i think on dec 12th)
-        aboutCardView.isHidden = true
         showPhoto()
         updateFavoriteButton()
     }
 
-    /// Puts the edited memory in place of the old one and shows it again.
+    /// Puts the edited memory in place of the old one, saves it and shows it again.
     private func updateMemory(_ newMemory: Memory) {
-        guard place?.memories.isEmpty == false else { return }
-        place?.memories[0] = newMemory
+        guard var updatedPlace = place, !updatedPlace.memories.isEmpty else { return }
+        updatedPlace.memories[0] = newMemory
+        MemoryStore.shared.saveEdit(newMemory, at: 0, in: updatedPlace)
+        place = updatedPlace
         photoIndex = 0
         showPlace()
-        if let place = place {
-            onPlaceChanged?(place)
+        onPlaceChanged?(updatedPlace)
+    }
+
+// About this place (Wikipedia)
+    /// Asks Wikipedia about the place. The service calls back on the main thread.
+    private func loadAbout() {
+        guard let title = place?.wikipediaTitle else {
+            aboutCardView.isHidden = true
+            return
         }
+        aboutState = .loading
+        service.loadInfo(for: title) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let info):
+                self.placeInfo = info
+                self.aboutState = .loaded
+            case .failure:
+                self.placeInfo = nil
+                self.aboutState = .error
+            }
+        }
+    }
+
+    private func renderAbout() {
+        aboutCardView.isHidden = false
+        switch aboutState {
+        case .loading:
+            aboutTextLabel.text = "Loading info from Wikipedia…"
+            setReadButton(title: "Read on Wikipedia", isHidden: true)
+        case .loaded:
+            aboutTextLabel.text = placeInfo?.extract
+            setReadButton(title: "Read on Wikipedia", isHidden: placeInfo?.pageURL == nil)
+        case .empty, .error:
+            aboutTextLabel.text = "Couldn't load info about this place. Your memory is still saved."
+            setReadButton(title: "Try again", isHidden: false)
+        }
+    }
+
+    /// Changes the link under the text but keeps its Montserrat font.
+    private func setReadButton(title: String, isHidden: Bool) {
+        readOnWikipediaButton.isHidden = isHidden
+        guard var config = readOnWikipediaButton.configuration else { return }
+        config.title = title
+        readOnWikipediaButton.configuration = config
     }
 
     private func showPhoto() {
@@ -109,9 +165,10 @@ class MemoryDetailViewController: UIViewController {
 
     private func updateFavoriteButton() {
         guard let place = place, var config = favoriteButton.configuration else { return }
-        let imageName = FavoritesStore.shared.isFavorite(place) ? "heart.fill" : "heart"
-        config.image = UIImage(systemName: imageName)
+        let isFavorite = MemoryStore.shared.isFavorite(place)
+        config.image = UIImage(systemName: isFavorite ? "heart.fill" : "heart")
         favoriteButton.configuration = config
+        favoriteButton.accessibilityLabel = isFavorite ? "Remove from favorites" : "Add to favorites"
     }
     
     private func formatted(_ date: Date) -> String {
@@ -144,8 +201,18 @@ class MemoryDetailViewController: UIViewController {
 
     @IBAction private func favoriteTapped(_ sender: UIButton) {
         guard let place = place else { return }
-        FavoritesStore.shared.toggle(place)
+        MemoryStore.shared.toggleFavorite(place)
         updateFavoriteButton()
+    }
+
+    /// Opens the Wikipedia article. If the info didn't load, the same button tries again.
+    @IBAction private func readOnWikipediaTapped(_ sender: UIButton) {
+        if aboutState == .error {
+            loadAbout()
+            return
+        }
+        guard let url = placeInfo?.pageURL else { return }
+        present(SFSafariViewController(url: url), animated: true)
     }
     
     @IBAction private func shareTapped(_ sender: UIButton) {
@@ -188,13 +255,16 @@ class MemoryDetailViewController: UIViewController {
         showPhoto()
     }
 }
-    extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
 
-        func didSaveMemory(_ memory: Memory) {
-            updateMemory(memory)
-        }
+// MARK: - EditMemoryViewControllerDelegate
+
+extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
+
+    func didSaveMemory(_ memory: Memory) {
+        updateMemory(memory)
     }
-    
+}
+
 /*
     // MARK: - Navigation
 
