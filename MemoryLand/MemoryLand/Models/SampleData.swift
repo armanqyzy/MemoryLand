@@ -7,15 +7,26 @@
 
 import Foundation
 
-/// Hard-coded friends, places and memories (the same ones as in the Figma screens)
-/// until real storage exists. Photo names are image names in Assets.xcassets.
+/// Hard-coded friends, places and memories (the same ones as in the Figma screens).
+/// Photo names are image names in Assets.xcassets.
+///
+/// `friends`, `anara` and `louay` are what the screens use: the data below with the
+/// memories the user edited (saved by `MemoryStore`) put on top.
 enum SampleData {
 
-    static let friends: [Friend] = [anara, louay]
+    static var friends: [Friend] { [anara, louay] }
+
+    static var anara: Friend { MemoryStore.shared.applyingEdits(to: originalAnara) }
+
+    static var louay: Friend { MemoryStore.shared.applyingEdits(to: originalLouay) }
+
+    /// The friends exactly as written below, before any saved edits.
+    /// `MemoryStore` reads the starting favorites from here.
+    static let originalFriends: [Friend] = [originalAnara, originalLouay]
 
     // MARK: - Anara
 
-    static let anara = Friend(
+    private static let originalAnara = Friend(
         name: "Anara",
         tagline: "Work and Travel",
         places: [
@@ -149,7 +160,7 @@ enum SampleData {
 
     // MARK: - Louay
 
-    static let louay = Friend(
+    private static let originalLouay = Friend(
         name: "Louay",
         tagline: "YES Exchange Alumnus",
         places: [
