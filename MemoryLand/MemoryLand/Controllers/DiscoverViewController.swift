@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import SafariServices
 
 /// Discover tab: "Main Tourist Attractions", loaded from Wikipedia.
 class DiscoverViewController: UIViewController {
@@ -248,11 +247,20 @@ extension DiscoverViewController: UITableViewDataSource {
 
 extension DiscoverViewController: UITableViewDelegate {
 
-    /// Tap a row to read the full article on Wikipedia.
+    /// Tap a row to open its detail screen. The info we already loaded is passed forward,
+    /// so the detail screen doesn't have to ask Wikipedia again.
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        guard case .loaded = screenState,
-              let url = attractions[indexPath.row].pageURL else { return }
-        present(SFSafariViewController(url: url), animated: true)
+        guard case .loaded = screenState else { return }
+
+        let storyboard = UIStoryboard(name: "AttractionDetail", bundle: nil)
+        guard let detailVC = storyboard.instantiateViewController(
+            withIdentifier: "AttractionDetailViewController"
+        ) as? AttractionDetailViewController else {
+            assertionFailure("AttractionDetailViewController storyboard scene is missing its identifier.")
+            return
+        }
+        detailVC.info = attractions[indexPath.row]
+        navigationController?.pushViewController(detailVC, animated: true)
     }
 }
