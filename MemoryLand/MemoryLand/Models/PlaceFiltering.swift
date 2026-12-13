@@ -13,7 +13,7 @@ struct PlaceFiltering {
         var places = source
 
         if options.favoritesOnly {
-            places = places.filter { FavoritesStore.shared.isFavorite($0) }
+            places = places.filter { MemoryStore.shared.isFavorite($0) }
         }
 
         let stateQuery = options.state.trimmingCharacters(in: .whitespacesAndNewlines)
