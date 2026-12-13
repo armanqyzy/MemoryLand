@@ -11,13 +11,20 @@ class FriendsViewController: UIViewController {
 
     @IBOutlet private weak var tableView: UITableView!
 
-    private let friends = SampleData.friends
+    private var friends = SampleData.friends
 
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Friends"
         tableView.dataSource = self
         tableView.delegate = self
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // memories are edited and saved on other screens, so read them again when coming back
+        friends = SampleData.friends
+        tableView.reloadData()
     }
 
     /// opens the places list of the tapped friend (same as the List button on the map).
