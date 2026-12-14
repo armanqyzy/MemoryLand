@@ -37,5 +37,5 @@ You need internet for the Wikipedia info.
 
 ## Team
 
-- Armankyzy Anara
 - Louay Ziani
+- Armankyzy Anara
