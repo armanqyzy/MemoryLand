@@ -79,7 +79,7 @@ class MemoryDetailViewController: UIViewController {
 
         titleLabel.text = memory.title
         setTag(dateTagButton, title: formatted(memory.date))
-        setTag(categoryTagButton, title: memory.categories.first?.rawValue ?? "Memory")
+        setTag(categoryTagButton, title: memory.categories.isEmpty ? "Memory" : memory.categories.map { $0.rawValue }.sorted().joined(separator: "/"))
         setTag(locationTagButton, title: place.location)
         memoryHeaderLabel.text = "\(friendName.uppercased())'S MEMORY"
         memoryTextLabel.text = memory.note
@@ -234,7 +234,7 @@ class MemoryDetailViewController: UIViewController {
         }
         viewerVC.photoNames = photoNames
         viewerVC.photoIndex = photoIndex
-        viewerVC.caption = "\(memory.title), \(place.location)"
+        viewerVC.caption = "\(memory.title)\n\(place.location) · \(formatted(memory.date))"
         viewerVC.onClose = { [weak self] index in
             self?.photoIndex = index
             self?.showPhoto()

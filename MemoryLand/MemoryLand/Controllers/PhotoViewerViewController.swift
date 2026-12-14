@@ -31,6 +31,7 @@ class PhotoViewerViewController: UIViewController {
 // Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        captionLabel.numberOfLines = 0
 
         captionLabel.text = caption
         addThumbnails()

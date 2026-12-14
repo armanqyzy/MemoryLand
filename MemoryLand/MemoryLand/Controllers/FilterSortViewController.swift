@@ -31,6 +31,7 @@ class FilterSortViewController: UIViewController {
     /// Set by the places list before the sheet is shown.
     var options = PlaceFilterOptions()
     var availablePlaceCount = 1
+    var places: [Place] = []
 
     // MARK: - Lifecycle
 
@@ -38,7 +39,33 @@ class FilterSortViewController: UIViewController {
         super.viewDidLoad()
         configureSheet()
         setUpStyle()
+        setUpHeader()
         showOptions()
+        favoritesSwitch.addTarget(self, action: #selector(updateApplyTitle), for: .valueChanged)
+        stateField.addTarget(self, action: #selector(updateApplyTitle), for: .editingChanged)
+    }
+
+    /// Cancel, title and Reset in one row, like in Figma.
+    private func setUpHeader() {
+        // the max places stepper is not in the design
+        countStepper.superview?.isHidden = true
+        guard let mainStack = headingLabel.superview as? UIStackView else { return }
+        let cancelButton = UIButton(type: .system, primaryAction: UIAction(title: "Cancel") { [weak self] _ in
+            self?.dismiss(animated: true)
+        })
+        cancelButton.tintColor = Theme.textGray
+        let header = UIStackView(arrangedSubviews: [cancelButton, headingLabel, resetButton])
+        header.distribution = .equalSpacing
+        mainStack.insertArrangedSubview(header, at: 0)
+        resetButton.configuration?.baseBackgroundColor = .clear
+    }
+
+    @objc private func updateApplyTitle() {
+        var preview = options
+        preview.state = (stateField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        preview.favoritesOnly = favoritesSwitch.isOn
+        let count = PlaceFiltering.apply(options: preview, to: places).count
+        applyButton.configuration?.title = count == 1 ? "Show 1 place" : "Show \(count) places"
     }
 
     private func configureSheet() {
@@ -64,12 +91,16 @@ class FilterSortViewController: UIViewController {
 
         updateCountLabel()
         updateCategoryButtons()
+        updateApplyTitle()
     }
 
     // MARK: - Styling
 
     private func setUpStyle() {
-        headingLabel.font = Theme.title(23)
+        view.backgroundColor = UIColor(named: "FormPink") ?? .systemBackground
+        stateField.placeholder = "e.g. Arizona"
+        headingLabel.font = Theme.text(16, weight: "Bold")
+        headingLabel.textAlignment = .center
         headingLabel.textColor = Theme.titleDark
 
         for label in sectionLabels {
@@ -77,9 +108,10 @@ class FilterSortViewController: UIViewController {
             label.textColor = Theme.titleDark
         }
 
-        sortControl.selectedSegmentTintColor = Theme.rust
-        sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: Theme.titleDark], for: .normal)
-        sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: UIColor.white], for: .selected)
+        sortControl.backgroundColor = Theme.favoritesRed
+        sortControl.selectedSegmentTintColor = .white
+        sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: UIColor.white], for: .normal)
+        sortControl.setTitleTextAttributes([.font: Theme.text(11), .foregroundColor: Theme.titleDark], for: .selected)
 
         stateField.font = Theme.text(13)
 
@@ -118,12 +150,12 @@ class FilterSortViewController: UIViewController {
             let selected = options.selectedCategories.contains(category)
 
             var config = UIButton.Configuration.plain()
-            config.title = category.rawValue
+            config.title = selected ? "✓ \(category.rawValue)" : category.rawValue
             config.cornerStyle = .capsule
             config.contentInsets = NSDirectionalEdgeInsets(top: 9, leading: 6, bottom: 9, trailing: 6)
             config.baseForegroundColor = selected ? .white : Theme.titleDark
-            config.background.backgroundColor = selected ? Theme.rust : .clear
-            config.background.strokeColor = selected ? Theme.rust : Theme.fieldBorder
+            config.background.backgroundColor = selected ? (UIColor(named: "CheckBlue") ?? Theme.navy) : .white
+            config.background.strokeColor = selected ? .clear : Theme.fieldBorder
             config.background.strokeWidth = 1
             config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
                 var outgoing = incoming
@@ -152,6 +184,7 @@ class FilterSortViewController: UIViewController {
             options.selectedCategories.insert(category)
         }
         updateCategoryButtons()
+        updateApplyTitle()
     }
 
     /// Return key on the keyboard hides it.

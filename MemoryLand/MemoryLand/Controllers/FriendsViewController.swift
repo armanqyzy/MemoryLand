@@ -18,10 +18,32 @@ class FriendsViewController: UIViewController {
         title = "Friends"
         tableView.dataSource = self
         tableView.delegate = self
+        addHeader()
+    }
+
+    private func addHeader() {
+        let header = UIView(frame: CGRect(x: 0, y: 0, width: tableView.bounds.width, height: 76))
+        let heading = UILabel(frame: CGRect(x: 16, y: 12, width: 300, height: 34))
+        heading.text = "Friends"
+        heading.font = Theme.title(26)
+        heading.textColor = .white
+        let subheading = UILabel(frame: CGRect(x: 16, y: 48, width: 300, height: 20))
+        subheading.text = "Two travellers, one map"
+        subheading.font = Theme.text(13)
+        subheading.textColor = .white
+        header.addSubview(heading)
+        header.addSubview(subheading)
+        tableView.tableHeaderView = header
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
         // memories are edited and saved on other screens, so read them again when coming back
         friends = SampleData.friends
         tableView.reloadData()

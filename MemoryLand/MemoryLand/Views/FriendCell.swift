@@ -32,6 +32,13 @@ class FriendCell: UITableViewCell {
         cardView.backgroundColor = .white
         cardView.layer.cornerRadius = 20
 
+        let chevron = UIImageView(image: UIImage(systemName: "chevron.right"))
+        chevron.tintColor = Theme.textGray
+        chevron.setContentHuggingPriority(.required, for: .horizontal)
+        (nameLabel.superview?.superview as? UIStackView)?.addArrangedSubview(chevron)
+        statsLabel.adjustsFontSizeToFitWidth = true
+        statsLabel.minimumScaleFactor = 0.7
+
         // circle with the first letter of name
         avatarLabel.backgroundColor = Theme.rust
         avatarLabel.textColor = .white
@@ -70,7 +77,16 @@ class FriendCell: UITableViewCell {
         }
         let placesText = friend.places.count == 1 ? "1 place" : "\(friend.places.count) places"
         let memoriesText = memoryCount == 1 ? "1 memory" : "\(memoryCount) memories"
-        statsLabel.text = "\(placesText) · \(memoriesText)"
+        if friend.name == "Louay" {
+            statsLabel.text = "Arkansas · \(memoriesText) · lived in the US for a school year"
+        } else if let lastTrip = friend.places.map({ $0.visitDate }).max() {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US")
+            formatter.dateFormat = "LLLL yyyy"
+            statsLabel.text = "\(placesText) · \(memoriesText) · last trip \(formatter.string(from: lastTrip))"
+        } else {
+            statsLabel.text = "\(placesText) · \(memoriesText)"
+        }
 
         // covers first three places
         let imageViews = [firstPhotoImageView, secondPhotoImageView, thirdPhotoImageView]

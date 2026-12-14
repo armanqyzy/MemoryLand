@@ -100,10 +100,11 @@ class PlacesListViewController: UIViewController {
             showsList = true
             controlsEnabled = true
             let count = visiblePlaces.count
-            subtitleLabel.text = "Showing \(count) of \(friend.places.count) places"
+            subtitleLabel.text = "\(count) places · descriptions from Wikipedia"
         case .empty:
             controlsEnabled = true
-            subtitleLabel.text = "No places match your filters"
+            titleLabel.text = "\(friend.name)'s places"
+            subtitleLabel.text = "\(friend.places.count) places · descriptions from Wikipedia"
             let hasFavorites = friend.places.contains { MemoryStore.shared.isFavorite($0) }
             if filterOptions.favoritesOnly && !hasFavorites {
                 showStateMessage(icon: "heart",
@@ -117,7 +118,8 @@ class PlacesListViewController: UIViewController {
                                  canRetry: false)
             }
         case .error:
-            subtitleLabel.text = "Couldn't reach Wikipedia"
+            titleLabel.text = "\(friend.name)'s places"
+            subtitleLabel.text = ""
             showStateMessage(icon: "wifi.slash",
                              title: "Couldn't load place info",
                              message: "Check your connection and try again. Your saved memories are still here.",
@@ -220,6 +222,7 @@ class PlacesListViewController: UIViewController {
         }
         filterController.options = filterOptions
         filterController.availablePlaceCount = friend.places.count
+        filterController.places = friend.places
         filterController.onApply = { [weak self] selectedOptions in
             guard let self = self else { return }
             self.filterOptions = selectedOptions

@@ -48,7 +48,20 @@ class MapViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
         refreshFromStore()
+        updateSegmentTitles()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
+    }
+
+    private func updateSegmentTitles() {
+        for (index, friend) in friends.enumerated() where index < friendSegmentedControl.numberOfSegments {
+            friendSegmentedControl.setTitle("● \(friend.name) · \(friend.places.count)", forSegmentAt: index)
+        }
     }
 
     /// Memories can be edited on other screens (the list, the detail screen).
@@ -90,9 +103,9 @@ class MapViewController: UIViewController {
         }
         view.addSubview(placeCardView)
         NSLayoutConstraint.activate([
-            placeCardView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
-            placeCardView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-            placeCardView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14)
+            placeCardView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 26),
+            placeCardView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -26),
+            placeCardView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -18)
         ])
     }
 
@@ -130,7 +143,7 @@ class MapViewController: UIViewController {
         navigationController?.pushViewController(detailVC, animated: true)
     }
 
-    @objc private func listTapped() {
+    @IBAction private func listTapped() {
         let storyboard = UIStoryboard(name: "Places", bundle: nil)
         guard let placesVC = storyboard.instantiateViewController(
             withIdentifier: "PlacesListViewController"
@@ -155,20 +168,16 @@ class MapViewController: UIViewController {
         navigationItem.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.tintColor = .white
 
-        let listButton = UIBarButtonItem(
-            title: "List",
-            style: .plain,
-            target: self,
-            action: #selector(listTapped)
-        )
-        listButton.tintColor = .white
-        navigationItem.rightBarButtonItem = listButton
+        (view.viewWithTag(101) as? UILabel)?.font = Theme.title(22)
+        mapView.layer.cornerRadius = 20
+        mapView.layer.borderWidth = 3
+        mapView.layer.borderColor = UIColor.white.cgColor
 
         let font = Theme.text(14, weight: "Medium")
-        friendSegmentedControl.backgroundColor = Theme.rust
+        friendSegmentedControl.backgroundColor = Theme.lavender
         friendSegmentedControl.selectedSegmentTintColor = .white
         friendSegmentedControl.setTitleTextAttributes(
-            [.foregroundColor: UIColor.white, .font: font], for: .normal
+            [.foregroundColor: Theme.titleDark, .font: font], for: .normal
         )
         friendSegmentedControl.setTitleTextAttributes(
             [.foregroundColor: Theme.titleDark, .font: font], for: .selected

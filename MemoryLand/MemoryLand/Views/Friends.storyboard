@@ -138,7 +138,7 @@
 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yK8-E7-EHk">
     <rect key="frame" x="16" y="8" width="361" height="58"/>
     <subviews>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="More friends coming soon" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UsW-cj-GKD">
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="＋  More friends coming in a later version" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UsW-cj-GKD">
     <rect key="frame" x="16" y="20" width="329" height="18"/>
     <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="14"/>
     <color key="textColor" name="TextGray"/>

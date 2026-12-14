@@ -33,12 +33,18 @@ final class PlaceMapCardView: UIView {
         photoImageView.image = PhotoStore.image(named: place.coverPhotoName)
         photoImageView.accessibilityLabel = "Photo of \(place.name)"
         nameLabel.text = place.name
-        countLabel.text = place.memoriesText
+        countLabel.text = "\(place.location) · \(place.memoriesText)"
 
         let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .none
-        dateLabel.text = formatter.string(from: place.visitDate)
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.dateFormat = "LLLL yyyy"
+        let icon = NSTextAttachment()
+        icon.image = UIImage(systemName: "calendar")?.withTintColor(Theme.rust)
+        icon.bounds = CGRect(x: 0, y: -2, width: 12, height: 12)
+        let date = NSMutableAttributedString()
+        date.append(NSAttributedString(attachment: icon))
+        date.append(NSAttributedString(string: " " + formatter.string(from: place.visitDate)))
+        dateLabel.attributedText = date
     }
 
     private func setUpView() {
@@ -60,9 +66,11 @@ final class PlaceMapCardView: UIView {
         photoImageView.backgroundColor = Theme.lavender
 
         nameLabel.translatesAutoresizingMaskIntoConstraints = false
-        nameLabel.font = Theme.text(16, weight: "Bold")
-        nameLabel.textColor = Theme.titleDark
-        nameLabel.numberOfLines = 2
+        nameLabel.font = Theme.card(16)
+        nameLabel.textColor = UIColor(named: "MemoryBlue") ?? Theme.navy
+        nameLabel.numberOfLines = 1
+        nameLabel.adjustsFontSizeToFitWidth = true
+        nameLabel.minimumScaleFactor = 0.7
 
         countLabel.translatesAutoresizingMaskIntoConstraints = false
         countLabel.font = Theme.text(12, weight: "Medium")
@@ -85,25 +93,28 @@ final class PlaceMapCardView: UIView {
         openButton.titleLabel?.font = Theme.text(13, weight: "Bold")
         openButton.addTarget(self, action: #selector(openTapped), for: .touchUpInside)
 
-        let detailsStack = UIStackView(arrangedSubviews: [nameLabel, countLabel, dateLabel, UIView(), openButton])
+        let detailsStack = UIStackView(arrangedSubviews: [nameLabel, countLabel, dateLabel])
         detailsStack.translatesAutoresizingMaskIntoConstraints = false
         detailsStack.axis = .vertical
         detailsStack.alignment = .leading
-        detailsStack.spacing = 5
+        detailsStack.spacing = 3
 
         addSubview(photoImageView)
         addSubview(detailsStack)
+        addSubview(openButton)
+        openButton.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         NSLayoutConstraint.activate([
-            heightAnchor.constraint(equalToConstant: 142),
+            heightAnchor.constraint(equalToConstant: 80),
             photoImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 12),
-            photoImageView.topAnchor.constraint(equalTo: topAnchor, constant: 12),
-            photoImageView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -12),
-            photoImageView.widthAnchor.constraint(equalToConstant: 116),
-            detailsStack.leadingAnchor.constraint(equalTo: photoImageView.trailingAnchor, constant: 14),
-            detailsStack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
-            detailsStack.topAnchor.constraint(equalTo: topAnchor, constant: 12),
-            detailsStack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -12),
+            photoImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
+            photoImageView.widthAnchor.constraint(equalToConstant: 56),
+            photoImageView.heightAnchor.constraint(equalToConstant: 56),
+            detailsStack.leadingAnchor.constraint(equalTo: photoImageView.trailingAnchor, constant: 10),
+            detailsStack.trailingAnchor.constraint(equalTo: openButton.leadingAnchor, constant: -8),
+            detailsStack.centerYAnchor.constraint(equalTo: centerYAnchor),
+            openButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -12),
+            openButton.centerYAnchor.constraint(equalTo: centerYAnchor),
             openButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 32)
         ])
     }
