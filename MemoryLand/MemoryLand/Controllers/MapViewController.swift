@@ -24,6 +24,9 @@ class MapViewController: UIViewController {
     private var selectedPlace: Place?
     /// What was chosen in the Filter sheet; the map shows only matching pins.
     private var filterOptions = PlaceFilterOptions()
+    /// The line of the trip and a timer that "draws" it little by little.
+    private var routeRenderer: MKPolylineRenderer?
+    private var routeTimer: Timer?
     private let placeCardView = PlaceMapCardView()
 
     /// The middle of the USA, zoomed out so all the states fit on screen.
@@ -95,7 +98,37 @@ class MapViewController: UIViewController {
         for (index, place) in places.enumerated() {
             mapView.addAnnotation(PlaceMapAnnotation(place: place, number: index + 1))
         }
+        showRoute(through: places)
         mapView.setRegion(usaRegion, animated: true)
+    }
+
+    // MARK: - Trip route
+
+    /// Connects the places with one line in the order they were visited (oldest first).
+    private func showRoute(through places: [Place]) {
+        routeTimer?.invalidate()
+        routeRenderer = nil
+        mapView.removeOverlays(mapView.overlays)
+        guard places.count > 1 else { return }
+
+        let byDate = places.sorted { $0.visitDate < $1.visitDate }
+        let coordinates = byDate.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
+        let route = MKPolyline(coordinates: coordinates, count: coordinates.count)
+        // .aboveRoads keeps the line under the pins
+        mapView.addOverlay(route, level: .aboveRoads)
+    }
+
+    /// Makes the line a bit longer every 1/50 of a second until it is complete.
+    @objc private func drawRouteStep() {
+        guard let renderer = routeRenderer else {
+            routeTimer?.invalidate()
+            return
+        }
+        renderer.strokeEnd = min(1, renderer.strokeEnd + 0.025)
+        renderer.setNeedsDisplay()
+        if renderer.strokeEnd >= 1 {
+            routeTimer?.invalidate()
+        }
     }
 
     // MARK: - Place card
@@ -118,8 +151,17 @@ class MapViewController: UIViewController {
         let place = currentFriend.places.first(where: { $0.id == place.id }) ?? place
         selectedPlace = place
         placeCardView.configure(with: place)
-        placeCardView.isHidden = false
         view.bringSubviewToFront(placeCardView)
+
+        // the card slides up with a small bounce when it appears
+        guard placeCardView.isHidden else { return }
+        placeCardView.isHidden = false
+        placeCardView.alpha = 0
+        placeCardView.transform = CGAffineTransform(translationX: 0, y: 120)
+        UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 0.5) {
+            self.placeCardView.alpha = 1
+            self.placeCardView.transform = .identity
+        }
     }
 
     private func hideCard() {
@@ -260,6 +302,7 @@ class MapViewController: UIViewController {
     @IBAction private func friendChanged(_ sender: UISegmentedControl) {
         let index = sender.selectedSegmentIndex
         guard index >= 0, index < friends.count else { return }
+        Haptics.tap()
         showPlaces(of: friends[index])
     }
 }
@@ -281,7 +324,29 @@ extension MapViewController: MKMapViewDelegate {
 
     func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
         guard let annotation = view.annotation as? PlaceMapAnnotation else { return }
+        Haptics.tap()
         showCard(for: annotation.place)
+        // fly closer to the chosen place
+        let region = MKCoordinateRegion(center: annotation.coordinate, latitudinalMeters: 900_000, longitudinalMeters: 900_000)
+        mapView.setRegion(region, animated: true)
+    }
+
+    /// Draws the trip line in rust, starting empty so the timer can "draw" it.
+    func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
+        guard let route = overlay as? MKPolyline else {
+            return MKOverlayRenderer(overlay: overlay)
+        }
+        let renderer = MKPolylineRenderer(polyline: route)
+        renderer.strokeColor = Theme.rust.withAlphaComponent(0.85)
+        renderer.lineWidth = 3
+        renderer.lineDashPattern = [8, 6]
+        renderer.lineCap = .round
+        renderer.strokeEnd = 0
+        routeRenderer = renderer
+
+        routeTimer?.invalidate()
+        routeTimer = Timer.scheduledTimer(timeInterval: 0.02, target: self, selector: #selector(drawRouteStep), userInfo: nil, repeats: true)
+        return renderer
     }
 
     func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
@@ -289,5 +354,11 @@ extension MapViewController: MKMapViewDelegate {
         // Keep the card visible if another place is already selected.
         guard mapView.selectedAnnotations.isEmpty else { return }
         hideCard()
+        // tapped on the empty map: go back to the whole USA,
+        // unless MapKit is just switching to another pin
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.mapView.selectedAnnotations.isEmpty else { return }
+            self.mapView.setRegion(self.usaRegion, animated: true)
+        }
     }
 }
