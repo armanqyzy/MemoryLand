@@ -29,7 +29,12 @@ class DiscoverViewController: UIViewController {
     /// Real Wikipedia by default. Swap in `MockPlaceInfoService()` to work offline.
     var service: any PlaceInfoLoading = WikiService()
 
+    /// What is shown in the table (in the chosen order).
     private var attractions: [PlaceInfo] = []
+    /// The same places in the order Wikipedia sent them, so "Default order" can bring it back.
+    private var loadedAttractions: [PlaceInfo] = []
+    /// Chosen in the Filter menu.
+    private var sortsAToZ = false
     private let skeletonRowCount = 4
     /// Ignore callbacks from an earlier request if the user retries before it finishes.
     private var requestID = UUID()
@@ -43,7 +48,7 @@ class DiscoverViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpStyle()
-        setUpMapButton()
+        setUpBarButtons()
         tableView.dataSource = self
         tableView.delegate = self
         loadAttractions()
@@ -55,6 +60,7 @@ class DiscoverViewController: UIViewController {
         requestID = UUID()
         let currentRequestID = requestID
         attractions = []
+        loadedAttractions = []
         screenState = .loading
 
         // The service calls back on the main thread, so the UI can be updated right here.
@@ -62,10 +68,12 @@ class DiscoverViewController: UIViewController {
             guard let self = self, self.requestID == currentRequestID else { return }
             switch result {
             case .success(let infos):
-                self.attractions = infos
+                self.loadedAttractions = infos
+                self.attractions = self.sorted(infos)
                 self.screenState = infos.isEmpty ? .empty : .loaded
             case .failure:
                 self.attractions = []
+                self.loadedAttractions = []
                 self.screenState = .error
             }
         }
@@ -119,10 +127,14 @@ class DiscoverViewController: UIViewController {
     // MARK: - Styling
 
     private func setUpStyle() {
-        titleLabel.font = Theme.title(24)
+        titleLabel.font = Theme.text(26, weight: "Bold")
         titleLabel.textColor = .white
         titleLabel.adjustsFontSizeToFitWidth = true
         titleLabel.minimumScaleFactor = 0.6
+
+        // the flag behind the header is white in places, a soft shadow keeps white text readable
+        addTextShadow(to: titleLabel)
+        addTextShadow(to: subtitleLabel)
 
         subtitleLabel.font = Theme.text(13)
         subtitleLabel.textColor = .white
@@ -167,26 +179,70 @@ class DiscoverViewController: UIViewController {
         navigationItem.compactAppearance = appearance
     }
 
-    /// "Map →" button in the top right corner that goes back to the main map.
-    private func setUpMapButton() {
-        var config = UIButton.Configuration.plain()
-        config.title = "Map"
-        config.image = UIImage(systemName: "arrow.right")
-        config.imagePlacement = .trailing
-        config.imagePadding = 6
-        config.baseForegroundColor = .white
-        config.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8)
-        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+    /// "‹ Map" on the left (goes back to the map) and a white "Filter" pill on the right, like in Figma.
+    private func setUpBarButtons() {
+        var mapConfig = UIButton.Configuration.plain()
+        mapConfig.title = "Map"
+        mapConfig.image = UIImage(systemName: "chevron.left")
+        mapConfig.imagePadding = 6
+        mapConfig.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
+        mapConfig.baseForegroundColor = .white
+        mapConfig.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 8)
+        mapConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming
             outgoing.font = Theme.text(16, weight: "Medium")
             return outgoing
         }
+        let mapButton = UIButton(configuration: mapConfig)
+        mapButton.addTarget(self, action: #selector(mapTapped), for: .touchUpInside)
+        mapButton.accessibilityLabel = "Back to map"
+        addTextShadow(to: mapButton)
+        navigationItem.leftBarButtonItem = UIBarButtonItem(customView: mapButton)
 
-        let button = UIButton(configuration: config)
-        button.addTarget(self, action: #selector(mapTapped), for: .touchUpInside)
-        button.accessibilityLabel = "Map"
-        button.accessibilityHint = "Go back to the main map"
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
+        var filterConfig = UIButton.Configuration.filled()
+        filterConfig.title = "Filter"
+        filterConfig.baseBackgroundColor = .white
+        filterConfig.baseForegroundColor = Theme.titleDark
+        filterConfig.cornerStyle = .capsule
+        filterConfig.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16)
+        filterConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = Theme.text(14, weight: "Medium")
+            return outgoing
+        }
+        let filterButton = UIButton(configuration: filterConfig)
+        // tapping opens a small menu with the two sort orders
+        filterButton.menu = UIMenu(title: "Sort attractions", children: [
+            UIAction(title: "Default order") { [weak self] _ in
+                self?.changeSort(aToZ: false)
+            },
+            UIAction(title: "A to Z") { [weak self] _ in
+                self?.changeSort(aToZ: true)
+            }
+        ])
+        filterButton.showsMenuAsPrimaryAction = true
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: filterButton)
+    }
+
+    /// Small dark shadow under white text, so it can be read on the white parts of the flag.
+    private func addTextShadow(to view: UIView) {
+        view.layer.shadowColor = UIColor.black.cgColor
+        view.layer.shadowOpacity = 0.45
+        view.layer.shadowRadius = 3
+        view.layer.shadowOffset = CGSize(width: 0, height: 1)
+    }
+
+    // MARK: - Sorting
+
+    private func sorted(_ infos: [PlaceInfo]) -> [PlaceInfo] {
+        guard sortsAToZ else { return infos }
+        return infos.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    private func changeSort(aToZ: Bool) {
+        sortsAToZ = aToZ
+        attractions = sorted(loadedAttractions)
+        tableView.reloadData()
     }
 
     // MARK: - Actions
