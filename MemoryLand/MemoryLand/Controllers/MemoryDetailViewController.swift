@@ -245,6 +245,7 @@ class MemoryDetailViewController: UIViewController {
         guard memoryIndex > 0 else { return }
         memoryIndex -= 1
         photoIndex = 0
+        slidePhoto(from: .fromLeft)
         showPlace()
     }
 
@@ -252,6 +253,7 @@ class MemoryDetailViewController: UIViewController {
         guard let place = place, memoryIndex < place.memories.count - 1 else { return }
         memoryIndex += 1
         photoIndex = 0
+        slidePhoto(from: .fromRight)
         showPlace()
     }
 
@@ -327,14 +329,28 @@ class MemoryDetailViewController: UIViewController {
     @IBAction private func photoSwipedLeft(_ sender: UISwipeGestureRecognizer) {
         guard photoIndex < photoNames.count - 1 else { return }
         photoIndex += 1
+        slidePhoto(from: .fromRight)
         showPhoto()
     }
 
     @IBAction private func photoSwipedRight(_ sender: UISwipeGestureRecognizer) {
         guard photoIndex > 0 else { return }
         photoIndex -= 1
+        slidePhoto(from: .fromLeft)
         showPhoto()
     }
+
+    /// The new photo slides in from the side, like in the Photos app.
+    /// Next photo comes from the right, previous one from the left.
+    private func slidePhoto(from side: CATransitionSubtype) {
+        let transition = CATransition()
+        transition.type = .push
+        transition.subtype = side
+        transition.duration = 0.3
+        transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        photoImageView.layer.add(transition, forKey: "slide")
+    }
+
 }
 
 // MARK: - EditMemoryViewControllerDelegate

@@ -87,17 +87,34 @@ class PhotoViewerViewController: UIViewController {
     @IBAction private func photoSwipedLeft(_ sender: UISwipeGestureRecognizer) {
         guard photoIndex < photoNames.count - 1 else { return }
         photoIndex += 1
+        slidePhoto(from: .fromRight)
         showPhoto()
     }
 
     @IBAction private func photoSwipedRight(_ sender: UISwipeGestureRecognizer) {
         guard photoIndex > 0 else { return }
         photoIndex -= 1
+        slidePhoto(from: .fromLeft)
         showPhoto()
     }
 
+    /// The new photo slides in from the side, like in the Photos app.
+    /// Next photo comes from the right, previous one from the left.
+    private func slidePhoto(from side: CATransitionSubtype) {
+        let transition = CATransition()
+        transition.type = .push
+        transition.subtype = side
+        transition.duration = 0.3
+        transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        photoImageView.layer.add(transition, forKey: "slide")
+    }
+
+
     @objc private func thumbnailTapped(_ sender: UIButton) {
-        photoIndex = sender.tag
-        showPhoto()
+        // fade between photos when a small picture below is tapped
+        UIView.transition(with: photoImageView, duration: 0.25, options: .transitionCrossDissolve) {
+            self.photoIndex = sender.tag
+            self.showPhoto()
+        }
     }
 }

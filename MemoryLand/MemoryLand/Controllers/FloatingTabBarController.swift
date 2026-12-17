@@ -40,6 +40,13 @@ class FloatingTabBarController: UITabBarController {
         // every screen keeps its content above the capsule
         for controller in viewControllers ?? [] {
             controller.additionalSafeAreaInsets.bottom = barHeight + 8
+
+            // Swipe from the left edge to go back. iOS turns it off when the navigation bar
+            // is hidden or the back button is our own, so we decide ourselves when it may start.
+            if let navigation = controller as? UINavigationController {
+                navigation.interactivePopGestureRecognizer?.isEnabled = true
+                navigation.interactivePopGestureRecognizer?.delegate = self
+            }
         }
     }
 
@@ -134,5 +141,17 @@ class FloatingTabBarController: UITabBarController {
                 sender.transform = .identity
             }
         })
+    }
+}
+
+// MARK: - UIGestureRecognizerDelegate
+
+extension FloatingTabBarController: UIGestureRecognizerDelegate {
+
+    /// The back swipe works only when there is a screen to go back to
+    /// (on the first screen of a tab it would freeze the app).
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard let navigation = selectedViewController as? UINavigationController else { return false }
+        return navigation.viewControllers.count > 1
     }
 }
