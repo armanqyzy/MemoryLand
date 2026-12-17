@@ -1,45 +1,32 @@
 # Memory Land
 
-Our iOS final project. It shows the places two friends visited in the USA. You can see them on a map, open a place and read the stories and photos.
+This is our final project for the iOS course. We both spent time in the USA (Anara on Work and Travel, Louay as a YES exchange student) and had a lot of photos and stories from different places, so we made an app that puts them on one map.
 
-## What you can do
+## What it does
 
-- Switch between Anara and Louay on the map
-- See the trip route: places are connected in the order they were visited
-- Tap a pin to zoom in, then Open to see the memories
-- Filter the map and the places list (category, state, favorites, sort order)
-- Swipe between all memories of a place
-- Add a new memory, edit it or delete it (photos from the gallery too)
-- Mark places as favorites; edits and favorites stay after restart
-- Swipe photos and open them full screen
-- Read about each place from Wikipedia ("About this place")
-- Share a memory
-- Browse tourist attractions in the Discover tab, filter them, pull down to refresh
+On the map you switch between Anara and Louay and see their places as numbered pins. The pins are connected by a dashed line in the order we visited them. Tap a pin and the map zooms in, then Open shows the memory.
 
-## Built with
+On the memory screen you can swipe through the photos, open them full screen and switch between all memories of that place. You can add a new memory with photos from the gallery, edit it or delete it. Under the story there is a short "About this place" text from Wikipedia.
 
-- Swift and UIKit
-- Storyboards and Auto Layout
-- MapKit (custom pins, route overlay)
-- URLSession and Codable (Wikipedia REST API)
-- UserDefaults for saving edits and favorites
-- Kingfisher for loading images
+Other things:
 
-## API
+- favorites (the heart), they stay after you close the app, same as the edits
+- filter and sort for the map and the places list (category, state, favorites)
+- share a memory
+- Discover tab with 10 famous places in the USA from Wikipedia, you can filter them and pull down to refresh
 
-Place descriptions come from the Wikipedia REST API:
-https://en.wikipedia.org/api/rest_v1/
+## How we built it
+
+Swift and UIKit with storyboards and Auto Layout. The map is MapKit with our own pins and a polyline for the route. Wikipedia info is loaded with URLSession and decoded with Codable. Edits and favorites are saved in UserDefaults, photos picked from the gallery go to the Documents folder. Kingfisher loads the pictures in Discover.
+
+API we used: https://en.wikipedia.org/api/rest_v1/
 
 ## How to run
 
-1. Clone the repo
-2. Open `MemoryLand/MemoryLand.xcodeproj` in Xcode
-3. Wait until Xcode downloads the packages (Kingfisher)
-4. Pick an iPhone simulator (iOS 17 or newer) and press Cmd+R
+Clone the repo and open `MemoryLand/MemoryLand.xcodeproj` in Xcode. Xcode downloads Kingfisher by itself, it takes a minute the first time. Then pick any iPhone simulator with iOS 17 or newer and press Cmd+R.
 
-You need internet for the Wikipedia info. Your own memories work offline.
+Wikipedia parts need internet, everything else works offline.
 
 ## Team
 
-- Louay Ziani
-- Armankyzy Anara
+Louay Ziani and Armankyzy Anara
