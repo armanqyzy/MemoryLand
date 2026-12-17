@@ -23,6 +23,9 @@ final class MemoryStore {
         var favoriteKeys: Set<String>
         /// Edited memories. The key is "<place key>#<index of the memory in the place>".
         var editedMemories: [String: Memory]
+        /// The whole list of memories of a place after one was added or deleted.
+        /// The key is the place key. Optional, so data saved by older versions still loads.
+        var savedMemories: [String: [Memory]]?
     }
 
     private static let defaultsKey = "MemoryLand.memoryStore"
@@ -46,7 +49,7 @@ final class MemoryStore {
                 favoriteKeys.insert(place.storageKey)
             }
         }
-        return Snapshot(favoriteKeys: favoriteKeys, editedMemories: [:])
+        return Snapshot(favoriteKeys: favoriteKeys, editedMemories: [:], savedMemories: [:])
     }
 
     /// Nil when nothing was saved yet or the saved data can't be read.
@@ -112,8 +115,21 @@ extension MemoryStore {
     }
 
     /// The place with its saved edits put in place of the original memories.
+    /// Saves all memories of a place (after adding, editing or deleting one).
+    func saveMemories(_ memories: [Memory], of place: Place) {
+        var saved = snapshot.savedMemories ?? [:]
+        saved[place.storageKey] = memories
+        snapshot.savedMemories = saved
+        save()
+    }
+
     func applyingEdits(to place: Place) -> Place {
         var editedPlace = place
+        // a full saved list wins over single edits
+        if let memories = snapshot.savedMemories?[place.storageKey] {
+            editedPlace.memories = memories
+            return editedPlace
+        }
         for index in editedPlace.memories.indices {
             if let memory = snapshot.editedMemories[MemoryStore.editKey(for: place, at: index)] {
                 editedPlace.memories[index] = memory
