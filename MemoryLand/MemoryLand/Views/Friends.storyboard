@@ -198,7 +198,7 @@
         <scene sceneID="wcL-Rd-kZE">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="eWS-e2-DT1" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Friends" image="person.2" id="MaU-ru-MZ1"/>
+                    <tabBarItem key="tabBarItem" title="Friends" image="person.2" catalog="system" id="MaU-ru-MZ1"/>
                     <toolbarItems/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="eSt-gj-ddd">
@@ -217,7 +217,7 @@
     </scenes>
     <resources>
         <image name="background" width="665" height="1182"/>
-        <image name="person.2" width="128" height="128"/>
+        <image name="person.2" catalog="system" width="128" height="81"/>
         <namedColor name="Lavender">
             <color red="0.81176470588235294" green="0.83921568627450982" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

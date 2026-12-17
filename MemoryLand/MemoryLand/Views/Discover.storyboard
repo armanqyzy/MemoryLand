@@ -13,7 +13,7 @@
             <objects>
                 <!--Discover-->
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="rwF-iz-P2m" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Discover" image="safari" id="nZ2-S4-LBG"/>
+                    <tabBarItem key="tabBarItem" title="Discover" image="safari" catalog="system" id="nZ2-S4-LBG"/>
                     <toolbarItems/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" barStyle="black" id="zd6-GY-5sU">
@@ -276,6 +276,6 @@
     </scenes>
     <resources>
         <image name="background" width="665" height="1182"/>
-        <image name="safari" width="128" height="128"/>
+        <image name="safari" catalog="system" width="128" height="123"/>
     </resources>
 </document>
