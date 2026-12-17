@@ -38,7 +38,8 @@ class NumberedMapAnnotationView: MKAnnotationView {
         frame = CGRect(x: 0, y: 0, width: size, height: size)
         // move the circle up so it stands on the place, not covers it
         centerOffset = CGPoint(x: 0, y: -size / 2)
-        canShowCallout = true
+        // the white card at the bottom shows the place, so no MapKit bubble
+        canShowCallout = false
         // without this MapKit hides pins that overlap (New York and Niagara Falls)
         displayPriority = .required
 
@@ -56,6 +57,24 @@ class NumberedMapAnnotationView: MKAnnotationView {
         numberLabel.textColor = .white
         numberLabel.font = Theme.text(15, weight: "Bold")
         addSubview(numberLabel)
+    }
+
+    /// The selected pin grows and gets a rust glow around it, like in Figma.
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+        UIView.animate(withDuration: animated ? 0.2 : 0) {
+            self.transform = selected ? CGAffineTransform(scaleX: 1.3, y: 1.3) : .identity
+        }
+        layer.shadowColor = selected ? Theme.rust.cgColor : UIColor.black.cgColor
+        layer.shadowOpacity = selected ? 0.7 : 0.2
+        layer.shadowRadius = selected ? 12 : 3
+        layer.shadowOffset = selected ? .zero : CGSize(width: 0, height: 2)
+        zPriority = selected ? .max : .defaultUnselected
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        transform = .identity
     }
 
     private func showNumber() {
