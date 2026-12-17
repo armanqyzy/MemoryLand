@@ -74,6 +74,7 @@ class PlacesListViewController: UIViewController {
 
     private func toggleFavorite(_ place: Place) {
         MemoryStore.shared.toggleFavorite(place)
+        Haptics.tap()
         applyFilters()
     }
   

@@ -129,6 +129,7 @@ class AttractionDetailViewController: UIViewController {
     @IBAction private func favoriteTapped(_ sender: UIButton) {
         guard let info = info else { return }
         MemoryStore.shared.toggleFavorite(info)
+        Haptics.tap()
         updateFavoriteButton()
     }
 
