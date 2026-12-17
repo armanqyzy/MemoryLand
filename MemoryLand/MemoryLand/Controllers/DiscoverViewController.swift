@@ -36,6 +36,8 @@ class DiscoverViewController: UIViewController {
     /// What was chosen in the Filter sheet.
     private var filterOptions = PlaceFilterOptions()
     private var filterButton: UIButton?
+    /// Pull the list down to load everything from Wikipedia again.
+    private let refreshControl = UIRefreshControl()
     private let skeletonRowCount = 4
     /// Ignore callbacks from an earlier request if the user retries before it finishes.
     private var requestID = UUID()
@@ -52,6 +54,9 @@ class DiscoverViewController: UIViewController {
         setUpBarButtons()
         tableView.dataSource = self
         tableView.delegate = self
+        refreshControl.tintColor = .white
+        refreshControl.addTarget(self, action: #selector(pulledToRefresh), for: .valueChanged)
+        tableView.refreshControl = refreshControl
         loadAttractions()
     }
 
@@ -67,6 +72,7 @@ class DiscoverViewController: UIViewController {
         // The service calls back on the main thread, so the UI can be updated right here.
         service.loadInfos(for: Attractions.wikipediaTitles) { [weak self] result in
             guard let self = self, self.requestID == currentRequestID else { return }
+            self.refreshControl.endRefreshing()
             switch result {
             case .success(let infos):
                 self.loadedAttractions = infos
@@ -258,6 +264,11 @@ class DiscoverViewController: UIViewController {
     }
 
     // MARK: - Actions
+
+    @objc private func pulledToRefresh() {
+        Haptics.tap()
+        loadAttractions()
+    }
 
     @IBAction private func retryTapped() {
         loadAttractions()
