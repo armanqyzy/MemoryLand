@@ -33,8 +33,9 @@ class DiscoverViewController: UIViewController {
     private var attractions: [PlaceInfo] = []
     /// The same places in the order Wikipedia sent them, so "Default order" can bring it back.
     private var loadedAttractions: [PlaceInfo] = []
-    /// Chosen in the Filter menu.
-    private var sortsAToZ = false
+    /// What was chosen in the Filter sheet.
+    private var filterOptions = PlaceFilterOptions()
+    private var filterButton: UIButton?
     private let skeletonRowCount = 4
     /// Ignore callbacks from an earlier request if the user retries before it finishes.
     private var requestID = UUID()
@@ -69,8 +70,7 @@ class DiscoverViewController: UIViewController {
             switch result {
             case .success(let infos):
                 self.loadedAttractions = infos
-                self.attractions = self.sorted(infos)
-                self.screenState = infos.isEmpty ? .empty : .loaded
+                self.applyFilters()
             case .failure:
                 self.attractions = []
                 self.loadedAttractions = []
@@ -99,10 +99,17 @@ class DiscoverViewController: UIViewController {
         case .empty:
             loadingIndicator.stopAnimating()
             subtitleLabel.text = "Descriptions from Wikipedia"
-            showStateMessage(icon: "mappin.slash",
-                             title: "Nothing to show yet",
-                             message: "Wikipedia didn't send back any attractions.",
-                             canRetry: true)
+            if loadedAttractions.isEmpty {
+                showStateMessage(icon: "mappin.slash",
+                                 title: "Nothing to show yet",
+                                 message: "Wikipedia didn't send back any attractions.",
+                                 canRetry: true)
+            } else {
+                showStateMessage(icon: "line.3.horizontal.decrease.circle",
+                                 title: "No matching places",
+                                 message: "Try changing or resetting your filters.",
+                                 canRetry: false)
+            }
         case .error:
             loadingIndicator.stopAnimating()
             subtitleLabel.text = "Descriptions from Wikipedia"
@@ -210,18 +217,10 @@ class DiscoverViewController: UIViewController {
             outgoing.font = Theme.text(14, weight: "Medium")
             return outgoing
         }
-        let filterButton = UIButton(configuration: filterConfig)
-        // tapping opens a small menu with the two sort orders
-        filterButton.menu = UIMenu(title: "Sort attractions", children: [
-            UIAction(title: "Default order") { [weak self] _ in
-                self?.changeSort(aToZ: false)
-            },
-            UIAction(title: "A to Z") { [weak self] _ in
-                self?.changeSort(aToZ: true)
-            }
-        ])
-        filterButton.showsMenuAsPrimaryAction = true
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: filterButton)
+        let button = UIButton(configuration: filterConfig)
+        button.addTarget(self, action: #selector(filterTapped), for: .touchUpInside)
+        filterButton = button
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
     }
 
     /// Small dark shadow under white text, so it can be read on the white parts of the flag.
@@ -232,17 +231,30 @@ class DiscoverViewController: UIViewController {
         view.layer.shadowOffset = CGSize(width: 0, height: 1)
     }
 
-    // MARK: - Sorting
+    // MARK: - Filtering
 
-    private func sorted(_ infos: [PlaceInfo]) -> [PlaceInfo] {
-        guard sortsAToZ else { return infos }
-        return infos.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    private func applyFilters() {
+        attractions = AttractionFiltering.apply(options: filterOptions, to: loadedAttractions)
+        screenState = attractions.isEmpty ? .empty : .loaded
     }
 
-    private func changeSort(aToZ: Bool) {
-        sortsAToZ = aToZ
-        attractions = sorted(loadedAttractions)
-        tableView.reloadData()
+    /// Opens the same "Filter & sort" sheet as the places list, set up for attractions.
+    @objc private func filterTapped() {
+        guard !loadedAttractions.isEmpty else { return }
+        let storyboard = UIStoryboard(name: "FilterSort", bundle: nil)
+        guard let filterController = storyboard.instantiateViewController(
+            withIdentifier: "FilterSortViewController"
+        ) as? FilterSortViewController else {
+            return
+        }
+        filterController.options = filterOptions
+        filterController.attractions = loadedAttractions
+        filterController.availablePlaceCount = loadedAttractions.count
+        filterController.onApply = { [weak self] selectedOptions in
+            self?.filterOptions = selectedOptions
+            self?.applyFilters()
+        }
+        present(filterController, animated: true)
     }
 
     // MARK: - Actions
