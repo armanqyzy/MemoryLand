@@ -240,7 +240,7 @@ enum SampleData {
                         note: "Fried shrimp for the whole table on our last evening.",
                         date: date(2023, 3, 26),
                         categories: [.food],
-                        photoNames: ["myrtle-beach-6"]
+                        photoNames: ["myrtle-beach-2"]
                     )
                 ]
             ),
