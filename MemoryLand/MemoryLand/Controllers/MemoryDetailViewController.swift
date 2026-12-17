@@ -24,6 +24,10 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var aboutTextLabel: UILabel!
     @IBOutlet private weak var readOnWikipediaButton: UIButton!
     @IBOutlet private weak var favoriteButton: UIButton!
+    @IBOutlet private weak var memorySwitcherStackView: UIStackView!
+    @IBOutlet private weak var previousMemoryButton: UIButton!
+    @IBOutlet private weak var memoryCounterLabel: UILabel!
+    @IBOutlet private weak var nextMemoryButton: UIButton!
 
 // Data
     var place: Place?
@@ -36,6 +40,8 @@ class MemoryDetailViewController: UIViewController {
     var service: any PlaceInfoLoading = WikiService()
 
     private var photoIndex = 0
+    /// Which memory of the place is shown now (0 is the first one).
+    private var memoryIndex = 0
 
     /// What Wikipedia said about the place, for the "About this place" card.
     private var placeInfo: PlaceInfo?
@@ -44,8 +50,10 @@ class MemoryDetailViewController: UIViewController {
         didSet { renderAbout() }
     }
 
+    /// The memory that is shown now. Nil if there is no place or the index is out of range.
     private var memory: Memory? {
-        place?.memories.first
+        guard let place = place, memoryIndex < place.memories.count else { return nil }
+        return place.memories[memoryIndex]
     }
 
     private var photoNames: [String] {
@@ -86,13 +94,14 @@ class MemoryDetailViewController: UIViewController {
 
         showPhoto()
         updateFavoriteButton()
+        updateMemorySwitcher()
     }
 
     /// Puts the edited memory in place of the old one, saves it and shows it again.
     private func updateMemory(_ newMemory: Memory) {
-        guard var updatedPlace = place, !updatedPlace.memories.isEmpty else { return }
-        updatedPlace.memories[0] = newMemory
-        MemoryStore.shared.saveEdit(newMemory, at: 0, in: updatedPlace)
+        guard var updatedPlace = place, memoryIndex < updatedPlace.memories.count else { return }
+        updatedPlace.memories[memoryIndex] = newMemory
+        MemoryStore.shared.saveEdit(newMemory, at: memoryIndex, in: updatedPlace)
         place = updatedPlace
         photoIndex = 0
         showPlace()
@@ -153,6 +162,16 @@ class MemoryDetailViewController: UIViewController {
         photoCounterLabel.isHidden = photoNames.count < 2
     }
 
+    /// Shows "Memory 2 of 3" and turns the arrows on or off.
+    /// A place with one memory doesn't need the row, so it is hidden.
+    private func updateMemorySwitcher() {
+        let count = place?.memories.count ?? 0
+        memorySwitcherStackView.isHidden = count < 2
+        memoryCounterLabel.text = "Memory \(memoryIndex + 1) of \(count)"
+        previousMemoryButton.isEnabled = memoryIndex > 0
+        nextMemoryButton.isEnabled = memoryIndex < count - 1
+    }
+
     /// Sets a tag's text but keeps its Montserrat font and keeps it on one line.
     private func setTag(_ button: UIButton, title: String) {
         guard var config = button.configuration else { return }
@@ -182,11 +201,29 @@ class MemoryDetailViewController: UIViewController {
         memoryCardView.layer.cornerRadius = 16
         aboutCardView.layer.cornerRadius = 16
         favoriteButton.layer.cornerRadius = 28
+        memoryCounterLabel.font = Theme.text(13, weight: "SemiBold")
+        memoryCounterLabel.textColor = .white
+        previousMemoryButton.tintColor = .white
+        nextMemoryButton.tintColor = .white
     }
 
 // Actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
+    }
+
+    @IBAction private func previousMemoryTapped(_ sender: UIButton) {
+        guard memoryIndex > 0 else { return }
+        memoryIndex -= 1
+        photoIndex = 0
+        showPlace()
+    }
+
+    @IBAction private func nextMemoryTapped(_ sender: UIButton) {
+        guard let place = place, memoryIndex < place.memories.count - 1 else { return }
+        memoryIndex += 1
+        photoIndex = 0
+        showPlace()
     }
 
     @IBAction private func editTapped(_ sender: UIButton) {
