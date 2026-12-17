@@ -269,6 +269,22 @@
 </label>
     </subviews>
 </stackView>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DEL-bt-001" userLabel="Delete Memory Button">
+    <rect key="frame" x="0" y="666" width="353" height="48"/>
+    <constraints>
+        <constraint firstAttribute="height" constant="48" id="DEL-ht-001"/>
+    </constraints>
+    <buttonConfiguration key="configuration" style="plain" image="trash" catalog="system" title="Delete memory" imagePadding="8" cornerStyle="capsule">
+        <backgroundConfiguration key="background">
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </backgroundConfiguration>
+        <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="15"/>
+        <color key="baseForegroundColor" name="Rust"/>
+    </buttonConfiguration>
+    <connections>
+        <action selector="deleteTapped:" destination="EMV-vc-001" eventType="touchUpInside" id="DEL-ac-001"/>
+    </connections>
+</button>
 </subviews>
         </stackView>
     </subviews>
@@ -300,6 +316,8 @@
                     </view>
                     <connections>
 <outlet property="saveButton" destination="SAV-bt-001" id="SAV-ol-001"/>
+<outlet property="headerLabel" destination="HDR-lb-001" id="HDR-ol-001"/>
+<outlet property="deleteButton" destination="DEL-bt-001" id="DEL-ol-001"/>
 <outlet property="photosStackView" destination="PHO-st-001" id="PHO-ol-001"/>
 <outlet property="addPhotoButton" destination="ADD-bt-001" id="ADD-ol-001"/>
 <outlet property="titleTextField" destination="TTL-tf-001" id="TTL-ol-001"/>
@@ -321,6 +339,7 @@
     </scenes>
     <resources>
         <image name="plus" catalog="system" width="128" height="119"/>
+        <image name="trash" catalog="system" width="117" height="128"/>
         <namedColor name="FormPink">
             <color red="1" green="0.87058823529411766" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

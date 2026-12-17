@@ -28,6 +28,7 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var previousMemoryButton: UIButton!
     @IBOutlet private weak var memoryCounterLabel: UILabel!
     @IBOutlet private weak var nextMemoryButton: UIButton!
+    @IBOutlet private weak var addMemoryButton: UIButton!
 
 // Data
     var place: Place?
@@ -42,6 +43,8 @@ class MemoryDetailViewController: UIViewController {
     private var photoIndex = 0
     /// Which memory of the place is shown now (0 is the first one).
     private var memoryIndex = 0
+    /// True while the form is open for a new memory (Add), false for Edit.
+    private var isAddingMemory = false
 
     /// What Wikipedia said about the place, for the "About this place" card.
     private var placeInfo: PlaceInfo?
@@ -98,10 +101,33 @@ class MemoryDetailViewController: UIViewController {
     }
 
     /// Puts the edited memory in place of the old one, saves it and shows it again.
+    /// Puts a new memory at the end, or the edited one in place of the shown one,
+    /// saves the whole list and shows it.
     private func updateMemory(_ newMemory: Memory) {
-        guard var updatedPlace = place, memoryIndex < updatedPlace.memories.count else { return }
-        updatedPlace.memories[memoryIndex] = newMemory
-        MemoryStore.shared.saveEdit(newMemory, at: memoryIndex, in: updatedPlace)
+        guard var updatedPlace = place else { return }
+        if isAddingMemory {
+            updatedPlace.memories.append(newMemory)
+            memoryIndex = updatedPlace.memories.count - 1
+        } else {
+            guard memoryIndex < updatedPlace.memories.count else { return }
+            updatedPlace.memories[memoryIndex] = newMemory
+        }
+        savePlace(updatedPlace)
+    }
+
+    /// Removes the shown memory and shows the one before it.
+    private func deleteShownMemory() {
+        guard var updatedPlace = place,
+              updatedPlace.memories.count > 1,
+              memoryIndex < updatedPlace.memories.count else { return }
+        updatedPlace.memories.remove(at: memoryIndex)
+        memoryIndex = max(0, memoryIndex - 1)
+        savePlace(updatedPlace)
+    }
+
+    /// Saves the memories in MemoryStore, shows the place again and tells the list or map.
+    private func savePlace(_ updatedPlace: Place) {
+        MemoryStore.shared.saveMemories(updatedPlace.memories, of: updatedPlace)
         place = updatedPlace
         photoIndex = 0
         showPlace()
@@ -154,6 +180,10 @@ class MemoryDetailViewController: UIViewController {
 
     private func showPhoto() {
         guard !photoNames.isEmpty else {
+            // a memory without photos shows the place's cover photo
+            if let place = place {
+                photoImageView.image = PhotoStore.image(named: place.coverPhotoName)
+            }
             photoCounterLabel.isHidden = true
             return
         }
@@ -231,7 +261,21 @@ class MemoryDetailViewController: UIViewController {
         guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
             return
         }
+        isAddingMemory = false
         editVC.memory = memory
+        editVC.canDelete = (place?.memories.count ?? 0) > 1
+        editVC.delegate = self
+        present(editVC, animated: true)
+    }
+
+    /// Opens the same form, empty, to add a new memory to this place.
+    @IBAction private func addMemoryTapped(_ sender: UIButton) {
+        let storyboard = UIStoryboard(name: "EditMemory", bundle: nil)
+        guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
+            return
+        }
+        isAddingMemory = true
+        editVC.memory = nil
         editVC.delegate = self
         present(editVC, animated: true)
     }
@@ -239,6 +283,7 @@ class MemoryDetailViewController: UIViewController {
     @IBAction private func favoriteTapped(_ sender: UIButton) {
         guard let place = place else { return }
         MemoryStore.shared.toggleFavorite(place)
+        Haptics.tap()
         updateFavoriteButton()
     }
 
@@ -299,6 +344,10 @@ extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
 
     func didSaveMemory(_ memory: Memory) {
         updateMemory(memory)
+    }
+
+    func didDeleteMemory() {
+        deleteShownMemory()
     }
 }
 

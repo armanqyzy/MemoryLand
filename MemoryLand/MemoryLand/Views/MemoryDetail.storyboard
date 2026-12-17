@@ -241,6 +241,22 @@
                                 <action selector="editTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-ed-002"/>
                             </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ADM-bt-001" userLabel="Add Memory Button">
+                                <rect key="frame" x="232" y="73" width="84" height="36"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="36" id="ADM-ht-001"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="plus" catalog="system" title="Add" imagePadding="4" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="14"/>
+                                    <color key="baseForegroundColor" name="TitleDark"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="addMemoryTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ADM-ac-001"/>
+                                </connections>
+                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1/3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CNT-lb-001" userLabel="Photo Counter Label">
                                 <rect key="frame" x="360.66666666666669" y="293.33333333333331" width="16.333333333333314" height="14.666666666666686"/>
                                 <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="12"/>
@@ -288,6 +304,8 @@
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="trailing" secondItem="CNT-lb-001" secondAttribute="trailing" constant="16" id="CNT-tr-003"/>
                             <constraint firstItem="EDT-bt-001" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" constant="14" id="EDT-tp-003"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="EDT-bt-001" secondAttribute="trailing" constant="16" id="EDT-tr-004"/>
+                            <constraint firstItem="EDT-bt-001" firstAttribute="leading" secondItem="ADM-bt-001" secondAttribute="trailing" constant="8" id="ADM-tr-001"/>
+                            <constraint firstItem="ADM-bt-001" firstAttribute="centerY" secondItem="EDT-bt-001" secondAttribute="centerY" id="ADM-cy-001"/>
                             <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="HRT-bt-001" secondAttribute="bottom" constant="8" id="HRT-bt-005"/>
                             <constraint firstItem="HRT-bt-001" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="HRT-ld-004"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
@@ -317,6 +335,7 @@
                         <outlet property="memoryTextLabel" destination="MEM-tx-001" id="iSL-Ev-v7M"/>
                         <outlet property="photoImageView" destination="tRn-M4-0Uf" id="6QT-jL-dCl"/>
                         <outlet property="titleLabel" destination="TTL-lb-001" id="b1n-Ci-4X1"/>
+                        <outlet property="addMemoryButton" destination="ADM-bt-001" id="ADM-ol-001"/>
                         <outlet property="memorySwitcherStackView" destination="MSW-st-001" id="MSW-ol-001"/>
                         <outlet property="previousMemoryButton" destination="MSW-pv-001" id="MSW-ol-002"/>
                         <outlet property="memoryCounterLabel" destination="MSW-lb-001" id="MSW-ol-003"/>
@@ -346,6 +365,7 @@
     <resources>
         <image name="chevron.left" catalog="system" width="97" height="128"/>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
+        <image name="plus" catalog="system" width="128" height="119"/>
         <image name="grand-canyon-1" width="306" height="384"/>
         <image name="heart" catalog="system" width="128" height="107"/>
         <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>

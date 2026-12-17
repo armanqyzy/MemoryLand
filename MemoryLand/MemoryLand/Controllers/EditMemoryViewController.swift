@@ -9,6 +9,7 @@ import UIKit
 
 protocol EditMemoryViewControllerDelegate: AnyObject {
     func didSaveMemory(_ memory: Memory)
+    func didDeleteMemory()
 }
 class EditMemoryViewController: UIViewController {
 
@@ -21,10 +22,15 @@ class EditMemoryViewController: UIViewController {
     @IBOutlet private weak var noteTextView: UITextView!
     @IBOutlet private weak var counterLabel: UILabel!
     @IBOutlet private weak var saveButton: UIButton!
+    @IBOutlet private weak var headerLabel: UILabel!
+    @IBOutlet private weak var deleteButton: UIButton!
 
 // Data
     /// The memory we are editing. Set by the screen that opens this form.
+    /// Nil means a new memory: the form starts empty.
     var memory: Memory?
+    /// A place keeps at least one memory, so the detail screen turns Delete off for the last one.
+    var canDelete = false
     /// screen that opened the form, and it gets the edited memory on save
     weak var delegate: EditMemoryViewControllerDelegate?
     
@@ -43,11 +49,27 @@ class EditMemoryViewController: UIViewController {
         setUpStyle()
         setUpDatePicker()
         showMemory()
+        setUpMode()
+    }
+
+    /// The same form is used to add a new memory and to edit one.
+    private func setUpMode() {
+        let isNew = memory == nil
+        headerLabel.text = isNew ? "New memory" : "Edit memory"
+        deleteButton.isHidden = isNew || !canDelete
     }
 
 // Showing data
     private func showMemory() {
-        guard let memory = memory else { return }
+        guard let memory = memory else {
+            // new memory: today's date and empty fields
+            datePicker.date = Date()
+            showDate()
+            updateCategoryButtons()
+            updateCounter()
+            updateSaveButton()
+            return
+        }
 
         titleTextField.text = memory.title
         datePicker.date = memory.date
@@ -199,7 +221,24 @@ class EditMemoryViewController: UIViewController {
             photoNames: photoNames
         )
         delegate?.didSaveMemory(newMemory)
+        Haptics.success()
         dismiss(animated: true)
+    }
+
+    /// Asks first, because a deleted memory can't be brought back.
+    @IBAction private func deleteTapped(_ sender: UIButton) {
+        let alert = UIAlertController(
+            title: "Delete this memory?",
+            message: "Its story and photos will be removed from this place.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+            self?.delegate?.didDeleteMemory()
+            Haptics.success()
+            self?.dismiss(animated: true)
+        })
+        present(alert, animated: true)
     }
 
     @objc private func dateChanged() {
