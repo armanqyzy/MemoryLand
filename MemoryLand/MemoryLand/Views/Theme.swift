@@ -8,6 +8,7 @@
 //import Foundation
 
 import UIKit
+import CoreText
 
 enum Theme {
     
@@ -29,7 +30,21 @@ enum Theme {
         UIFont(name: "SpecialGothicExpandedOne-Regular", size: size) ?? .boldSystemFont(ofSize: size)
     }
 
+    /// Sour Gummy is one variable font file. Its name gives the Black (heaviest) look,
+    /// which we use for the "Memory Land" logo.
+    static func logo(_ size: CGFloat) -> UIFont {
+        UIFont(name: "SourGummy-Black", size: size) ?? .systemFont(ofSize: size, weight: .black)
+    }
+
+    /// Same font, but SemiBold (weight 600) for place names on cards.
+    /// The weight of a variable font is set with its "wght" axis.
     static func card(_ size: CGFloat) -> UIFont {
-        UIFont(name: "SourGummy-Black_SemiBold", size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+        let weightAxis = 0x77676874 // the letters "wght" written as one number
+        let variation = UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String)
+        let descriptor = UIFontDescriptor(fontAttributes: [
+            .name: "SourGummy-Black",
+            variation: [weightAxis: 600]
+        ])
+        return UIFont(descriptor: descriptor, size: size)
     }
 }
