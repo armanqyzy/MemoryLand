@@ -77,9 +77,7 @@ class FriendCell: UITableViewCell {
         }
         let placesText = friend.places.count == 1 ? "1 place" : "\(friend.places.count) places"
         let memoriesText = memoryCount == 1 ? "1 memory" : "\(memoryCount) memories"
-        if friend.name == "Louay" {
-            statsLabel.text = "Arkansas · \(memoriesText) · lived in the US for a school year"
-        } else if let lastTrip = friend.places.map({ $0.visitDate }).max() {
+        if let lastTrip = friend.places.map({ $0.visitDate }).max() {
             let formatter = DateFormatter()
             formatter.locale = Locale(identifier: "en_US")
             formatter.dateFormat = "LLLL yyyy"

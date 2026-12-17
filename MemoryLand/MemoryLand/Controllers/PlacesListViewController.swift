@@ -96,7 +96,7 @@ class PlacesListViewController: UIViewController {
         switch screenState {
         case .loading:
             showsList = true
-            subtitleLabel.text = "Loading places from Wikipedia…"
+            subtitleLabel.text = "Loading places…"
         case .loaded:
             showsList = true
             controlsEnabled = true

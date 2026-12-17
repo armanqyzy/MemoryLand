@@ -1,24 +1,28 @@
 # Memory Land
 
-Our iOS final project. It shows the places two friends visited in the USA. You can see them on a map, open a place and read the story and photos.
+Our iOS final project. It shows the places two friends visited in the USA. You can see them on a map, open a place and read the stories and photos.
 
 ## What you can do
 
 - Switch between Anara and Louay on the map
-- Tap a pin, then Open, to see the memory
-- See all places of one friend in a list
-- Show only favorites, or filter and sort the list
-- Edit a memory (title, date, category, text, photos)
+- See the trip route: places are connected in the order they were visited
+- Tap a pin to zoom in, then Open to see the memories
+- Filter the map and the places list (category, state, favorites, sort order)
+- Swipe between all memories of a place
+- Add a new memory, edit it or delete it (photos from the gallery too)
+- Mark places as favorites; edits and favorites stay after restart
 - Swipe photos and open them full screen
+- Read about each place from Wikipedia ("About this place")
 - Share a memory
-- Browse tourist attractions in the Discover tab
+- Browse tourist attractions in the Discover tab, filter them, pull down to refresh
 
 ## Built with
 
 - Swift and UIKit
 - Storyboards and Auto Layout
-- MapKit
-- URLSession and Codable
+- MapKit (custom pins, route overlay)
+- URLSession and Codable (Wikipedia REST API)
+- UserDefaults for saving edits and favorites
 - Kingfisher for loading images
 
 ## API
@@ -30,10 +34,10 @@ https://en.wikipedia.org/api/rest_v1/
 
 1. Clone the repo
 2. Open `MemoryLand/MemoryLand.xcodeproj` in Xcode
-3. Wait until Xcode downloads the packages
-4. Pick an iPhone simulator and press Cmd+R
+3. Wait until Xcode downloads the packages (Kingfisher)
+4. Pick an iPhone simulator (iOS 17 or newer) and press Cmd+R
 
-You need internet for the Wikipedia info.
+You need internet for the Wikipedia info. Your own memories work offline.
 
 ## Team
 

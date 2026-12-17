@@ -2,6 +2,8 @@
 //  PlaceFiltering.swift
 //  MemoryLand
 //
+//  Created by Louay Ziani on 11.12.2026.
+//
 //  Applies the selected filters and sort order to a friend's saved places.
 //
 

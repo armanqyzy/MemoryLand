@@ -2,6 +2,8 @@
 //  PlaceFilterOptions.swift
 //  MemoryLand
 //
+//  Created by Louay Ziani on 11.12.2026.
+//
 //  Filter and sort settings returned by the filter sheet.
 //
 
