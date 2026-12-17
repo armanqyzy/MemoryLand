@@ -7,93 +7,131 @@
 
 import UIKit
 
-/// Tab bar as a white floating capsule above the bottom edge, like in Figma.
-/// On iOS 26 and newer the system tab bar already floats, so there only the colors and font change.
-class FloatingTabBarController: UITabBarController, UITabBarControllerDelegate {
+/// Tabs in a white floating capsule above the bottom edge, like in Figma.
+///
+/// The system tab bar moves itself back to the bottom edge whenever it wants,
+/// so it is hidden and replaced with our own view: a capsule with three buttons.
+/// The buttons only change `selectedIndex`, the tab bar controller does the rest.
+class FloatingTabBarController: UITabBarController {
 
     private let barHeight: CGFloat = 64
     private let sideInset: CGFloat = 36
-    /// A normal tab bar item is 49 points high, so in a 64 point capsule it is moved down to the middle.
-    private let itemShift: CGFloat = 7
+
+    private let capsuleView = UIView()
+    private var tabButtons: [UIButton] = []
+
+    /// Tabs can also be changed from code (the "‹ Map" button in Discover),
+    /// so the buttons are updated every time the selected tab changes.
+    override var selectedIndex: Int {
+        didSet { updateTabButtons() }
+    }
+
+    override var selectedViewController: UIViewController? {
+        didSet { updateTabButtons() }
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        delegate = self
-        styleTabBar()
+        tabBar.isHidden = true
+        setUpCapsule()
+        addTabButtons()
+        updateTabButtons()
+
+        // every screen keeps its content above the capsule
+        for controller in viewControllers ?? [] {
+            controller.additionalSafeAreaInsets.bottom = barHeight + 8
+        }
     }
 
-    /// Puts the tab bar in the middle above the bottom edge instead of along it.
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        if #available(iOS 26.0, *) { return }
-
-        let bottom = view.bounds.height - max(view.safeAreaInsets.bottom, 12)
-        tabBar.frame = CGRect(
-            x: sideInset,
-            y: bottom - barHeight,
-            width: view.bounds.width - sideInset * 2,
-            height: barHeight
-        )
+        // screens are added under it when tabs change, so keep the capsule on top
+        view.bringSubviewToFront(capsuleView)
     }
 
-    // MARK: - Styling
+    // MARK: - Capsule
 
-    private func styleTabBar() {
-        let appearance = UITabBarAppearance()
-        if #available(iOS 26.0, *) {
-            appearance.configureWithDefaultBackground()
-        } else {
-            // the white capsule below is the background, so the bar itself is clear
-            appearance.configureWithTransparentBackground()
-        }
+    /// White capsule with a thin dark border and a soft shadow.
+    private func setUpCapsule() {
+        capsuleView.backgroundColor = .white
+        capsuleView.layer.cornerRadius = barHeight / 2
+        capsuleView.layer.borderWidth = 1
+        capsuleView.layer.borderColor = Theme.titleDark.withAlphaComponent(0.8).cgColor
+        capsuleView.layer.shadowColor = UIColor.black.cgColor
+        capsuleView.layer.shadowOpacity = 0.25
+        capsuleView.layer.shadowRadius = 12
+        capsuleView.layer.shadowOffset = CGSize(width: 0, height: 4)
+        capsuleView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(capsuleView)
 
-        // Sour Gummy like the titles in Figma: grey tabs, the open one is rust
-        let font = Theme.card(12)
-        for layout in [appearance.stackedLayoutAppearance, appearance.inlineLayoutAppearance, appearance.compactInlineLayoutAppearance] {
-            layout.normal.iconColor = Theme.textGray
-            layout.normal.titleTextAttributes = [.foregroundColor: Theme.textGray, .font: font]
-            layout.selected.iconColor = Theme.rust
-            layout.selected.titleTextAttributes = [.foregroundColor: Theme.rust, .font: font]
-        }
-        tabBar.standardAppearance = appearance
-        tabBar.scrollEdgeAppearance = appearance
+        NSLayoutConstraint.activate([
+            capsuleView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: sideInset),
+            capsuleView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -sideInset),
+            capsuleView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            capsuleView.heightAnchor.constraint(equalToConstant: barHeight)
+        ])
+    }
 
-        if #available(iOS 26.0, *) { return }
+    /// One button per tab, with the icon and title from the storyboard's tab bar items.
+    private func addTabButtons() {
+        let stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.distribution = .fillEqually
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        capsuleView.addSubview(stackView)
 
-        // white capsule with a thin dark border and a soft shadow
-        tabBar.backgroundColor = .white
-        tabBar.layer.cornerRadius = barHeight / 2
-        tabBar.layer.borderWidth = 1
-        tabBar.layer.borderColor = Theme.titleDark.withAlphaComponent(0.8).cgColor
-        tabBar.layer.shadowColor = UIColor.black.cgColor
-        tabBar.layer.shadowOpacity = 0.25
-        tabBar.layer.shadowRadius = 12
-        tabBar.layer.shadowOffset = CGSize(width: 0, height: 4)
+        NSLayoutConstraint.activate([
+            stackView.leadingAnchor.constraint(equalTo: capsuleView.leadingAnchor, constant: 8),
+            stackView.trailingAnchor.constraint(equalTo: capsuleView.trailingAnchor, constant: -8),
+            stackView.topAnchor.constraint(equalTo: capsuleView.topAnchor),
+            stackView.bottomAnchor.constraint(equalTo: capsuleView.bottomAnchor)
+        ])
 
-        for controller in viewControllers ?? [] {
-            controller.tabBarItem.imageInsets = UIEdgeInsets(top: itemShift, left: 0, bottom: -itemShift, right: 0)
-            controller.tabBarItem.titlePositionAdjustment = UIOffset(horizontal: 0, vertical: itemShift)
+        for (index, controller) in (viewControllers ?? []).enumerated() {
+            let button = UIButton(configuration: .plain())
+            button.tag = index
+            button.addTarget(self, action: #selector(tabTapped(_:)), for: .touchUpInside)
+            button.accessibilityLabel = controller.tabBarItem.title
+            tabButtons.append(button)
+            stackView.addArrangedSubview(button)
         }
     }
 
-    // MARK: - UITabBarControllerDelegate
+    /// The open tab is rust, the others are grey (Sour Gummy titles like in Figma).
+    private func updateTabButtons() {
+        let items = (viewControllers ?? []).map { $0.tabBarItem }
 
-    /// The tapped tab jumps a little, with a light vibration.
-    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        for button in tabButtons {
+            guard button.tag < items.count, let item = items[button.tag] else { continue }
+            let isSelected = button.tag == selectedIndex
+            let color = isSelected ? Theme.rust : Theme.textGray
+
+            var config = UIButton.Configuration.plain()
+            config.image = item.image
+            config.imagePlacement = .top
+            config.imagePadding = 4
+            config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 18, weight: .regular)
+            config.baseForegroundColor = color
+            var titleAttributes = AttributeContainer()
+            titleAttributes.font = Theme.card(12)
+            config.attributedTitle = AttributedString(item.title ?? "", attributes: titleAttributes)
+            button.configuration = config
+            button.accessibilityTraits = isSelected ? [.button, .selected] : .button
+        }
+    }
+
+    // MARK: - Actions
+
+    /// Opens the tab, with a light vibration and a small jump of the button.
+    @objc private func tabTapped(_ sender: UIButton) {
+        selectedIndex = sender.tag
         Haptics.tap()
 
-        // the item buttons inside the tab bar, from left to right
-        let itemViews = tabBar.subviews
-            .filter { $0 is UIControl }
-            .sorted { $0.frame.minX < $1.frame.minX }
-        guard selectedIndex < itemViews.count else { return }
-        let itemView = itemViews[selectedIndex]
-
         UIView.animate(withDuration: 0.12, animations: {
-            itemView.transform = CGAffineTransform(scaleX: 1.18, y: 1.18)
+            sender.transform = CGAffineTransform(scaleX: 1.18, y: 1.18)
         }, completion: { _ in
             UIView.animate(withDuration: 0.35, delay: 0, usingSpringWithDamping: 0.45, initialSpringVelocity: 0.6) {
-                itemView.transform = .identity
+                sender.transform = .identity
             }
         })
     }
