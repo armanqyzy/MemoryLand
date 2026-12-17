@@ -14,6 +14,8 @@ class MapViewController: UIViewController {
 
     @IBOutlet private weak var mapView: MKMapView!
     @IBOutlet private weak var friendSegmentedControl: UISegmentedControl!
+    @IBOutlet private weak var appTitleLabel: UILabel!
+    @IBOutlet private weak var listButton: UIButton!
 
     // MARK: - Data
 
@@ -168,7 +170,11 @@ class MapViewController: UIViewController {
         navigationItem.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.tintColor = .white
 
-        (view.viewWithTag(101) as? UILabel)?.font = Theme.title(22)
+        styleAppTitle()
+        styleListButton()
+
+        // pale map like in Figma, so the rust pins stand out
+        mapView.preferredConfiguration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
         mapView.layer.cornerRadius = 20
         mapView.layer.borderWidth = 3
         mapView.layer.borderColor = UIColor.white.cgColor
@@ -182,6 +188,44 @@ class MapViewController: UIViewController {
         friendSegmentedControl.setTitleTextAttributes(
             [.foregroundColor: Theme.titleDark, .font: font], for: .selected
         )
+    }
+
+    /// "Memory Land" in white rounded letters with a black outline and shadow, like in Figma.
+    private func styleAppTitle() {
+        let shadow = NSShadow()
+        shadow.shadowColor = UIColor.black
+        shadow.shadowOffset = CGSize(width: 2, height: 3)
+        shadow.shadowBlurRadius = 0
+
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: Theme.logo(30),
+            .foregroundColor: UIColor.white,
+            .strokeColor: UIColor.black,
+            // a negative width draws the outline and keeps the white fill
+            .strokeWidth: -6,
+            .shadow: shadow
+        ]
+        appTitleLabel.attributedText = NSAttributedString(string: "Memory Land", attributes: attributes)
+        appTitleLabel.backgroundColor = .clear
+    }
+
+    /// Round white button with the list icon in the top right corner.
+    private func styleListButton() {
+        var config = UIButton.Configuration.filled()
+        config.image = UIImage(systemName: "list.bullet")
+        config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
+        config.baseBackgroundColor = .white
+        config.baseForegroundColor = UIColor(named: "MemoryBlue") ?? Theme.navy
+        config.cornerStyle = .capsule
+        listButton.configuration = config
+        listButton.backgroundColor = .clear
+
+        // the flag behind is white in this corner, so a soft shadow keeps the button visible
+        listButton.layer.shadowColor = UIColor.black.cgColor
+        listButton.layer.shadowOpacity = 0.25
+        listButton.layer.shadowRadius = 4
+        listButton.layer.shadowOffset = CGSize(width: 0, height: 2)
+        listButton.accessibilityLabel = "List of places"
     }
 
     // MARK: - Actions
