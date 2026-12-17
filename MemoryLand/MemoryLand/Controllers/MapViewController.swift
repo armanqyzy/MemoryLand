@@ -190,23 +190,39 @@ class MapViewController: UIViewController {
         )
     }
 
-    /// "Memory Land" in white rounded letters with a black outline and shadow, like in Figma.
+    /// "Memory Land" in white letters with a thick black outline and shadow, like in Figma.
+    /// A text outline on this font shows lines inside the letters, so the outline is a second,
+    /// black label behind the white one: the black letters drawn a bit fatter look like an outline.
     private func styleAppTitle() {
+        let font = Theme.logo(28)
+        let text = "Memory Land"
+
+        appTitleLabel.attributedText = NSAttributedString(string: text, attributes: [
+            .font: font,
+            .foregroundColor: UIColor.white
+        ])
+        appTitleLabel.backgroundColor = .clear
+
         let shadow = NSShadow()
         shadow.shadowColor = UIColor.black
         shadow.shadowOffset = CGSize(width: 2, height: 3)
         shadow.shadowBlurRadius = 0
 
-        let attributes: [NSAttributedString.Key: Any] = [
-            .font: Theme.logo(30),
-            .foregroundColor: UIColor.white,
+        let outlineLabel = UILabel()
+        outlineLabel.attributedText = NSAttributedString(string: text, attributes: [
+            .font: font,
+            .foregroundColor: UIColor.black,
             .strokeColor: UIColor.black,
-            // a negative width draws the outline and keeps the white fill
-            .strokeWidth: -6,
+            // negative width = fill and outline, so the black letters just get fatter
+            .strokeWidth: -14,
             .shadow: shadow
-        ]
-        appTitleLabel.attributedText = NSAttributedString(string: "Memory Land", attributes: attributes)
-        appTitleLabel.backgroundColor = .clear
+        ])
+        outlineLabel.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(outlineLabel, belowSubview: appTitleLabel)
+        NSLayoutConstraint.activate([
+            outlineLabel.centerXAnchor.constraint(equalTo: appTitleLabel.centerXAnchor),
+            outlineLabel.centerYAnchor.constraint(equalTo: appTitleLabel.centerYAnchor)
+        ])
     }
 
     /// Round white button with the list icon in the top right corner.

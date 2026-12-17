@@ -30,20 +30,25 @@ enum Theme {
         UIFont(name: "SpecialGothicExpandedOne-Regular", size: size) ?? .boldSystemFont(ofSize: size)
     }
 
-    /// Sour Gummy is one variable font file. Its name gives the Black (heaviest) look,
-    /// which we use for the "Memory Land" logo.
+    /// Sour Gummy is one variable font file. Its look is chosen with two settings ("axes"):
+    /// weight (wght, 100...900) and width (wdth, 100...125).
+    /// The logo is the heaviest and widest version, like in Figma.
     static func logo(_ size: CGFloat) -> UIFont {
-        UIFont(name: "SourGummy-Black", size: size) ?? .systemFont(ofSize: size, weight: .black)
+        sourGummy(size, weight: 900, width: 125)
     }
 
-    /// Same font, but SemiBold (weight 600) for place names on cards.
-    /// The weight of a variable font is set with its "wght" axis.
+    /// SemiBold, normal width, for place names on cards.
     static func card(_ size: CGFloat) -> UIFont {
+        sourGummy(size, weight: 600, width: 100)
+    }
+
+    private static func sourGummy(_ size: CGFloat, weight: Int, width: Int) -> UIFont {
         let weightAxis = 0x77676874 // the letters "wght" written as one number
+        let widthAxis = 0x77647468  // the letters "wdth" written as one number
         let variation = UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String)
         let descriptor = UIFontDescriptor(fontAttributes: [
             .name: "SourGummy-Black",
-            variation: [weightAxis: 600]
+            variation: [weightAxis: weight, widthAxis: width]
         ])
         return UIFont(descriptor: descriptor, size: size)
     }
