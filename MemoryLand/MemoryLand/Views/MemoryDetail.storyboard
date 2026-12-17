@@ -92,6 +92,41 @@
                                                     </view>
                                                 </subviews>
                                             </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MSW-st-001" userLabel="Memory Switcher Stack View">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MSW-pv-001" userLabel="Previous Memory Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="44" id="MSW-pv-001-w"/>
+                                                            <constraint firstAttribute="height" constant="44" id="MSW-pv-001-h"/>
+                                                        </constraints>
+                                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <buttonConfiguration key="configuration" style="plain" image="chevron.left" catalog="system"/>
+                                                        <connections>
+                                                            <action selector="previousMemoryTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="MSW-ac-001"/>
+                                                        </connections>
+                                                    </button>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Memory 1 of 3" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MSW-lb-001" userLabel="Memory Counter Label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="120" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Montserrat-SemiBold" family="Montserrat" pointSize="13"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MSW-nx-001" userLabel="Next Memory Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="44" id="MSW-nx-001-w"/>
+                                                            <constraint firstAttribute="height" constant="44" id="MSW-nx-001-h"/>
+                                                        </constraints>
+                                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <buttonConfiguration key="configuration" style="plain" image="chevron.right" catalog="system"/>
+                                                        <connections>
+                                                            <action selector="nextMemoryTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="MSW-ac-002"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MEM-cd-001" userLabel="Memory Card">
                                                 <rect key="frame" x="0.0" y="145.66666666666669" width="353" height="100"/>
                                                 <subviews>
@@ -282,6 +317,10 @@
                         <outlet property="memoryTextLabel" destination="MEM-tx-001" id="iSL-Ev-v7M"/>
                         <outlet property="photoImageView" destination="tRn-M4-0Uf" id="6QT-jL-dCl"/>
                         <outlet property="titleLabel" destination="TTL-lb-001" id="b1n-Ci-4X1"/>
+                        <outlet property="memorySwitcherStackView" destination="MSW-st-001" id="MSW-ol-001"/>
+                        <outlet property="previousMemoryButton" destination="MSW-pv-001" id="MSW-ol-002"/>
+                        <outlet property="memoryCounterLabel" destination="MSW-lb-001" id="MSW-ol-003"/>
+                        <outlet property="nextMemoryButton" destination="MSW-nx-001" id="MSW-ol-004"/>
                     </connections>
                 </viewController>
                 <swipeGestureRecognizer direction="left" id="SWL-gr-001" userLabel="Swipe Left Gesture">
@@ -306,6 +345,7 @@
     </scenes>
     <resources>
         <image name="chevron.left" catalog="system" width="97" height="128"/>
+        <image name="chevron.right" catalog="system" width="97" height="128"/>
         <image name="grand-canyon-1" width="306" height="384"/>
         <image name="heart" catalog="system" width="128" height="107"/>
         <image name="square.and.arrow.up" catalog="system" width="108" height="128"/>
