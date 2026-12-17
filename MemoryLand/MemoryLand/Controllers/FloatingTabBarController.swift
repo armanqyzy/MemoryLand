@@ -32,7 +32,7 @@ class FloatingTabBarController: UITabBarController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        tabBar.isHidden = true
+        hideSystemTabBar()
         setUpCapsule()
         addTabButtons()
         updateTabButtons()
@@ -52,8 +52,23 @@ class FloatingTabBarController: UITabBarController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        // iOS can show its own tab bar again (for example when tabs change), so hide it every time
+        hideSystemTabBar()
         // screens are added under it when tabs change, so keep the capsule on top
         view.bringSubviewToFront(capsuleView)
+    }
+
+    /// Hides the system tab bar, we draw our own capsule instead.
+    /// Since iOS 18 `isHidden` alone is not enough: the tab bar controller has its own method for it.
+    private func hideSystemTabBar() {
+        if #available(iOS 18.0, *) {
+            if !isTabBarHidden {
+                setTabBarHidden(true, animated: false)
+            }
+        }
+        tabBar.isHidden = true
+        tabBar.alpha = 0
+        tabBar.isUserInteractionEnabled = false
     }
 
     // MARK: - Capsule
