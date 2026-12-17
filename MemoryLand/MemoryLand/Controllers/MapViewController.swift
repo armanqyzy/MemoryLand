@@ -22,6 +22,8 @@ class MapViewController: UIViewController {
     private var friends = SampleData.friends
     private var currentFriend: Friend = SampleData.anara
     private var selectedPlace: Place?
+    /// What was chosen in the Filter sheet; the map shows only matching pins.
+    private var filterOptions = PlaceFilterOptions()
     private let placeCardView = PlaceMapCardView()
 
     /// The middle of the USA, zoomed out so all the states fit on screen.
@@ -88,8 +90,8 @@ class MapViewController: UIViewController {
         mapView.deselectAnnotation(mapView.selectedAnnotations.first, animated: false)
         mapView.removeAnnotations(mapView.annotations)
 
-        // Newest first, matching the places list order.
-        let places = friend.places.sorted { $0.visitDate > $1.visitDate }
+        // Filter sheet settings (newest first by default), the same order as the places list.
+        let places = PlaceFiltering.apply(options: filterOptions, to: friend.places)
         for (index, place) in places.enumerated() {
             mapView.addAnnotation(PlaceMapAnnotation(place: place, number: index + 1))
         }
@@ -145,16 +147,24 @@ class MapViewController: UIViewController {
         navigationController?.pushViewController(detailVC, animated: true)
     }
 
+    /// The round button in the top right corner opens "Filter & sort" for the friend on the map.
+    /// After Apply only the matching places stay on the map, numbered in the chosen order.
     @IBAction private func listTapped() {
-        let storyboard = UIStoryboard(name: "Places", bundle: nil)
-        guard let placesVC = storyboard.instantiateViewController(
-            withIdentifier: "PlacesListViewController"
-        ) as? PlacesListViewController else {
-            assertionFailure("PlacesListViewController storyboard scene is missing its identifier.")
+        let storyboard = UIStoryboard(name: "FilterSort", bundle: nil)
+        guard let filterController = storyboard.instantiateViewController(
+            withIdentifier: "FilterSortViewController"
+        ) as? FilterSortViewController else {
             return
         }
-        placesVC.friend = currentFriend
-        navigationController?.pushViewController(placesVC, animated: true)
+        filterController.options = filterOptions
+        filterController.places = currentFriend.places
+        filterController.availablePlaceCount = currentFriend.places.count
+        filterController.onApply = { [weak self] selectedOptions in
+            guard let self = self else { return }
+            self.filterOptions = selectedOptions
+            self.showPlaces(of: self.currentFriend)
+        }
+        present(filterController, animated: true)
     }
 
     // MARK: - Styling
@@ -241,7 +251,7 @@ class MapViewController: UIViewController {
         listButton.layer.shadowOpacity = 0.25
         listButton.layer.shadowRadius = 4
         listButton.layer.shadowOffset = CGSize(width: 0, height: 2)
-        listButton.accessibilityLabel = "List of places"
+        listButton.accessibilityLabel = "Filter places"
     }
 
     // MARK: - Actions
