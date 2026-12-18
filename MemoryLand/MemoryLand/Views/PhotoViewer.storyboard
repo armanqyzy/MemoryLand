@@ -45,6 +45,10 @@
                             <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="249" verticalHuggingPriority="249" horizontalCompressionResistancePriority="249" verticalCompressionResistancePriority="249" image="grand-canyon-1" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-im-001" userLabel="Photo Image View">
                                 <rect key="frame" x="0.0" y="127" width="393" height="550"/>
                             </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PGR-vw-002" userLabel="Photo Pager View" customClass="PhotoPagerView" customModule="MemoryLand" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="550"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sunset at the canyon, Arizona" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-cp-001" userLabel="Caption Label">
                                 <rect key="frame" x="24" y="693" width="345" height="37"/>
                                 <fontDescription key="fontDescription" name="Montserrat-Medium" family="Montserrat" pointSize="15"/>
@@ -79,6 +83,10 @@
                             <constraint firstItem="PHV-ct-001" firstAttribute="centerY" secondItem="PHV-cl-001" secondAttribute="centerY" id="PHV-c04"/>
                             <constraint firstItem="PHV-im-001" firstAttribute="top" secondItem="PHV-cl-001" secondAttribute="bottom" constant="16" id="PHV-c05"/>
                             <constraint firstItem="PHV-im-001" firstAttribute="leading" secondItem="PHV-vw-001" secondAttribute="leading" id="PHV-c06"/>
+                            <constraint firstItem="PGR-vw-002" firstAttribute="top" secondItem="PHV-im-001" secondAttribute="top" id="PGR-d-1"/>
+                            <constraint firstItem="PGR-vw-002" firstAttribute="bottom" secondItem="PHV-im-001" secondAttribute="bottom" id="PGR-d-2"/>
+                            <constraint firstItem="PGR-vw-002" firstAttribute="leading" secondItem="PHV-im-001" secondAttribute="leading" id="PGR-d-3"/>
+                            <constraint firstItem="PGR-vw-002" firstAttribute="trailing" secondItem="PHV-im-001" secondAttribute="trailing" id="PGR-d-4"/>
                             <constraint firstAttribute="trailing" secondItem="PHV-im-001" secondAttribute="trailing" id="PHV-c07"/>
                             <constraint firstItem="PHV-cp-001" firstAttribute="top" secondItem="PHV-im-001" secondAttribute="bottom" constant="16" id="PHV-c08"/>
                             <constraint firstItem="PHV-cp-001" firstAttribute="leading" secondItem="PHV-sa-001" secondAttribute="leading" constant="24" id="PHV-c09"/>
@@ -93,6 +101,7 @@
                         <outlet property="captionLabel" destination="PHV-cp-001" id="PHV-ol-001"/>
                         <outlet property="counterLabel" destination="PHV-ct-001" id="PHV-ol-002"/>
                         <outlet property="photoImageView" destination="PHV-im-001" id="PHV-ol-003"/>
+                        <outlet property="photoPager" destination="PGR-vw-002" id="PGR-ol-002"/>
                         <outlet property="thumbnailsScrollView" destination="PHV-sc-001" id="PHV-ol-004"/>
                         <outlet property="thumbnailsStackView" destination="PHV-st-001" id="PHV-ol-005"/>
                     </connections>

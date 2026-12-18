@@ -16,7 +16,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
 <imageView contentMode="scaleAspectFill" image="background" translatesAutoresizingMaskIntoConstraints="NO" id="mbg-00-001"/>
-<label userInteractionEnabled="NO" tag="101" text="Memory Land" translatesAutoresizingMaskIntoConstraints="NO" id="mtl-00-002">
+<label userInteractionEnabled="NO" text="Memory Land" translatesAutoresizingMaskIntoConstraints="NO" id="mto-00-001" userLabel="Title Outline Label">
+<fontDescription key="fontDescription" type="boldSystem" pointSize="24"/><color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</label>
+<label userInteractionEnabled="NO" text="Memory Land" translatesAutoresizingMaskIntoConstraints="NO" id="mtl-00-002">
 <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/><color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 </label>
 <button buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="mls-00-003">
@@ -38,6 +41,69 @@
                             <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aP1-Mk-9vB">
                                 <rect key="frame" x="0.0" y="175" width="393" height="643"/>
                             </mapView>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-00-001" userLabel="Place Card View" customClass="PlaceMapCardView" customModule="MemoryLand" customModuleProvider="target">
+                                <rect key="frame" x="42" y="720" width="309" height="80"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-im-001" userLabel="Photo Image View">
+                                        <rect key="frame" x="12" y="12" width="56" height="56"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="56" id="mcd-c01"/>
+                                            <constraint firstAttribute="height" constant="56" id="mcd-c02"/>
+                                        </constraints>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-st-001" userLabel="Details Stack View">
+                                        <rect key="frame" x="78" y="19" width="133" height="42"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Place" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" minimumScaleFactor="0.7" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-lb-001" userLabel="Name Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="40" height="16"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="State · 1 memory" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-lb-002" userLabel="Count Label">
+                                                <rect key="frame" x="0.0" y="19" width="100" height="12"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Month 2026" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-lb-003" userLabel="Date Label">
+                                                <rect key="frame" x="0.0" y="34" width="80" height="11"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="1000" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mcd-bt-001" userLabel="Open Button">
+                                        <rect key="frame" x="219" y="23" width="78" height="34"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="32" id="mcd-c03"/>
+                                        </constraints>
+                                        <state key="normal" title="Open"/>
+                                        <connections>
+                                            <action selector="openTapped:" destination="mcd-00-001" eventType="touchUpInside" id="mcd-ac-001"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="mcd-c04"/>
+                                    <constraint firstItem="mcd-im-001" firstAttribute="leading" secondItem="mcd-00-001" secondAttribute="leading" constant="12" id="mcd-c05"/>
+                                    <constraint firstItem="mcd-im-001" firstAttribute="centerY" secondItem="mcd-00-001" secondAttribute="centerY" id="mcd-c06"/>
+                                    <constraint firstItem="mcd-st-001" firstAttribute="leading" secondItem="mcd-im-001" secondAttribute="trailing" constant="10" id="mcd-c07"/>
+                                    <constraint firstItem="mcd-bt-001" firstAttribute="leading" secondItem="mcd-st-001" secondAttribute="trailing" constant="8" id="mcd-c08"/>
+                                    <constraint firstItem="mcd-st-001" firstAttribute="centerY" secondItem="mcd-00-001" secondAttribute="centerY" id="mcd-c09"/>
+                                    <constraint firstAttribute="trailing" secondItem="mcd-bt-001" secondAttribute="trailing" constant="12" id="mcd-c10"/>
+                                    <constraint firstItem="mcd-bt-001" firstAttribute="centerY" secondItem="mcd-00-001" secondAttribute="centerY" id="mcd-c11"/>
+                                </constraints>
+                                <connections>
+                                    <outlet property="photoImageView" destination="mcd-im-001" id="mcd-ol-001"/>
+                                    <outlet property="nameLabel" destination="mcd-lb-001" id="mcd-ol-002"/>
+                                    <outlet property="countLabel" destination="mcd-lb-002" id="mcd-ol-003"/>
+                                    <outlet property="dateLabel" destination="mcd-lb-003" id="mcd-ol-004"/>
+                                    <outlet property="openButton" destination="mcd-bt-001" id="mcd-ol-005"/>
+                                </connections>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -60,6 +126,11 @@
 <constraint firstItem="aP1-Mk-9vB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="16" id="mcn-00-016"/>
 <constraint firstItem="aP1-Mk-9vB" firstAttribute="trailing" secondItem="vDu-zF-Fre" secondAttribute="trailing" constant="-16" id="mcn-00-017"/>
 <constraint firstItem="aP1-Mk-9vB" firstAttribute="bottom" secondItem="vDu-zF-Fre" secondAttribute="bottom" constant="-8" id="mcn-00-018"/>
+<constraint firstItem="mto-00-001" firstAttribute="centerX" secondItem="mtl-00-002" secondAttribute="centerX" id="mcn-00-019"/>
+<constraint firstItem="mto-00-001" firstAttribute="centerY" secondItem="mtl-00-002" secondAttribute="centerY" id="mcn-00-020"/>
+<constraint firstItem="mcd-00-001" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="26" id="mcn-00-021"/>
+<constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="mcd-00-001" secondAttribute="trailing" constant="26" id="mcn-00-022"/>
+<constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="mcd-00-001" secondAttribute="bottom" constant="18" id="mcn-00-023"/>
 </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Map" id="gac-td-RwQ"/>
@@ -68,6 +139,8 @@
                         <outlet property="mapView" destination="aP1-Mk-9vB" id="J7h-zf-K6T"/>
                         <outlet property="appTitleLabel" destination="mtl-00-002" id="mol-00-001"/>
                         <outlet property="listButton" destination="mls-00-003" id="mol-00-002"/>
+                        <outlet property="appTitleOutlineLabel" destination="mto-00-001" id="mol-00-003"/>
+                        <outlet property="placeCardView" destination="mcd-00-001" id="mol-00-004"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

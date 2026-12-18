@@ -161,7 +161,7 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vda-jg-wb2">
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vda-jg-wb2" customClass="StateMessageView" customModule="MemoryLand" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="245.66666666666669" width="393" height="606.33333333333326"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="hj4-Yj-Z8O">
@@ -214,6 +214,13 @@
                                     <constraint firstItem="hj4-Yj-Z8O" firstAttribute="top" secondItem="vda-jg-wb2" secondAttribute="top" constant="48" id="ivt-0a-U0h"/>
                                     <constraint firstAttribute="trailing" secondItem="hj4-Yj-Z8O" secondAttribute="trailing" constant="32" id="wAr-cg-Zr6"/>
                                 </constraints>
+                                <connections>
+                                    <outlet property="retryButton" destination="aXk-DS-IuG" id="4N6-bo-D77"/>
+                                    <outlet property="iconContainer" destination="vIi-a8-OG5" id="ZVL-ut-wWe"/>
+                                    <outlet property="iconView" destination="A2Z-np-soK" id="mUp-ec-Iu8"/>
+                                    <outlet property="messageLabel" destination="A4F-GG-bBl" id="29q-ff-ESB"/>
+                                    <outlet property="titleLabel" destination="qzi-4v-CK4" id="ozM-PU-0Ph"/>
+                                </connections>
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="cPV-J2-tRK"/>
@@ -252,12 +259,7 @@
                     <connections>
                         <outlet property="backgroundImageView" destination="eBI-2Y-1rz" id="cd5-pU-3vq"/>
                         <outlet property="filterBarButton" destination="khd-Vi-py2" id="7Mq-St-raU"/>
-                        <outlet property="retryButton" destination="aXk-DS-IuG" id="4N6-bo-D77"/>
                         <outlet property="segmentedControl" destination="FMP-d3-W2X" id="xpA-E5-lXT"/>
-                        <outlet property="stateIconContainer" destination="vIi-a8-OG5" id="ZVL-ut-wWe"/>
-                        <outlet property="stateIconView" destination="A2Z-np-soK" id="mUp-ec-Iu8"/>
-                        <outlet property="stateMessageLabel" destination="A4F-GG-bBl" id="29q-ff-ESB"/>
-                        <outlet property="stateTitleLabel" destination="qzi-4v-CK4" id="ozM-PU-0Ph"/>
                         <outlet property="stateView" destination="vda-jg-wb2" id="0sJ-xT-mpp"/>
                         <outlet property="subtitleLabel" destination="Kqa-zw-J7Q" id="j2J-uy-9Fo"/>
                         <outlet property="tableView" destination="yyg-Nd-emk" id="YO9-gD-Y04"/>

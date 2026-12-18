@@ -12,19 +12,20 @@ import SafariServices
 // detail screen of a Discover attraction
 class AttractionDetailViewController: UIViewController {
 
-// outlets
+// MARK: - outlets
     @IBOutlet private weak var photoImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
     @IBOutlet private weak var aboutCardView: UIView!
     @IBOutlet private weak var aboutTextLabel: UILabel!
     @IBOutlet private weak var readOnWikipediaButton: UIButton!
+    @IBOutlet private weak var favoriteButton: UIButton!
 
-// data
+// MARK: - data
     // what Wikipedia sent for this attraction. set by the Discover screen before it pushes this one
     var info: PlaceInfo?
 
-// lifecycle
+// MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpStyle()
@@ -41,7 +42,7 @@ class AttractionDetailViewController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
-// showing data
+// MARK: - showing data
     private func showInfo() {
         guard let info = info else { return }
 
@@ -56,6 +57,7 @@ class AttractionDetailViewController: UIViewController {
         readOnWikipediaButton.isHidden = info.pageURL == nil
 
         showPhoto(of: info)
+        updateFavoriteButton()
     }
 
     // shows the small photo first, then swaps in the sharper one
@@ -96,20 +98,33 @@ class AttractionDetailViewController: UIViewController {
         )
     }
 
+    private func updateFavoriteButton() {
+        guard let info = info else { return }
+        Theme.showHeart(on: favoriteButton, isFavorite: MemoryStore.shared.isFavorite(info))
+    }
+
     private func showPhotoPlaceholder() {
         photoImageView.image = UIImage(systemName: "photo")
         photoImageView.contentMode = .center
         photoImageView.tintColor = Theme.navy
     }
 
-// styling
+// MARK: - styling
     private func setUpStyle() {
         aboutCardView.layer.cornerRadius = 16
+        favoriteButton.layer.cornerRadius = 28
     }
 
-// actions
+// MARK: - actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
+    }
+
+    @IBAction private func favoriteTapped(_ sender: UIButton) {
+        guard let info = info else { return }
+        MemoryStore.shared.toggleFavorite(info)
+        Haptics.tap()
+        updateFavoriteButton()
     }
 
     @IBAction private func shareTapped(_ sender: UIButton) {

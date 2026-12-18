@@ -10,8 +10,10 @@ import UIKit
 // full screen photo viewer: swipe between photos
 class PhotoViewerViewController: UIViewController {
 
-// outlets
+// MARK: - outlets
     @IBOutlet private weak var photoImageView: UIImageView!
+    // paging photos with zoom, on top of the image view (both in the storyboard)
+    @IBOutlet private weak var photoPager: PhotoPagerView!
     @IBOutlet private weak var counterLabel: UILabel!
     @IBOutlet private weak var captionLabel: UILabel!
     @IBOutlet private weak var thumbnailsScrollView: UIScrollView!
@@ -24,14 +26,11 @@ class PhotoViewerViewController: UIViewController {
     // called on close with the photo that was open, so detail shows the same one
     var onClose: ((Int) -> Void)?
 
-    // paging photos with zoom, placed on top of the storyboard's image view
-    private let photoPager = PhotoPagerView()
-
     override var preferredStatusBarStyle: UIStatusBarStyle {
         .lightContent
     }
 
-// lifecycle
+// MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         captionLabel.numberOfLines = 0
@@ -43,20 +42,11 @@ class PhotoViewerViewController: UIViewController {
         showPhoto()
     }
 
-// showing data
+// MARK: - showing data
     private func setUpPhotoPager() {
-        guard let photoArea = photoImageView.superview else { return }
         photoImageView.image = nil
         photoPager.photoContentMode = .scaleAspectFit
         photoPager.allowsZoom = true
-        photoPager.translatesAutoresizingMaskIntoConstraints = false
-        photoArea.insertSubview(photoPager, aboveSubview: photoImageView)
-        NSLayoutConstraint.activate([
-            photoPager.topAnchor.constraint(equalTo: photoImageView.topAnchor),
-            photoPager.bottomAnchor.constraint(equalTo: photoImageView.bottomAnchor),
-            photoPager.leadingAnchor.constraint(equalTo: photoImageView.leadingAnchor),
-            photoPager.trailingAnchor.constraint(equalTo: photoImageView.trailingAnchor)
-        ])
         photoPager.onPageChanged = { [weak self] index in
             self?.photoIndex = index
             self?.showPhoto()
@@ -73,7 +63,7 @@ class PhotoViewerViewController: UIViewController {
     // one small button for each photo. the button's tag is the photo's index
     private func addThumbnails() {
         for (index, name) in photoNames.enumerated() {
-            let button = UIButton(type: .custom)
+            let button = ThumbnailButton(type: .custom)
             button.setImage(PhotoStore.image(named: name), for: .normal)
             button.imageView?.contentMode = .scaleAspectFill
             button.contentHorizontalAlignment = .fill
@@ -82,7 +72,6 @@ class PhotoViewerViewController: UIViewController {
             button.layer.cornerRadius = 8
             button.layer.borderColor = Theme.rust.cgColor
             button.tag = index
-            button.widthAnchor.constraint(equalToConstant: 56).isActive = true
             button.addTarget(self, action: #selector(thumbnailTapped(_:)), for: .touchUpInside)
             thumbnailsStackView.addArrangedSubview(button)
         }
@@ -102,7 +91,7 @@ class PhotoViewerViewController: UIViewController {
         }
     }
 
-// actions
+// MARK: - actions
     @IBAction private func closeTapped(_ sender: UIButton) {
         onClose?(photoIndex)
         dismiss(animated: true)

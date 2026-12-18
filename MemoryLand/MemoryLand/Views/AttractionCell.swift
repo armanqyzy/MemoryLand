@@ -26,7 +26,7 @@ class AttractionCell: UITableViewCell {
     // the URL this reusable cell currently represents
     private var representedImageURL: URL?
 
-    // lifecycle
+    // MARK: - lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -67,7 +67,7 @@ class AttractionCell: UITableViewCell {
         skeletonView.isHidden = true
     }
 
-    // configure
+    // MARK: - configure
 
     func configure(with info: PlaceInfo) {
         showContent(true)
@@ -103,7 +103,7 @@ class AttractionCell: UITableViewCell {
         showContent(false)
     }
 
-    // helpers
+    // MARK: - helpers
 
     private func showContent(_ isContent: Bool) {
         textStackView.isHidden = !isContent

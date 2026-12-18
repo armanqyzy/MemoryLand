@@ -19,7 +19,7 @@ enum SampleData {
     // the friends exactly as written below, before any saved edits
     static let originalFriends: [Friend] = [originalAnara, originalLouay]
 
-    // anara
+    // MARK: - anara
 
     private static let originalAnara = Friend(
         name: "Anara",
@@ -138,7 +138,7 @@ enum SampleData {
                 latitude: 36.1699,
                 longitude: -115.1398,
                 visitDate: date(2026, 9, 8),
-                coverPhotoName: "las-vegas-1",
+                coverPhotoName: "las-vegas-4",
                 isFavorite: false,
                 memories: [
                     Memory(
@@ -146,14 +146,14 @@ enum SampleData {
                         note: "The fountain show at night, right after the desert drive.",
                         date: date(2026, 9, 8),
                         categories: [.city],
-                        photoNames: ["las-vegas-1", "las-vegas-2", "las-vegas-3"]
+                        photoNames: ["las-vegas-4", "las-vegas-1", "las-vegas-2", "las-vegas-3"]
                     )
                 ]
             )
         ]
     )
 
-    // louay
+    // MARK: - louay
 
     private static let originalLouay = Friend(
         name: "Louay",
@@ -235,7 +235,7 @@ enum SampleData {
                         note: "Fried shrimp for the whole table on our last evening.",
                         date: date(2023, 3, 26),
                         categories: [.food],
-                        photoNames: ["myrtle-beach-2"]
+                        photoNames: ["myrtle-beach-6"]
                     )
                 ]
             ),
@@ -314,7 +314,7 @@ enum SampleData {
         ]
     )
 
-    // helpers
+    // MARK: - helpers
 
     private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
         DateComponents(calendar: Calendar(identifier: .gregorian), year: year, month: month, day: day, hour: 12).date ?? Date()

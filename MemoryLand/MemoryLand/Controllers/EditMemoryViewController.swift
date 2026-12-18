@@ -13,7 +13,7 @@ protocol EditMemoryViewControllerDelegate: AnyObject {
 }
 class EditMemoryViewController: UIViewController {
 
-// outlets
+// MARK: - outlets
     @IBOutlet private weak var photosStackView: UIStackView!
     @IBOutlet private weak var addPhotoButton: UIButton!
     @IBOutlet private weak var titleTextField: UITextField!
@@ -25,7 +25,7 @@ class EditMemoryViewController: UIViewController {
     @IBOutlet private weak var headerLabel: UILabel!
     @IBOutlet private weak var deleteButton: UIButton!
 
-// data
+// MARK: - data
     // the memory we are editing, nil means a new memory
     var memory: Memory?
     // a place keeps at least one memory, so the detail screen turns Delete off for the last one
@@ -40,7 +40,7 @@ class EditMemoryViewController: UIViewController {
     // photos of the memory, including the ones picked in this form
     private var photoNames: [String] = []
 
-// lifecycle
+// MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         noteTextView.delegate = self
@@ -58,7 +58,7 @@ class EditMemoryViewController: UIViewController {
         deleteButton.isHidden = isNew || !canDelete
     }
 
-// showing data
+// MARK: - showing data
     private func showMemory() {
         guard let memory = memory else {
             // new memory: today's date and empty fields
@@ -86,9 +86,7 @@ class EditMemoryViewController: UIViewController {
 
     // "September 3, 2026", the same format as on the detail screen
     private func showDate() {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM d, yyyy"
-        dateTextField.text = formatter.string(from: datePicker.date)
+        dateTextField.text = datePicker.date.fullText
     }
 
     // adds a small rounded picture for every photo of the memory
@@ -100,11 +98,10 @@ class EditMemoryViewController: UIViewController {
 
     // adds one picture to the photos row, the "+" always stays last
     private func addPhotoView(named name: String) {
-        let imageView = UIImageView(image: PhotoStore.image(named: name))
+        let imageView = ThumbnailImageView(image: PhotoStore.image(named: name))
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         imageView.layer.cornerRadius = 12
-        imageView.widthAnchor.constraint(equalToConstant: 72).isActive = true
         let plusIndex = photosStackView.arrangedSubviews.count - 1
         photosStackView.insertArrangedSubview(imageView, at: plusIndex)
     }
@@ -141,18 +138,18 @@ class EditMemoryViewController: UIViewController {
         saveButton.isEnabled = !title.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
-// styling
+// MARK: - styling
     private func setUpStyle() {
-        styleField(titleTextField)
-        addPadding(to: titleTextField)
+        Theme.styleField(titleTextField)
+        Theme.addPadding(to: titleTextField)
 
-        styleField(dateTextField)
-        addPadding(to: dateTextField)
+        Theme.styleField(dateTextField)
+        Theme.addPadding(to: dateTextField)
 
-        styleField(noteTextView)
+        Theme.styleField(noteTextView)
         noteTextView.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
 
-        addDashedBorder(to: addPhotoButton)
+        Theme.addDashedBorder(to: addPhotoButton)
         saveButton.setTitleColor(Theme.textGray, for: .disabled)
 
         for button in categoryButtons {
@@ -181,32 +178,7 @@ class EditMemoryViewController: UIViewController {
         dateTextField.tintColor = .clear
     }
 
-    // white rounded box with a thin border, like the fields in Figma
-    private func styleField(_ field: UIView) {
-        field.layer.cornerRadius = 12
-        field.layer.borderWidth = 1
-        field.layer.borderColor = Theme.fieldBorder.cgColor
-    }
-
-    // the "+" tile in Figma has a dashed border. layer.borderWidth can't be dashed, so we draw it
-    private func addDashedBorder(to view: UIView) {
-        let border = CAShapeLayer()
-        let frame = CGRect(x: 0.5, y: 0.5, width: 71, height: 71)
-        border.path = UIBezierPath(roundedRect: frame, cornerRadius: 12).cgPath
-        border.strokeColor = Theme.textGray.withAlphaComponent(0.5).cgColor
-        border.fillColor = UIColor.clear.cgColor
-        border.lineWidth = 1
-        border.lineDashPattern = [4, 4]
-        view.layer.addSublayer(border)
-    }
-
-    // space on the left so the text doesn't stick to the border
-    private func addPadding(to textField: UITextField) {
-        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 48))
-        textField.leftViewMode = .always
-    }
-
-// actions
+// MARK: - actions
     @IBAction private func cancelTapped(_ sender: UIButton) {
         dismiss(animated: true)
     }
@@ -272,7 +244,7 @@ class EditMemoryViewController: UIViewController {
     }
 }
 
-// story text view
+// MARK: - story text view
 extension EditMemoryViewController: UITextViewDelegate {
 
     func textViewDidChange(_ textView: UITextView) {
@@ -288,7 +260,7 @@ extension EditMemoryViewController: UITextViewDelegate {
     }
 }
 
-// title text field
+// MARK: - title text field
 extension EditMemoryViewController: UITextFieldDelegate {
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
@@ -297,7 +269,7 @@ extension EditMemoryViewController: UITextFieldDelegate {
     }
 }
 
-// photo picker
+// MARK: - photo picker
 extension EditMemoryViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
 
     // the user picked a photo: save it as a file and show it in the row

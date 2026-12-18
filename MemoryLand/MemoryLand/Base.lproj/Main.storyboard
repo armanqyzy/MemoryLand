@@ -40,7 +40,7 @@
         <!--Tab Bar Controller-->
         <scene sceneID="ASl-1H-yQy">
             <objects>
-                <tabBarController id="qwk-wq-XYQ" customClass="FloatingTabBarController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
+                <tabBarController id="qwk-wq-XYQ" sceneMemberID="viewController">
                     <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="EUM-gz-F0b">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
                         <autoresizingMask key="autoresizingMask"/>

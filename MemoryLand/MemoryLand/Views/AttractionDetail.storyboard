@@ -120,8 +120,24 @@
                                     <action selector="backTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-001"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-hb-001" userLabel="Favorite Button">
+                                <rect key="frame" x="20" y="762" width="56" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="ATD-hb-002"/>
+                                    <constraint firstAttribute="width" constant="56" id="ATD-hb-003"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="heart" catalog="system" cornerStyle="capsule">
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <color key="baseForegroundColor" name="Rust"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="favoriteTapped:" destination="ATD-vc-001" eventType="touchUpInside" id="ATD-ac-002"/>
+                                </connections>
+                            </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ATD-sb-001" userLabel="Share Button">
-                                <rect key="frame" x="20" y="762" width="353" height="56"/>
+                                <rect key="frame" x="88" y="762" width="285" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="56" id="ATD-sb-002"/>
                                 </constraints>
@@ -149,7 +165,9 @@
                             <constraint firstItem="ATD-sb-001" firstAttribute="top" secondItem="ATD-sv-001" secondAttribute="bottom" constant="12" id="ATD-lc-007"/>
                             <constraint firstItem="ATD-bk-001" firstAttribute="top" secondItem="ATD-sa-001" secondAttribute="top" constant="12" id="ATD-lc-008"/>
                             <constraint firstItem="ATD-bk-001" firstAttribute="leading" secondItem="ATD-sa-001" secondAttribute="leading" constant="16" id="ATD-lc-009"/>
-                            <constraint firstItem="ATD-sb-001" firstAttribute="leading" secondItem="ATD-sa-001" secondAttribute="leading" constant="20" id="ATD-lc-012"/>
+                            <constraint firstItem="ATD-hb-001" firstAttribute="leading" secondItem="ATD-sa-001" secondAttribute="leading" constant="20" id="ATD-lc-010"/>
+                            <constraint firstItem="ATD-sa-001" firstAttribute="bottom" secondItem="ATD-hb-001" secondAttribute="bottom" constant="8" id="ATD-lc-011"/>
+                            <constraint firstItem="ATD-sb-001" firstAttribute="leading" secondItem="ATD-hb-001" secondAttribute="trailing" constant="12" id="ATD-lc-012"/>
                             <constraint firstItem="ATD-sa-001" firstAttribute="trailing" secondItem="ATD-sb-001" secondAttribute="trailing" constant="20" id="ATD-lc-013"/>
                             <constraint firstItem="ATD-sa-001" firstAttribute="bottom" secondItem="ATD-sb-001" secondAttribute="bottom" constant="8" id="ATD-lc-014"/>
                         </constraints>
@@ -157,6 +175,7 @@
                     <connections>
                         <outlet property="aboutCardView" destination="ATD-cd-001" id="ATD-ol-001"/>
                         <outlet property="aboutTextLabel" destination="ATD-ct-001" id="ATD-ol-002"/>
+                        <outlet property="favoriteButton" destination="ATD-hb-001" id="ATD-ol-003"/>
                         <outlet property="photoImageView" destination="ATD-ph-001" id="ATD-ol-004"/>
                         <outlet property="readOnWikipediaButton" destination="ATD-cb-001" id="ATD-ol-005"/>
                         <outlet property="subtitleLabel" destination="ATD-sl-001" id="ATD-ol-006"/>

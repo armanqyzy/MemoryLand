@@ -34,7 +34,7 @@ class FilterSortViewController: UIViewController {
     // set by Discover instead of `places`
     var attractions: [PlaceInfo]?
 
-    // lifecycle
+    // MARK: - lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -75,8 +75,6 @@ class FilterSortViewController: UIViewController {
             sortControl.removeSegment(at: 2, animated: false)
         }
         stateField.placeholder = "e.g. California"
-        // attractions have no hearts, so no "Favorites only"
-        favoritesLabel.superview?.isHidden = true
     }
 
     @objc private func updateApplyTitle() {
@@ -119,7 +117,7 @@ class FilterSortViewController: UIViewController {
         updateApplyTitle()
     }
 
-    // styling
+    // MARK: - styling
 
     private func setUpStyle() {
         view.backgroundColor = UIColor(named: "FormPink") ?? .systemBackground
@@ -147,17 +145,17 @@ class FilterSortViewController: UIViewController {
         sortControl.setTitleTextAttributes([.font: Theme.text(12, weight: "SemiBold"), .foregroundColor: Theme.titleDark], for: .selected)
 
         setUpChipRows()
-        styleStateField()
+        stateField.borderStyle = .none
+        stateField.font = Theme.text(14)
+        Theme.styleField(stateField)
+        Theme.addPadding(to: stateField, width: 14)
 
         favoritesLabel.font = Theme.text(14, weight: "Medium")
         favoritesLabel.textColor = Theme.titleDark
         favoritesSwitch.onTintColor = Theme.rust
         // white rounded box around "Favorites only", like in Figma
         if let favoritesRow = favoritesLabel.superview as? UIStackView {
-            favoritesRow.backgroundColor = .white
-            favoritesRow.layer.cornerRadius = 12
-            favoritesRow.layer.borderWidth = 1
-            favoritesRow.layer.borderColor = Theme.fieldBorder.cgColor
+            Theme.styleField(favoritesRow)
             favoritesRow.isLayoutMarginsRelativeArrangement = true
             favoritesRow.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)
         }
@@ -184,19 +182,6 @@ class FilterSortViewController: UIViewController {
             spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
             row.addArrangedSubview(spacer)
         }
-    }
-
-    // white rounded field with a thin border and some space on the left
-    private func styleStateField() {
-        stateField.borderStyle = .none
-        stateField.backgroundColor = .white
-        stateField.font = Theme.text(14)
-        stateField.layer.cornerRadius = 12
-        stateField.layer.borderWidth = 1
-        stateField.layer.borderColor = Theme.fieldBorder.cgColor
-        stateField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 14, height: 44))
-        stateField.leftViewMode = .always
-        stateField.heightAnchor.constraint(equalToConstant: 44).isActive = true
     }
 
     private func styleButton(_ button: UIButton, title: String, filled: Bool) {
@@ -244,7 +229,7 @@ class FilterSortViewController: UIViewController {
         countLabel.text = "\(Int(countStepper.value)) / \(max(1, availablePlaceCount))"
     }
 
-    // actions
+    // MARK: - actions
 
     @IBAction private func categoryTapped(_ sender: UIButton) {
         let categories = Category.allCases

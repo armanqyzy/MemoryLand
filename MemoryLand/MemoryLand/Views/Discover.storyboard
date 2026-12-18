@@ -176,7 +176,7 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tr8-hz-UjE">
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tr8-hz-UjE" customClass="StateMessageView" customModule="MemoryLand" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="220" width="393" height="632"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="CDf-gv-qZk">
@@ -229,6 +229,13 @@
                                     <constraint firstItem="CDf-gv-qZk" firstAttribute="leading" secondItem="Tr8-hz-UjE" secondAttribute="leading" constant="32" id="wAr-cg-Zr6"/>
                                     <constraint firstItem="Tr8-hz-UjE" firstAttribute="trailing" secondItem="CDf-gv-qZk" secondAttribute="trailing" constant="32" id="pqF-lx-72Y"/>
                                 </constraints>
+                                <connections>
+                                    <outlet property="retryButton" destination="7B6-97-wno" id="dy3-2T-95u"/>
+                                    <outlet property="iconContainer" destination="b6G-jH-bG8" id="l6U-bP-xxu"/>
+                                    <outlet property="iconView" destination="1Rq-wk-VHW" id="kar-v7-h7m"/>
+                                    <outlet property="messageLabel" destination="oGw-bb-rqQ" id="wYY-Ad-Dx5"/>
+                                    <outlet property="titleLabel" destination="unY-90-XYT" id="lw3-bz-YVc"/>
+                                </connections>
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
@@ -258,11 +265,6 @@
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="loadingIndicator" destination="iht-Yl-KNx" id="P6j-yn-8id"/>
-                        <outlet property="retryButton" destination="7B6-97-wno" id="dy3-2T-95u"/>
-                        <outlet property="stateIconContainer" destination="b6G-jH-bG8" id="l6U-bP-xxu"/>
-                        <outlet property="stateIconView" destination="1Rq-wk-VHW" id="kar-v7-h7m"/>
-                        <outlet property="stateMessageLabel" destination="oGw-bb-rqQ" id="wYY-Ad-Dx5"/>
-                        <outlet property="stateTitleLabel" destination="unY-90-XYT" id="lw3-bz-YVc"/>
                         <outlet property="stateView" destination="Tr8-hz-UjE" id="cd5-pU-3vq"/>
                         <outlet property="subtitleLabel" destination="Hdd-mQ-AtK" id="7Mq-St-raU"/>
                         <outlet property="tableView" destination="CsX-Rp-JG2" id="4N6-bo-D77"/>

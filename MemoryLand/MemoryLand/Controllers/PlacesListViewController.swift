@@ -9,7 +9,7 @@ import UIKit
 
 class PlacesListViewController: UIViewController {
 
-    // outlets
+    // MARK: - outlets
 
     @IBOutlet private weak var backgroundImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
@@ -18,14 +18,10 @@ class PlacesListViewController: UIViewController {
     @IBOutlet private weak var tableView: UITableView!
     @IBOutlet private weak var filterBarButton: UIBarButtonItem!
 
-    @IBOutlet private weak var stateView: UIView!
-    @IBOutlet private weak var stateIconContainer: UIView!
-    @IBOutlet private weak var stateIconView: UIImageView!
-    @IBOutlet private weak var stateTitleLabel: UILabel!
-    @IBOutlet private weak var stateMessageLabel: UILabel!
-    @IBOutlet private weak var retryButton: UIButton!
+    // the empty / error message, its labels and Try again button are inside it
+    @IBOutlet private weak var stateView: StateMessageView!
 
-    // data
+    // MARK: - data
 
     // whose places are shown. the Friends/Map screens can set this before pushing
     var friend: Friend = SampleData.anara
@@ -39,7 +35,7 @@ class PlacesListViewController: UIViewController {
 
     private let skeletonRowCount = 3
 
-    // lifecycle
+    // MARK: - lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,7 +53,7 @@ class PlacesListViewController: UIViewController {
         }
     }
 
-    // loading and filtering
+    // MARK: - loading and filtering
 
     // stand-in for the Wikipedia request: skeleton rows first, then the list
     private func loadPlaces() {
@@ -85,7 +81,7 @@ class PlacesListViewController: UIViewController {
         applyFilters()
     }
 
-    // rendering
+    // MARK: - rendering
 
     private func render() {
         titleLabel.text = "\(friend.name)'s memories"
@@ -108,23 +104,23 @@ class PlacesListViewController: UIViewController {
             subtitleLabel.text = "\(friend.places.count) places · descriptions from Wikipedia"
             let hasFavorites = friend.places.contains { MemoryStore.shared.isFavorite($0) }
             if filterOptions.favoritesOnly && !hasFavorites {
-                showStateMessage(icon: "heart",
-                                 title: "No favorites yet",
-                                 message: "Tap the heart on a place you loved, and it will show up here.",
-                                 canRetry: false)
+                stateView.show(icon: "heart",
+                               title: "No favorites yet",
+                               message: "Tap the heart on a place you loved, and it will show up here.",
+                               canRetry: false)
             } else {
-                showStateMessage(icon: "line.3.horizontal.decrease.circle",
-                                 title: "No matching places",
-                                 message: "Try changing or resetting your filters.",
-                                 canRetry: false)
+                stateView.show(icon: "line.3.horizontal.decrease.circle",
+                               title: "No matching places",
+                               message: "Try changing or resetting your filters.",
+                               canRetry: false)
             }
         case .error:
             titleLabel.text = "\(friend.name)'s places"
             subtitleLabel.text = ""
-            showStateMessage(icon: "wifi.slash",
-                             title: "Couldn't load place info",
-                             message: "Check your connection and try again. Your saved memories are still here.",
-                             canRetry: true)
+            stateView.show(icon: "wifi.slash",
+                           title: "Couldn't load place info",
+                           message: "Check your connection and try again. Your saved memories are still here.",
+                           canRetry: true)
         }
 
         tableView.isHidden = !showsList
@@ -134,14 +130,7 @@ class PlacesListViewController: UIViewController {
         tableView.reloadData()
     }
 
-    private func showStateMessage(icon: String, title: String, message: String, canRetry: Bool) {
-        stateIconView.image = UIImage(systemName: icon)
-        stateTitleLabel.text = title
-        stateMessageLabel.text = message
-        retryButton.isHidden = !canRetry
-    }
-
-    // styling
+    // MARK: - styling
 
     private func setUpStyle() {
         titleLabel.font = Theme.title(26)
@@ -164,25 +153,6 @@ class PlacesListViewController: UIViewController {
         tableView.backgroundColor = .clear
         tableView.showsVerticalScrollIndicator = false
 
-        stateIconContainer.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
-        stateIconContainer.layer.cornerRadius = 36
-        stateIconView.tintColor = Theme.favoritesRed
-        stateIconView.contentMode = .scaleAspectFit
-
-        stateTitleLabel.font = Theme.text(18, weight: "Bold")
-        stateTitleLabel.textColor = .white
-        stateMessageLabel.font = Theme.text(14)
-        stateMessageLabel.textColor = Theme.lavender
-        stateMessageLabel.numberOfLines = 0
-
-        var retryConfig = UIButton.Configuration.filled()
-        retryConfig.title = "Try again"
-        retryConfig.baseBackgroundColor = Theme.rust
-        retryConfig.baseForegroundColor = .white
-        retryConfig.cornerStyle = .capsule
-        retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
-        retryButton.configuration = retryConfig
-
         // filter button with the icon from Figma: a UIButton inside the bar button item
         var filterConfig = UIButton.Configuration.plain()
         filterConfig.image = UIImage(systemName: "line.3.horizontal.decrease")
@@ -199,15 +169,10 @@ class PlacesListViewController: UIViewController {
         filterBarButton.customView = filterButton
 
         navigationController?.navigationBar.tintColor = .white
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithTransparentBackground()
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
-        navigationItem.standardAppearance = appearance
-        navigationItem.scrollEdgeAppearance = appearance
-        navigationItem.compactAppearance = appearance
+        Theme.makeTransparent(navigationItem)
     }
 
-    // actions
+    // MARK: - actions
 
     @IBAction private func segmentChanged(_ sender: UISegmentedControl) {
         filterOptions.favoritesOnly = (sender.selectedSegmentIndex == 1)
@@ -238,7 +203,7 @@ class PlacesListViewController: UIViewController {
     }
 }
 
-// UITableViewDataSource
+// MARK: - UITableViewDataSource
 
 extension PlacesListViewController: UITableViewDataSource {
 
@@ -272,7 +237,7 @@ extension PlacesListViewController: UITableViewDataSource {
     }
 }
 
-// UITableViewDelegate
+// MARK: - UITableViewDelegate
 
 extension PlacesListViewController: UITableViewDelegate {
 

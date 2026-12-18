@@ -62,7 +62,7 @@ class FriendsViewController: UIViewController {
     }
 }
 
-// UITableViewDataSource
+// MARK: - UITableViewDataSource
 
 extension FriendsViewController: UITableViewDataSource {
 
@@ -85,7 +85,7 @@ extension FriendsViewController: UITableViewDataSource {
     }
 }
 
-// UITableViewDelegate
+// MARK: - UITableViewDelegate
 
 extension FriendsViewController: UITableViewDelegate {
 

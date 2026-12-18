@@ -10,24 +10,24 @@ import UIKit
 
 class MapViewController: UIViewController {
 
-    // outlets
+    // MARK: - outlets
 
     @IBOutlet private weak var mapView: MKMapView!
     @IBOutlet private weak var friendSegmentedControl: UISegmentedControl!
     @IBOutlet private weak var appTitleLabel: UILabel!
     @IBOutlet private weak var listButton: UIButton!
+    @IBOutlet private weak var appTitleOutlineLabel: UILabel!
+    @IBOutlet private weak var placeCardView: PlaceMapCardView!
 
-    // data
+    // MARK: - data
 
     private var friends = SampleData.friends
     private var currentFriend: Friend = SampleData.anara
     private var selectedPlace: Place?
     // what was chosen in the Filter sheet; the map shows only matching pins
     private var filterOptions = PlaceFilterOptions()
-    // the line of the trip and a timer that "draws" it little by little
-    private var routeRenderer: MKPolylineRenderer?
-    private var routeTimer: Timer?
-    private let placeCardView = PlaceMapCardView()
+    // draws the line of the trip between the pins
+    private lazy var routeDrawer = TripRouteDrawer(mapView: mapView)
 
     // the middle of the USA, zoomed out so all the states fit on screen
     private let usaRegion = MKCoordinateRegion(
@@ -35,7 +35,7 @@ class MapViewController: UIViewController {
         span: MKCoordinateSpan(latitudeDelta: 27, longitudeDelta: 58)
     )
 
-    // lifecycle
+    // MARK: - lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,7 +82,7 @@ class MapViewController: UIViewController {
         }
     }
 
-    // map pins
+    // MARK: - map pins
 
     // removes the old pins and puts one numbered pin on every place of the friend
     private func showPlaces(of friend: Friend) {
@@ -97,52 +97,17 @@ class MapViewController: UIViewController {
         for (index, place) in places.enumerated() {
             mapView.addAnnotation(PlaceMapAnnotation(place: place, number: index + 1))
         }
-        showRoute(through: places)
+        routeDrawer.show(through: places)
         mapView.setRegion(usaRegion, animated: true)
     }
 
-    // trip route
-
-    // connects the places with one line in the order they were visited (oldest first)
-    private func showRoute(through places: [Place]) {
-        routeTimer?.invalidate()
-        routeRenderer = nil
-        mapView.removeOverlays(mapView.overlays)
-        guard places.count > 1 else { return }
-
-        let byDate = places.sorted { $0.visitDate < $1.visitDate }
-        let coordinates = byDate.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
-        let route = MKPolyline(coordinates: coordinates, count: coordinates.count)
-        // .aboveRoads keeps the line under the pins
-        mapView.addOverlay(route, level: .aboveRoads)
-    }
-
-    // makes the line a bit longer every 1/50 of a second until it is complete
-    @objc private func drawRouteStep() {
-        guard let renderer = routeRenderer else {
-            routeTimer?.invalidate()
-            return
-        }
-        renderer.strokeEnd = min(1, renderer.strokeEnd + 0.025)
-        renderer.setNeedsDisplay()
-        if renderer.strokeEnd >= 1 {
-            routeTimer?.invalidate()
-        }
-    }
-
-    // place card
+    // MARK: - place card
 
     private func setUpPlaceCard() {
         placeCardView.isHidden = true
         placeCardView.onOpen = { [weak self] in
             self?.openSelectedPlace()
         }
-        view.addSubview(placeCardView)
-        NSLayoutConstraint.activate([
-            placeCardView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 26),
-            placeCardView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -26),
-            placeCardView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -18)
-        ])
     }
 
     private func showCard(for place: Place) {
@@ -150,7 +115,6 @@ class MapViewController: UIViewController {
         let place = currentFriend.places.first(where: { $0.id == place.id }) ?? place
         selectedPlace = place
         placeCardView.configure(with: place)
-        view.bringSubviewToFront(placeCardView)
 
         // the card slides up with a small bounce when it appears
         guard placeCardView.isHidden else { return }
@@ -168,7 +132,7 @@ class MapViewController: UIViewController {
         placeCardView.isHidden = true
     }
 
-    // navigation
+    // MARK: - navigation
 
     private func openSelectedPlace() {
         guard let place = selectedPlace,
@@ -207,7 +171,7 @@ class MapViewController: UIViewController {
         present(filterController, animated: true)
     }
 
-    // styling
+    // MARK: - styling
 
     private func setUpStyle() {
         title = "Map"
@@ -240,37 +204,10 @@ class MapViewController: UIViewController {
         )
     }
 
-    // "Memory Land" in white letters with a thick black outline and shadow, like in Figma
+    // "Memory Land": white label on top, fatter black label behind it as the outline
     private func styleAppTitle() {
-        let font = Theme.logo(28)
-        let text = "Memory Land"
-
-        appTitleLabel.attributedText = NSAttributedString(string: text, attributes: [
-            .font: font,
-            .foregroundColor: UIColor.white
-        ])
-        appTitleLabel.backgroundColor = .clear
-
-        let shadow = NSShadow()
-        shadow.shadowColor = UIColor.black
-        shadow.shadowOffset = CGSize(width: 2, height: 3)
-        shadow.shadowBlurRadius = 0
-
-        let outlineLabel = UILabel()
-        outlineLabel.attributedText = NSAttributedString(string: text, attributes: [
-            .font: font,
-            .foregroundColor: UIColor.black,
-            .strokeColor: UIColor.black,
-            // negative width = fill and outline, so the black letters just get fatter
-            .strokeWidth: -14,
-            .shadow: shadow
-        ])
-        outlineLabel.translatesAutoresizingMaskIntoConstraints = false
-        view.insertSubview(outlineLabel, belowSubview: appTitleLabel)
-        NSLayoutConstraint.activate([
-            outlineLabel.centerXAnchor.constraint(equalTo: appTitleLabel.centerXAnchor),
-            outlineLabel.centerYAnchor.constraint(equalTo: appTitleLabel.centerYAnchor)
-        ])
+        appTitleLabel.attributedText = Theme.logoText("Memory Land", size: 28)
+        appTitleOutlineLabel.attributedText = Theme.logoOutlineText("Memory Land", size: 28)
     }
 
     // round white button with the list icon in the top right corner
@@ -285,14 +222,11 @@ class MapViewController: UIViewController {
         listButton.backgroundColor = .clear
 
         // the flag behind is white in this corner, so a soft shadow keeps the button visible
-        listButton.layer.shadowColor = UIColor.black.cgColor
-        listButton.layer.shadowOpacity = 0.25
-        listButton.layer.shadowRadius = 4
-        listButton.layer.shadowOffset = CGSize(width: 0, height: 2)
+        Theme.addSoftShadow(to: listButton, opacity: 0.25)
         listButton.accessibilityLabel = "Filter places"
     }
 
-    // actions
+    // MARK: - actions
 
     // segment 0 is Anara, segment 1 is Louay (same order as SampleData.friends)
     @IBAction private func friendChanged(_ sender: UISegmentedControl) {
@@ -303,7 +237,7 @@ class MapViewController: UIViewController {
     }
 }
 
-// MKMapViewDelegate
+// MARK: - MKMapViewDelegate
 
 extension MapViewController: MKMapViewDelegate {
 
@@ -327,22 +261,9 @@ extension MapViewController: MKMapViewDelegate {
         mapView.setRegion(region, animated: true)
     }
 
-    // draws the trip line in rust, starting empty so the timer can "draw" it
+    // the trip line is drawn by TripRouteDrawer
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-        guard let route = overlay as? MKPolyline else {
-            return MKOverlayRenderer(overlay: overlay)
-        }
-        let renderer = MKPolylineRenderer(polyline: route)
-        renderer.strokeColor = Theme.rust.withAlphaComponent(0.85)
-        renderer.lineWidth = 3
-        renderer.lineDashPattern = [8, 6]
-        renderer.lineCap = .round
-        renderer.strokeEnd = 0
-        routeRenderer = renderer
-
-        routeTimer?.invalidate()
-        routeTimer = Timer.scheduledTimer(timeInterval: 0.02, target: self, selector: #selector(drawRouteStep), userInfo: nil, repeats: true)
-        return renderer
+        routeDrawer.renderer(for: overlay)
     }
 
     func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {

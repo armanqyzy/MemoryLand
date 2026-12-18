@@ -18,7 +18,7 @@ struct Memory {
     let photoNames: [String]
 }
 
-// codable
+// MARK: - codable
 
 extension Memory: Codable {
 

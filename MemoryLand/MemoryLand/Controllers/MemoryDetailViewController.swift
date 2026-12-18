@@ -10,8 +10,10 @@ import SafariServices
 
 class MemoryDetailViewController: UIViewController {
 
-// outlets
+// MARK: - outlets
     @IBOutlet private weak var photoImageView: UIImageView!
+    // the photos of the memory side by side, they follow the finger when swiped
+    @IBOutlet private weak var photoPager: PhotoPagerView!
     @IBOutlet private weak var photoCounterLabel: UILabel!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var dateTagButton: UIButton!
@@ -20,9 +22,7 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var memoryCardView: UIView!
     @IBOutlet private weak var memoryHeaderLabel: UILabel!
     @IBOutlet private weak var memoryTextLabel: UILabel!
-    @IBOutlet private weak var aboutCardView: UIView!
-    @IBOutlet private weak var aboutTextLabel: UILabel!
-    @IBOutlet private weak var readOnWikipediaButton: UIButton!
+    @IBOutlet private weak var aboutCardView: AboutPlaceCardView!
     @IBOutlet private weak var favoriteButton: UIButton!
     @IBOutlet private weak var memorySwitcherStackView: UIStackView!
     @IBOutlet private weak var previousMemoryButton: UIButton!
@@ -30,7 +30,7 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var nextMemoryButton: UIButton!
     @IBOutlet private weak var addMemoryButton: UIButton!
 
-// data
+// MARK: - data
     var place: Place?
     var onPlaceChanged: ((Place) -> Void)?
     
@@ -40,19 +40,10 @@ class MemoryDetailViewController: UIViewController {
     var service: any PlaceInfoLoading = WikiService()
 
     private var photoIndex = 0
-    // the photos of the memory side by side, they follow the finger when swiped
-    private let photoPager = PhotoPagerView()
     // which memory of the place is shown now (0 is the first one)
     private var memoryIndex = 0
     // true while the form is open for a new memory (Add), false for Edit
     private var isAddingMemory = false
-
-    // what Wikipedia said about the place, for the "About this place" card
-    private var placeInfo: PlaceInfo?
-
-    private var aboutState: ScreenState = .loading {
-        didSet { renderAbout() }
-    }
 
     // the memory that is shown now. nil if there is no place or the index is out of range
     private var memory: Memory? {
@@ -64,14 +55,14 @@ class MemoryDetailViewController: UIViewController {
         memory?.photoNames ?? []
     }
 
-// lifecycle
+// MARK: - lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
         setUpStyle()
         setUpPhotoPager()
         showPlace()
-        loadAbout()
+        setUpAboutCard()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -84,12 +75,12 @@ class MemoryDetailViewController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
-// showing data
+// MARK: - showing data
     private func showPlace() {
         guard let place = place, let memory = memory else { return }
 
         titleLabel.text = memory.title
-        setTag(dateTagButton, title: formatted(memory.date))
+        setTag(dateTagButton, title: memory.date.fullText)
         setTag(categoryTagButton, title: memory.categories.isEmpty ? "Memory" : memory.categories.map { $0.rawValue }.sorted().joined(separator: "/"))
         setTag(locationTagButton, title: place.location)
         memoryHeaderLabel.text = "\(friendName.uppercased())'S MEMORY"
@@ -132,62 +123,19 @@ class MemoryDetailViewController: UIViewController {
         onPlaceChanged?(updatedPlace)
     }
 
-// about this place (Wikipedia)
-    // asks Wikipedia about the place. the service calls back on the main thread
-    private func loadAbout() {
-        guard let title = place?.wikipediaTitle else {
-            aboutCardView.isHidden = true
-            return
+// MARK: - about this place (Wikipedia)
+    // the card loads the text itself, the screen only opens the article
+    private func setUpAboutCard() {
+        aboutCardView.onOpenArticle = { [weak self] url in
+            self?.present(SFSafariViewController(url: url), animated: true)
         }
-        aboutState = .loading
-        service.loadInfo(for: title) { [weak self] result in
-            guard let self = self else { return }
-            switch result {
-            case .success(let info):
-                self.placeInfo = info
-                self.aboutState = .loaded
-            case .failure:
-                self.placeInfo = nil
-                self.aboutState = .error
-            }
-        }
+        aboutCardView.load(wikipediaTitle: place?.wikipediaTitle, service: service)
     }
 
-    private func renderAbout() {
-        aboutCardView.isHidden = false
-        switch aboutState {
-        case .loading:
-            aboutTextLabel.text = "Loading info from Wikipedia…"
-            setReadButton(title: "Read on Wikipedia", isHidden: true)
-        case .loaded:
-            aboutTextLabel.text = placeInfo?.extract
-            setReadButton(title: "Read on Wikipedia", isHidden: placeInfo?.pageURL == nil)
-        case .empty, .error:
-            aboutTextLabel.text = "Couldn't load info about this place. Your memory is still saved."
-            setReadButton(title: "Try again", isHidden: false)
-        }
-    }
-
-    // changes the link under the text but keeps its Montserrat font
-    private func setReadButton(title: String, isHidden: Bool) {
-        readOnWikipediaButton.isHidden = isHidden
-        guard var config = readOnWikipediaButton.configuration else { return }
-        config.title = title
-        readOnWikipediaButton.configuration = config
-    }
-
-    // the pager lies exactly on top of the photo image view from the storyboard
+    // the pager lies on top of the photo image view (both are in the storyboard),
+    // the image view under it shows the place's cover photo
     private func setUpPhotoPager() {
-        guard let photoArea = photoImageView.superview else { return }
         photoPager.photoContentMode = .scaleAspectFill
-        photoPager.translatesAutoresizingMaskIntoConstraints = false
-        photoArea.insertSubview(photoPager, aboveSubview: photoImageView)
-        NSLayoutConstraint.activate([
-            photoPager.topAnchor.constraint(equalTo: photoImageView.topAnchor),
-            photoPager.bottomAnchor.constraint(equalTo: photoImageView.bottomAnchor),
-            photoPager.leadingAnchor.constraint(equalTo: photoImageView.leadingAnchor),
-            photoPager.trailingAnchor.constraint(equalTo: photoImageView.trailingAnchor)
-        ])
         photoPager.onPageChanged = { [weak self] index in
             self?.photoIndex = index
             self?.updatePhotoCounter()
@@ -212,8 +160,6 @@ class MemoryDetailViewController: UIViewController {
     private func updatePhotoCounter() {
         photoCounterLabel.text = "\(photoIndex + 1)/\(photoNames.count)"
         photoCounterLabel.isHidden = photoNames.count < 2
-        // the counter is in the storyboard under the pager, so bring it up
-        photoCounterLabel.superview?.bringSubviewToFront(photoCounterLabel)
     }
 
     // shows "Memory 2 of 3" and turns the arrows on or off
@@ -236,23 +182,13 @@ class MemoryDetailViewController: UIViewController {
     }
 
     private func updateFavoriteButton() {
-        guard let place = place, var config = favoriteButton.configuration else { return }
-        let isFavorite = MemoryStore.shared.isFavorite(place)
-        config.image = UIImage(systemName: isFavorite ? "heart.fill" : "heart")
-        favoriteButton.configuration = config
-        favoriteButton.accessibilityLabel = isFavorite ? "Remove from favorites" : "Add to favorites"
+        guard let place = place else { return }
+        Theme.showHeart(on: favoriteButton, isFavorite: MemoryStore.shared.isFavorite(place))
     }
     
-    private func formatted(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM d, yyyy"
-        return formatter.string(from: date)
-    }
-
-// styling
+// MARK: - styling
     private func setUpStyle() {
         memoryCardView.layer.cornerRadius = 16
-        aboutCardView.layer.cornerRadius = 16
         favoriteButton.layer.cornerRadius = 28
         memoryCounterLabel.font = Theme.text(13, weight: "SemiBold")
         memoryCounterLabel.textColor = .white
@@ -260,7 +196,7 @@ class MemoryDetailViewController: UIViewController {
         nextMemoryButton.tintColor = .white
     }
 
-// actions
+// MARK: - actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
     }
@@ -269,7 +205,7 @@ class MemoryDetailViewController: UIViewController {
         guard memoryIndex > 0 else { return }
         memoryIndex -= 1
         photoIndex = 0
-        slidePhoto(from: .fromLeft)
+        photoPager.slideIn(from: .fromLeft)
         showPlace()
     }
 
@@ -277,30 +213,28 @@ class MemoryDetailViewController: UIViewController {
         guard let place = place, memoryIndex < place.memories.count - 1 else { return }
         memoryIndex += 1
         photoIndex = 0
-        slidePhoto(from: .fromRight)
+        photoPager.slideIn(from: .fromRight)
         showPlace()
     }
 
     @IBAction private func editTapped(_ sender: UIButton) {
-        let storyboard = UIStoryboard(name: "EditMemory", bundle: nil)
-        guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
-            return
-        }
-        isAddingMemory = false
-        editVC.memory = memory
-        editVC.canDelete = (place?.memories.count ?? 0) > 1
-        editVC.delegate = self
-        present(editVC, animated: true)
+        presentEditForm(for: memory)
     }
 
     // opens the same form, empty, to add a new memory to this place
     @IBAction private func addMemoryTapped(_ sender: UIButton) {
+        presentEditForm(for: nil)
+    }
+
+    // one form for both: nil means a new memory, otherwise the shown one is edited
+    private func presentEditForm(for memory: Memory?) {
         let storyboard = UIStoryboard(name: "EditMemory", bundle: nil)
         guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
             return
         }
-        isAddingMemory = true
-        editVC.memory = nil
+        isAddingMemory = memory == nil
+        editVC.memory = memory
+        editVC.canDelete = memory != nil && (place?.memories.count ?? 0) > 1
         editVC.delegate = self
         present(editVC, animated: true)
     }
@@ -312,15 +246,6 @@ class MemoryDetailViewController: UIViewController {
         updateFavoriteButton()
     }
 
-    // opens the Wikipedia article. if the info didn't load, the same button tries again
-    @IBAction private func readOnWikipediaTapped(_ sender: UIButton) {
-        if aboutState == .error {
-            loadAbout()
-            return
-        }
-        guard let url = placeInfo?.pageURL else { return }
-        present(SFSafariViewController(url: url), animated: true)
-    }
     
     @IBAction private func shareTapped(_ sender: UIButton) {
         guard let place = place, let memory = memory else { return }
@@ -348,7 +273,7 @@ class MemoryDetailViewController: UIViewController {
         }
         viewerVC.photoNames = photoNames
         viewerVC.photoIndex = photoIndex
-        viewerVC.caption = "\(memory.title)\n\(place.location) · \(formatted(memory.date))"
+        viewerVC.caption = "\(memory.title)\n\(place.location) · \(memory.date.fullText)"
         viewerVC.onClose = { [weak self] index in
             self?.photoIndex = index
             self?.showPhoto()
@@ -357,19 +282,9 @@ class MemoryDetailViewController: UIViewController {
         present(viewerVC, animated: true)
     }
 
-    // when the memory changes, its photos slide in from the side
-    private func slidePhoto(from side: CATransitionSubtype) {
-        let transition = CATransition()
-        transition.type = .push
-        transition.subtype = side
-        transition.duration = 0.3
-        transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        photoPager.layer.add(transition, forKey: "slide")
-    }
-
 }
 
-// EditMemoryViewControllerDelegate
+// MARK: - EditMemoryViewControllerDelegate
 
 extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
 

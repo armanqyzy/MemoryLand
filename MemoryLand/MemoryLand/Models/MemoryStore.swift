@@ -33,7 +33,7 @@ final class MemoryStore {
         self.snapshot = MemoryStore.load(from: defaults) ?? MemoryStore.firstLaunchSnapshot()
     }
 
-    // loading and saving
+    // MARK: - loading and saving
 
     // nothing is saved yet (first launch), so start with the hearts from the sample data
     private static func firstLaunchSnapshot() -> Snapshot {
@@ -62,7 +62,7 @@ final class MemoryStore {
     }
 }
 
-// favorites
+// MARK: - favorites
 
 extension MemoryStore {
 
@@ -97,7 +97,7 @@ extension MemoryStore {
     }
 }
 
-// edited memories
+// MARK: - edited memories
 
 extension MemoryStore {
 
@@ -141,6 +141,6 @@ extension MemoryStore {
     }
 }
 
-// codable
+// MARK: - codable
 
 extension MemoryStore.Snapshot: Codable {}

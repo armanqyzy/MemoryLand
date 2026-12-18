@@ -20,7 +20,7 @@ class FriendCell: UITableViewCell {
     @IBOutlet private weak var thirdPhotoImageView: UIImageView!
     @IBOutlet private weak var statsLabel: UILabel!
 
-// lifecycle
+// MARK: - lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -63,7 +63,7 @@ class FriendCell: UITableViewCell {
         }
     }
 
-// configure
+// MARK: - configure
 
     func configure(with friend: Friend) {
         avatarLabel.text = String(friend.name.prefix(1))
@@ -78,10 +78,7 @@ class FriendCell: UITableViewCell {
         let placesText = friend.places.count == 1 ? "1 place" : "\(friend.places.count) places"
         let memoriesText = memoryCount == 1 ? "1 memory" : "\(memoryCount) memories"
         if let lastTrip = friend.places.map({ $0.visitDate }).max() {
-            let formatter = DateFormatter()
-            formatter.locale = Locale(identifier: "en_US")
-            formatter.dateFormat = "LLLL yyyy"
-            statsLabel.text = "\(placesText) · \(memoriesText) · last trip \(formatter.string(from: lastTrip))"
+            statsLabel.text = "\(placesText) · \(memoriesText) · last trip \(lastTrip.monthYearText)"
         } else {
             statsLabel.text = "\(placesText) · \(memoriesText)"
         }

@@ -10,21 +10,17 @@ import UIKit
 // discover tab: "Main Tourist Attractions", loaded from Wikipedia
 class DiscoverViewController: UIViewController {
 
-    // outlets
+    // MARK: - outlets
 
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
     @IBOutlet private weak var loadingIndicator: UIActivityIndicatorView!
     @IBOutlet private weak var tableView: UITableView!
 
-    @IBOutlet private weak var stateView: UIView!
-    @IBOutlet private weak var stateIconContainer: UIView!
-    @IBOutlet private weak var stateIconView: UIImageView!
-    @IBOutlet private weak var stateTitleLabel: UILabel!
-    @IBOutlet private weak var stateMessageLabel: UILabel!
-    @IBOutlet private weak var retryButton: UIButton!
+    // the empty / error message, its labels and Try again button are inside it
+    @IBOutlet private weak var stateView: StateMessageView!
 
-    // data
+    // MARK: - data
 
     // real Wikipedia by default. swap in `MockPlaceInfoService()` to work offline
     var service: any PlaceInfoLoading = WikiService()
@@ -35,7 +31,6 @@ class DiscoverViewController: UIViewController {
     private var loadedAttractions: [PlaceInfo] = []
     // what was chosen in the Filter sheet
     private var filterOptions = PlaceFilterOptions()
-    private var filterButton: UIButton?
     // pull the list down to load everything from Wikipedia again
     private let refreshControl = UIRefreshControl()
     private let skeletonRowCount = 4
@@ -46,7 +41,7 @@ class DiscoverViewController: UIViewController {
         didSet { render() }
     }
 
-    // lifecycle
+    // MARK: - lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -60,7 +55,7 @@ class DiscoverViewController: UIViewController {
         loadAttractions()
     }
 
-    // loading
+    // MARK: - loading
 
     private func loadAttractions() {
         requestID = UUID()
@@ -85,7 +80,7 @@ class DiscoverViewController: UIViewController {
         }
     }
 
-    // rendering
+    // MARK: - rendering
 
     private func render() {
         titleLabel.text = "Main Tourist Attractions"
@@ -106,23 +101,23 @@ class DiscoverViewController: UIViewController {
             loadingIndicator.stopAnimating()
             subtitleLabel.text = "Descriptions from Wikipedia"
             if loadedAttractions.isEmpty {
-                showStateMessage(icon: "mappin.slash",
-                                 title: "Nothing to show yet",
-                                 message: "Wikipedia didn't send back any attractions.",
-                                 canRetry: true)
+                stateView.show(icon: "mappin.slash",
+                               title: "Nothing to show yet",
+                               message: "Wikipedia didn't send back any attractions.",
+                               canRetry: true)
             } else {
-                showStateMessage(icon: "line.3.horizontal.decrease.circle",
-                                 title: "No matching places",
-                                 message: "Try changing or resetting your filters.",
-                                 canRetry: false)
+                stateView.show(icon: "line.3.horizontal.decrease.circle",
+                               title: "No matching places",
+                               message: "Try changing or resetting your filters.",
+                               canRetry: false)
             }
         case .error:
             loadingIndicator.stopAnimating()
             subtitleLabel.text = "Descriptions from Wikipedia"
-            showStateMessage(icon: "wifi.slash",
-                             title: "Couldn't load place info",
-                             message: "Check your connection and try again.",
-                             canRetry: true)
+            stateView.show(icon: "wifi.slash",
+                           title: "Couldn't load place info",
+                           message: "Check your connection and try again.",
+                           canRetry: true)
         }
 
         tableView.isHidden = !showsList
@@ -130,14 +125,7 @@ class DiscoverViewController: UIViewController {
         tableView.reloadData()
     }
 
-    private func showStateMessage(icon: String, title: String, message: String, canRetry: Bool) {
-        stateIconView.image = UIImage(systemName: icon)
-        stateTitleLabel.text = title
-        stateMessageLabel.text = message
-        retryButton.isHidden = !canRetry
-    }
-
-    // styling
+    // MARK: - styling
 
     private func setUpStyle() {
         titleLabel.font = Theme.text(26, weight: "Bold")
@@ -146,8 +134,8 @@ class DiscoverViewController: UIViewController {
         titleLabel.minimumScaleFactor = 0.6
 
         // the flag behind the header is white in places, a soft shadow keeps white text readable
-        addTextShadow(to: titleLabel)
-        addTextShadow(to: subtitleLabel)
+        Theme.addSoftShadow(to: titleLabel)
+        Theme.addSoftShadow(to: subtitleLabel)
 
         subtitleLabel.font = Theme.text(13)
         subtitleLabel.textColor = .white
@@ -161,83 +149,19 @@ class DiscoverViewController: UIViewController {
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 150
 
-        stateIconContainer.backgroundColor = UIColor(named: "TagBackground") ?? Theme.lavender
-        stateIconContainer.layer.cornerRadius = 36
-        stateIconView.tintColor = Theme.favoritesRed
-        stateIconView.contentMode = .scaleAspectFit
-
-        stateTitleLabel.font = Theme.text(18, weight: "Bold")
-        stateTitleLabel.textColor = .white
-        stateMessageLabel.font = Theme.text(14)
-        stateMessageLabel.textColor = Theme.lavender
-        stateMessageLabel.numberOfLines = 0
-        stateTitleLabel.textAlignment = .center
-        stateMessageLabel.textAlignment = .center
         stateView.isHidden = true
 
-        var retryConfig = UIButton.Configuration.filled()
-        retryConfig.title = "Try again"
-        retryConfig.baseBackgroundColor = Theme.rust
-        retryConfig.baseForegroundColor = .white
-        retryConfig.cornerStyle = .capsule
-        retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
-        retryButton.configuration = retryConfig
-        retryButton.accessibilityHint = "Reload attraction information"
-
         navigationController?.navigationBar.tintColor = .white
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithTransparentBackground()
-        navigationItem.standardAppearance = appearance
-        navigationItem.scrollEdgeAppearance = appearance
-        navigationItem.compactAppearance = appearance
+        Theme.makeTransparent(navigationItem)
     }
 
     // "‹ Map" on the left (goes back to the map) and a white "Filter" pill on the right
     private func setUpBarButtons() {
-        var mapConfig = UIButton.Configuration.plain()
-        mapConfig.title = "Map"
-        mapConfig.image = UIImage(systemName: "chevron.left")
-        mapConfig.imagePadding = 6
-        mapConfig.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
-        mapConfig.baseForegroundColor = .white
-        mapConfig.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 8)
-        mapConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
-            var outgoing = incoming
-            outgoing.font = Theme.text(16, weight: "Medium")
-            return outgoing
-        }
-        let mapButton = UIButton(configuration: mapConfig)
-        mapButton.addTarget(self, action: #selector(mapTapped), for: .touchUpInside)
-        mapButton.accessibilityLabel = "Back to map"
-        addTextShadow(to: mapButton)
-        navigationItem.leftBarButtonItem = UIBarButtonItem(customView: mapButton)
-
-        var filterConfig = UIButton.Configuration.filled()
-        filterConfig.title = "Filter"
-        filterConfig.baseBackgroundColor = .white
-        filterConfig.baseForegroundColor = Theme.titleDark
-        filterConfig.cornerStyle = .capsule
-        filterConfig.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16)
-        filterConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
-            var outgoing = incoming
-            outgoing.font = Theme.text(14, weight: "Medium")
-            return outgoing
-        }
-        let button = UIButton(configuration: filterConfig)
-        button.addTarget(self, action: #selector(filterTapped), for: .touchUpInside)
-        filterButton = button
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
+        navigationItem.leftBarButtonItem = NavigationButtons.back(title: "Map", target: self, action: #selector(mapTapped))
+        navigationItem.rightBarButtonItem = NavigationButtons.filterPill(target: self, action: #selector(filterTapped))
     }
 
-    // small dark shadow under white text, so it can be read on the white parts of the flag
-    private func addTextShadow(to view: UIView) {
-        view.layer.shadowColor = UIColor.black.cgColor
-        view.layer.shadowOpacity = 0.45
-        view.layer.shadowRadius = 3
-        view.layer.shadowOffset = CGSize(width: 0, height: 1)
-    }
-
-    // filtering
+    // MARK: - filtering
 
     private func applyFilters() {
         attractions = AttractionFiltering.apply(options: filterOptions, to: loadedAttractions)
@@ -263,7 +187,7 @@ class DiscoverViewController: UIViewController {
         present(filterController, animated: true)
     }
 
-    // actions
+    // MARK: - actions
 
     @objc private func pulledToRefresh() {
         Haptics.tap()
@@ -292,7 +216,7 @@ class DiscoverViewController: UIViewController {
     }
 }
 
-// UITableViewDataSource
+// MARK: - UITableViewDataSource
 
 extension DiscoverViewController: UITableViewDataSource {
 
@@ -322,7 +246,7 @@ extension DiscoverViewController: UITableViewDataSource {
     }
 }
 
-// UITableViewDelegate
+// MARK: - UITableViewDelegate
 
 extension DiscoverViewController: UITableViewDelegate {
 

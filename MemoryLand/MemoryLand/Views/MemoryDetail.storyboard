@@ -36,6 +36,10 @@
                                     <outletCollection property="gestureRecognizers" destination="TAP-gr-001" appends="YES" id="TAP-oc-002"/>
                                 </connections>
                             </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PGR-vw-001" userLabel="Photo Pager View" customClass="PhotoPagerView" customModule="MemoryLand" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="320"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SCR-vw-001" userLabel="Content Scroll View">
                                 <rect key="frame" x="0.0" y="320" width="393" height="430"/>
                                 <subviews>
@@ -154,7 +158,7 @@
                                                     <constraint firstAttribute="bottom" secondItem="MEM-st-001" secondAttribute="bottom" constant="16" id="MEM-c4-b"/>
                                                 </constraints>
                                             </view>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-cd-001" userLabel="About Card">
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-cd-001" userLabel="About Card" customClass="AboutPlaceCardView" customModule="MemoryLand" customModuleProvider="target">
                                                 <rect key="frame" x="0.0" y="261.66666666666663" width="353" height="111.33333333333331"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ABT-st-001">
@@ -180,7 +184,7 @@
                                                                     <color key="baseForegroundColor" name="LinkTeal"/>
                                                                 </buttonConfiguration>
                                                                 <connections>
-                                                                    <action selector="readOnWikipediaTapped:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="ACT-rd-008"/>
+                                                                    <action selector="readOnWikipediaTapped:" destination="ABT-cd-001" eventType="touchUpInside" id="ACT-rd-008"/>
                                                                 </connections>
                                                             </button>
                                                         </subviews>
@@ -193,6 +197,10 @@
                                                     <constraint firstAttribute="trailing" secondItem="ABT-st-001" secondAttribute="trailing" constant="16" id="ABT-c3-r"/>
                                                     <constraint firstAttribute="bottom" secondItem="ABT-st-001" secondAttribute="bottom" constant="16" id="ABT-c4-b"/>
                                                 </constraints>
+                                                <connections>
+                                                    <outlet property="aboutTextLabel" destination="ABT-tx-001" id="ABT-ol-010"/>
+                                                    <outlet property="readOnWikipediaButton" destination="RDM-bt-001" id="RDM-ol-011"/>
+                                                </connections>
                                             </view>
                                         </subviews>
                                     </stackView>
@@ -308,6 +316,10 @@
                             <constraint firstItem="HRT-bt-001" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" constant="20" id="HRT-ld-004"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="Pht-ld-002"/>
                             <constraint firstItem="tRn-M4-0Uf" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="top" id="Pht-tp-001"/>
+                            <constraint firstItem="PGR-vw-001" firstAttribute="top" secondItem="tRn-M4-0Uf" secondAttribute="top" id="PGR-c-1"/>
+                            <constraint firstItem="PGR-vw-001" firstAttribute="bottom" secondItem="tRn-M4-0Uf" secondAttribute="bottom" id="PGR-c-2"/>
+                            <constraint firstItem="PGR-vw-001" firstAttribute="leading" secondItem="tRn-M4-0Uf" secondAttribute="leading" id="PGR-c-3"/>
+                            <constraint firstItem="PGR-vw-001" firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="PGR-c-4"/>
                             <constraint firstAttribute="trailing" secondItem="tRn-M4-0Uf" secondAttribute="trailing" id="Pht-tr-003"/>
                             <constraint firstItem="SCR-vw-001" firstAttribute="top" secondItem="tRn-M4-0Uf" secondAttribute="bottom" id="SCR-c1-t"/>
                             <constraint firstItem="SCR-vw-001" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="SCR-c2-l"/>
@@ -321,8 +333,6 @@
                     </view>
                     <connections>
                         <outlet property="aboutCardView" destination="ABT-cd-001" id="XLp-JQ-bLJ"/>
-                        <outlet property="aboutTextLabel" destination="ABT-tx-001" id="ABT-ol-010"/>
-                        <outlet property="readOnWikipediaButton" destination="RDM-bt-001" id="RDM-ol-011"/>
                         <outlet property="photoCounterLabel" destination="CNT-lb-001" id="CNT-ol-009"/>
                         <outlet property="categoryTagButton" destination="CAT-bt-001" id="6yd-n2-9eh"/>
                         <outlet property="dateTagButton" destination="DAT-bt-001" id="RLn-jk-Ijx"/>
@@ -332,6 +342,7 @@
                         <outlet property="memoryHeaderLabel" destination="MEM-hd-001" id="tzW-s8-C9E"/>
                         <outlet property="memoryTextLabel" destination="MEM-tx-001" id="iSL-Ev-v7M"/>
                         <outlet property="photoImageView" destination="tRn-M4-0Uf" id="6QT-jL-dCl"/>
+                        <outlet property="photoPager" destination="PGR-vw-001" id="PGR-ol-001"/>
                         <outlet property="titleLabel" destination="TTL-lb-001" id="b1n-Ci-4X1"/>
                         <outlet property="addMemoryButton" destination="ADM-bt-001" id="ADM-ol-001"/>
                         <outlet property="memorySwitcherStackView" destination="MSW-st-001" id="MSW-ol-001"/>

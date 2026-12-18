@@ -53,7 +53,7 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         addGestureRecognizer(singleTap)
     }
 
-    // showing photos
+    // MARK: - showing photos
 
     // shows the photos and opens the one at `index`
     func show(photoNames names: [String], at index: Int) {
@@ -70,6 +70,16 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         currentIndex = index
         let offset = CGPoint(x: CGFloat(index) * pagingScrollView.bounds.width, y: 0)
         pagingScrollView.setContentOffset(offset, animated: animated)
+    }
+
+    // the photos slide in from the side (used when the memory changes)
+    func slideIn(from side: CATransitionSubtype) {
+        let transition = CATransition()
+        transition.type = .push
+        transition.subtype = side
+        transition.duration = 0.3
+        transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        layer.add(transition, forKey: "slide")
     }
 
     private func rebuildPages() {
@@ -124,7 +134,7 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         }
     }
 
-    // UIScrollViewDelegate
+    // MARK: - UIScrollViewDelegate
 
     // the paging scroll view stopped: find out which photo is open now
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
@@ -144,7 +154,7 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         return imageViews[index]
     }
 
-    // taps
+    // MARK: - taps
 
     @objc private func singleTapped() {
         onTap?()

@@ -21,14 +21,7 @@ class PlaceCell: UITableViewCell {
 
     var onFavoriteTapped: (() -> Void)?
 
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US")
-        formatter.dateFormat = "LLLL yyyy"
-        return formatter
-    }()
-
-    // lifecycle
+    // MARK: - lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -62,13 +55,13 @@ class PlaceCell: UITableViewCell {
         onFavoriteTapped = nil
     }
 
-    // configure
+    // MARK: - configure
 
     func configure(with place: Place) {
         applyNormalStyle()
 
         nameLabel.text = place.name
-        subtitleLabel.text = "\(place.location) · \(PlaceCell.dateFormatter.string(from: place.visitDate))"
+        subtitleLabel.text = "\(place.location) · \(place.visitDate.monthYearText)"
         memoriesLabel.text = place.memoriesText
         favoriteButton.isSelected = MemoryStore.shared.isFavorite(place)
         
@@ -103,7 +96,7 @@ class PlaceCell: UITableViewCell {
         memoriesPillView.backgroundColor = barColor
     }
 
-    // styling
+    // MARK: - styling
 
     private func applyNormalStyle() {
         cardView.backgroundColor = .white
@@ -137,7 +130,7 @@ class PlaceCell: UITableViewCell {
         label.layer.masksToBounds = true
     }
 
-    // actions
+    // MARK: - actions
 
     @IBAction private func favoriteTapped() {
         onFavoriteTapped?()
