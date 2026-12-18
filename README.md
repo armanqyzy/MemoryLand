@@ -33,21 +33,35 @@ Documentation: https://en.wikipedia.org/api/rest_v1/
 
 ## Screenshots
 
-| Map | Memory | Full screen photo |
-|---|---|---|
-| ![](Screenshots/map.png) | ![](Screenshots/memory.png) | ![](Screenshots/photo-viewer.png) |
+Taken on an iPhone 16 Pro Max. The pins on the map are numbered by date and joined by the trip line.
 
-| Friends | Places list | Filter & sort |
+| Map (Louay) | Map (Anara) | Filter & sort on the map |
 |---|---|---|
-| ![](Screenshots/friends.png) | ![](Screenshots/places.png) | ![](Screenshots/filter.png) |
+| ![](Screenshots/map.png) | ![](Screenshots/map-anara.png) | ![](Screenshots/map-filter.png) |
 
-| Edit memory | Discover | Attraction |
+| Memory | Another memory | Full screen photo |
 |---|---|---|
-| ![](Screenshots/edit-memory.png) | ![](Screenshots/discover.png) | ![](Screenshots/attraction.png) |
+| ![](Screenshots/memory.png) | ![](Screenshots/memory-2.png) | ![](Screenshots/photo-viewer.png) |
 
-| Discover loading | Discover error | Launch screen |
+| New memory | Edit memory | Friends |
 |---|---|---|
-| ![](Screenshots/discover-loading.png) | ![](Screenshots/discover-error.png) | ![](Screenshots/launch.png) |
+| ![](Screenshots/add-memory.png) | ![](Screenshots/edit-memory.png) | ![](Screenshots/friends.png) |
+
+| Places list | Places loading | Favorites only |
+|---|---|---|
+| ![](Screenshots/places.png) | ![](Screenshots/places-loading.png) | ![](Screenshots/places-favorites.png) |
+
+| Discover | Discover loading | Pull to refresh |
+|---|---|---|
+| ![](Screenshots/discover.png) | ![](Screenshots/discover-loading.png) | ![](Screenshots/discover-refresh.png) |
+
+| Discover filter | Attraction | Read on Wikipedia |
+|---|---|---|
+| ![](Screenshots/discover-filter.png) | ![](Screenshots/attraction.png) | ![](Screenshots/wikipedia.png) |
+
+| Error state (no internet) |
+|---|
+| ![](Screenshots/about-error.png) |
 
 ## Who did what
 
