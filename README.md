@@ -59,9 +59,9 @@ Taken on an iPhone 16 Pro Max. The pins on the map are numbered by date and join
 |---|---|---|
 | ![](Screenshots/discover-filter.png) | ![](Screenshots/attraction.png) | ![](Screenshots/wikipedia.png) |
 
-| Discover error (no internet) | About card error (no internet) |
-|---|---|
-| ![](Screenshots/discover-error.png) | ![](Screenshots/about-error.png) |
+| Discover error (no internet) | About card error (no internet) | Launch screen |
+|---|---|---|
+| ![](Screenshots/discover-error.png) | ![](Screenshots/about-error.png) | ![](Screenshots/launch.png) |
 
 ## Who did what
 
