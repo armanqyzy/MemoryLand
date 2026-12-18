@@ -197,7 +197,7 @@
         <!--Friends-->
         <scene sceneID="wcL-Rd-kZE">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="eWS-e2-DT1" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="eWS-e2-DT1" customClass="SwipeBackNavigationController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Friends" image="person.2" catalog="system" id="MaU-ru-MZ1"/>
                     <toolbarItems/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>

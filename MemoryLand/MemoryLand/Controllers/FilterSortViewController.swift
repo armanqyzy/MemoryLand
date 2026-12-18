@@ -77,6 +77,8 @@ class FilterSortViewController: UIViewController {
             sortControl.removeSegment(at: 2, animated: false)
         }
         stateField.placeholder = "e.g. California"
+        // attractions have no hearts, so no "Favorites only"
+        favoritesLabel.superview?.isHidden = true
     }
 
     @objc private func updateApplyTitle() {

@@ -12,7 +12,7 @@
         <scene sceneID="BjM-FG-Qvv">
             <objects>
                 <!--Discover-->
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="rwF-iz-P2m" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="rwF-iz-P2m" customClass="SwipeBackNavigationController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Discover" image="safari" catalog="system" id="nZ2-S4-LBG"/>
                     <toolbarItems/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>

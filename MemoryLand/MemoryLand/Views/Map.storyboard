@@ -77,7 +77,7 @@
         <!--Map Navigation Controller-->
         <scene sceneID="R8s-Md-TRB">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="yTU-EZ-rr0" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="yTU-EZ-rr0" customClass="SwipeBackNavigationController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Map" image="mappin.and.ellipse" catalog="system" id="Hck-yK-k1d"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="jni-HM-zPs">

@@ -41,6 +41,8 @@ class MemoryDetailViewController: UIViewController {
     var service: any PlaceInfoLoading = WikiService()
 
     private var photoIndex = 0
+    /// The photos of the memory side by side, they follow the finger when swiped.
+    private let photoPager = PhotoPagerView()
     /// Which memory of the place is shown now (0 is the first one).
     private var memoryIndex = 0
     /// True while the form is open for a new memory (Add), false for Edit.
@@ -68,10 +70,10 @@ class MemoryDetailViewController: UIViewController {
         super.viewDidLoad()
 
         setUpStyle()
+        setUpPhotoPager()
         showPlace()
         loadAbout()
     }
-
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -177,18 +179,45 @@ class MemoryDetailViewController: UIViewController {
         readOnWikipediaButton.configuration = config
     }
 
-    private func showPhoto() {
-        guard !photoNames.isEmpty else {
-            // a memory without photos shows the place's cover photo
-            if let place = place {
-                photoImageView.image = PhotoStore.image(named: place.coverPhotoName)
-            }
-            photoCounterLabel.isHidden = true
-            return
+    /// The pager lies exactly on top of the photo image view from the storyboard.
+    /// The image view stays under it and shows the place's cover photo.
+    private func setUpPhotoPager() {
+        guard let photoArea = photoImageView.superview else { return }
+        photoPager.photoContentMode = .scaleAspectFill
+        photoPager.translatesAutoresizingMaskIntoConstraints = false
+        photoArea.insertSubview(photoPager, aboveSubview: photoImageView)
+        NSLayoutConstraint.activate([
+            photoPager.topAnchor.constraint(equalTo: photoImageView.topAnchor),
+            photoPager.bottomAnchor.constraint(equalTo: photoImageView.bottomAnchor),
+            photoPager.leadingAnchor.constraint(equalTo: photoImageView.leadingAnchor),
+            photoPager.trailingAnchor.constraint(equalTo: photoImageView.trailingAnchor)
+        ])
+        photoPager.onPageChanged = { [weak self] index in
+            self?.photoIndex = index
+            self?.updatePhotoCounter()
         }
-        photoImageView.image = PhotoStore.image(named: photoNames[photoIndex])
+        photoPager.onTap = { [weak self] in
+            self?.openPhotoViewer()
+        }
+    }
+
+    private func showPhoto() {
+        if let place = place {
+            photoImageView.image = PhotoStore.image(named: place.coverPhotoName)
+        }
+        // a memory without photos shows just the place's cover photo
+        photoPager.isHidden = photoNames.isEmpty
+        if !photoNames.isEmpty {
+            photoPager.show(photoNames: photoNames, at: photoIndex)
+        }
+        updatePhotoCounter()
+    }
+
+    private func updatePhotoCounter() {
         photoCounterLabel.text = "\(photoIndex + 1)/\(photoNames.count)"
         photoCounterLabel.isHidden = photoNames.count < 2
+        // the counter is in the storyboard under the pager, so bring it up
+        photoCounterLabel.superview?.bringSubviewToFront(photoCounterLabel)
     }
 
     /// Shows "Memory 2 of 3" and turns the arrows on or off.
@@ -301,15 +330,22 @@ class MemoryDetailViewController: UIViewController {
     @IBAction private func shareTapped(_ sender: UIButton) {
         guard let place = place, let memory = memory else { return }
         var items: [Any] = ["\(memory.title), \(place.location): \(memory.note)"]
-        if let photo = photoImageView.image {
+        // the photo that is open now, or the cover if the memory has no photos
+        if photoIndex < photoNames.count, let photo = PhotoStore.image(named: photoNames[photoIndex]) {
+            items.append(photo)
+        } else if let photo = photoImageView.image {
             items.append(photo)
         }
         let shareSheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
         present(shareSheet, animated: true)
     }
 
-    /// Tap on the photo opens it full screen, starting from the same photo.
     @IBAction private func photoTapped(_ sender: UITapGestureRecognizer) {
+        openPhotoViewer()
+    }
+
+    /// Tap on the photo opens it full screen, starting from the same photo.
+    private func openPhotoViewer() {
         guard let place = place, let memory = memory, !photoNames.isEmpty else { return }
         let storyboard = UIStoryboard(name: "PhotoViewer", bundle: nil)
         guard let viewerVC = storyboard.instantiateViewController(withIdentifier: "PhotoViewerViewController") as? PhotoViewerViewController else {
@@ -326,29 +362,15 @@ class MemoryDetailViewController: UIViewController {
         present(viewerVC, animated: true)
     }
 
-    @IBAction private func photoSwipedLeft(_ sender: UISwipeGestureRecognizer) {
-        guard photoIndex < photoNames.count - 1 else { return }
-        photoIndex += 1
-        slidePhoto(from: .fromRight)
-        showPhoto()
-    }
-
-    @IBAction private func photoSwipedRight(_ sender: UISwipeGestureRecognizer) {
-        guard photoIndex > 0 else { return }
-        photoIndex -= 1
-        slidePhoto(from: .fromLeft)
-        showPhoto()
-    }
-
-    /// The new photo slides in from the side, like in the Photos app.
-    /// Next photo comes from the right, previous one from the left.
+    /// When the memory changes, its photos slide in from the side.
+    /// Next memory comes from the right, previous one from the left.
     private func slidePhoto(from side: CATransitionSubtype) {
         let transition = CATransition()
         transition.type = .push
         transition.subtype = side
         transition.duration = 0.3
         transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        photoImageView.layer.add(transition, forKey: "slide")
+        photoPager.layer.add(transition, forKey: "slide")
     }
 
 }

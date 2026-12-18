@@ -10,7 +10,7 @@
         <!--Navigation Controller-->
         <scene sceneID="ujO-eH-wdF">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="cAe-fA-Zhn" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="cAe-fA-Zhn" customClass="SwipeBackNavigationController" customModule="MemoryLand" customModuleProvider="target" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" barStyle="black" id="M6J-y8-c1r">
                         <rect key="frame" x="0.0" y="59" width="393" height="54"/>

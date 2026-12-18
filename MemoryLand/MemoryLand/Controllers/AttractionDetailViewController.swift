@@ -21,7 +21,6 @@ class AttractionDetailViewController: UIViewController {
     @IBOutlet private weak var aboutCardView: UIView!
     @IBOutlet private weak var aboutTextLabel: UILabel!
     @IBOutlet private weak var readOnWikipediaButton: UIButton!
-    @IBOutlet private weak var favoriteButton: UIButton!
 
 // Data
     /// What Wikipedia sent for this attraction. Set by the Discover screen before it pushes this one.
@@ -59,7 +58,6 @@ class AttractionDetailViewController: UIViewController {
         readOnWikipediaButton.isHidden = info.pageURL == nil
 
         showPhoto(of: info)
-        updateFavoriteButton()
     }
 
     /// Shows the small photo first (the list already downloaded it, so it appears at once),
@@ -107,30 +105,14 @@ class AttractionDetailViewController: UIViewController {
         photoImageView.tintColor = Theme.navy
     }
 
-    private func updateFavoriteButton() {
-        guard let info = info, var config = favoriteButton.configuration else { return }
-        let isFavorite = MemoryStore.shared.isFavorite(info)
-        config.image = UIImage(systemName: isFavorite ? "heart.fill" : "heart")
-        favoriteButton.configuration = config
-        favoriteButton.accessibilityLabel = isFavorite ? "Remove from favorites" : "Add to favorites"
-    }
-
 // Styling
     private func setUpStyle() {
         aboutCardView.layer.cornerRadius = 16
-        favoriteButton.layer.cornerRadius = 28
     }
 
 // Actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
-    }
-
-    @IBAction private func favoriteTapped(_ sender: UIButton) {
-        guard let info = info else { return }
-        MemoryStore.shared.toggleFavorite(info)
-        Haptics.tap()
-        updateFavoriteButton()
     }
 
     @IBAction private func shareTapped(_ sender: UIButton) {

@@ -7,7 +7,8 @@
 
 import UIKit
 
-/// Full screen photo viewer: swipe between photos, counter, caption and thumbnails.
+/// Full screen photo viewer: swipe between photos, pinch or double tap to zoom,
+/// counter, caption and thumbnails.
 class PhotoViewerViewController: UIViewController {
 
 // Outlets
@@ -24,6 +25,9 @@ class PhotoViewerViewController: UIViewController {
     /// Called on close with the photo that was open, so detail shows the same one.
     var onClose: ((Int) -> Void)?
 
+    /// Paging photos with zoom, placed on top of the storyboard's image view.
+    private let photoPager = PhotoPagerView()
+
     override var preferredStatusBarStyle: UIStatusBarStyle {
         .lightContent
     }
@@ -34,14 +38,35 @@ class PhotoViewerViewController: UIViewController {
         captionLabel.numberOfLines = 0
 
         captionLabel.text = caption
+        setUpPhotoPager()
         addThumbnails()
+        photoPager.show(photoNames: photoNames, at: photoIndex)
         showPhoto()
     }
 
 // Showing data
+    private func setUpPhotoPager() {
+        guard let photoArea = photoImageView.superview else { return }
+        photoImageView.image = nil
+        photoPager.photoContentMode = .scaleAspectFit
+        photoPager.allowsZoom = true
+        photoPager.translatesAutoresizingMaskIntoConstraints = false
+        photoArea.insertSubview(photoPager, aboveSubview: photoImageView)
+        NSLayoutConstraint.activate([
+            photoPager.topAnchor.constraint(equalTo: photoImageView.topAnchor),
+            photoPager.bottomAnchor.constraint(equalTo: photoImageView.bottomAnchor),
+            photoPager.leadingAnchor.constraint(equalTo: photoImageView.leadingAnchor),
+            photoPager.trailingAnchor.constraint(equalTo: photoImageView.trailingAnchor)
+        ])
+        photoPager.onPageChanged = { [weak self] index in
+            self?.photoIndex = index
+            self?.showPhoto()
+        }
+    }
+
+    /// Updates the counter and the thumbnails for the open photo.
     private func showPhoto() {
         guard !photoNames.isEmpty else { return }
-        photoImageView.image = PhotoStore.image(named: photoNames[photoIndex])
         counterLabel.text = "\(photoIndex + 1) of \(photoNames.count)"
         updateThumbnails()
     }
@@ -84,37 +109,9 @@ class PhotoViewerViewController: UIViewController {
         dismiss(animated: true)
     }
 
-    @IBAction private func photoSwipedLeft(_ sender: UISwipeGestureRecognizer) {
-        guard photoIndex < photoNames.count - 1 else { return }
-        photoIndex += 1
-        slidePhoto(from: .fromRight)
-        showPhoto()
-    }
-
-    @IBAction private func photoSwipedRight(_ sender: UISwipeGestureRecognizer) {
-        guard photoIndex > 0 else { return }
-        photoIndex -= 1
-        slidePhoto(from: .fromLeft)
-        showPhoto()
-    }
-
-    /// The new photo slides in from the side, like in the Photos app.
-    /// Next photo comes from the right, previous one from the left.
-    private func slidePhoto(from side: CATransitionSubtype) {
-        let transition = CATransition()
-        transition.type = .push
-        transition.subtype = side
-        transition.duration = 0.3
-        transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        photoImageView.layer.add(transition, forKey: "slide")
-    }
-
-
     @objc private func thumbnailTapped(_ sender: UIButton) {
-        // fade between photos when a small picture below is tapped
-        UIView.transition(with: photoImageView, duration: 0.25, options: .transitionCrossDissolve) {
-            self.photoIndex = sender.tag
-            self.showPhoto()
-        }
+        photoIndex = sender.tag
+        photoPager.scroll(to: photoIndex, animated: true)
+        showPhoto()
     }
 }

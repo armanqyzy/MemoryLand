@@ -44,10 +44,6 @@
                             </label>
                             <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="249" verticalHuggingPriority="249" horizontalCompressionResistancePriority="249" verticalCompressionResistancePriority="249" image="grand-canyon-1" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-im-001" userLabel="Photo Image View">
                                 <rect key="frame" x="0.0" y="127" width="393" height="550"/>
-                                <connections>
-                                    <outletCollection property="gestureRecognizers" destination="PHV-sl-001" appends="YES" id="PHV-oc-001"/>
-                                    <outletCollection property="gestureRecognizers" destination="PHV-sr-001" appends="YES" id="PHV-oc-002"/>
-                                </connections>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sunset at the canyon, Arizona" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHV-cp-001" userLabel="Caption Label">
                                 <rect key="frame" x="24" y="693" width="345" height="37"/>
@@ -101,16 +97,6 @@
                         <outlet property="thumbnailsStackView" destination="PHV-st-001" id="PHV-ol-005"/>
                     </connections>
                 </viewController>
-                <swipeGestureRecognizer direction="left" id="PHV-sl-001" userLabel="Swipe Left Gesture">
-                    <connections>
-                        <action selector="photoSwipedLeft:" destination="PHV-vc-001" id="PHV-ac-002"/>
-                    </connections>
-                </swipeGestureRecognizer>
-                <swipeGestureRecognizer direction="right" id="PHV-sr-001" userLabel="Swipe Right Gesture">
-                    <connections>
-                        <action selector="photoSwipedRight:" destination="PHV-vc-001" id="PHV-ac-003"/>
-                    </connections>
-                </swipeGestureRecognizer>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="PHV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="140" y="92"/>

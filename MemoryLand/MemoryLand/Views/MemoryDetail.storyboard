@@ -33,8 +33,6 @@
                                     <constraint firstAttribute="height" constant="320" id="Wwn-Nr-d4I"/>
                                 </constraints>
                                 <connections>
-                                    <outletCollection property="gestureRecognizers" destination="SWL-gr-001" appends="YES" id="SWL-oc-002"/>
-                                    <outletCollection property="gestureRecognizers" destination="SWR-gr-001" appends="YES" id="SWR-oc-002"/>
                                     <outletCollection property="gestureRecognizers" destination="TAP-gr-001" appends="YES" id="TAP-oc-002"/>
                                 </connections>
                             </imageView>
@@ -342,16 +340,6 @@
                         <outlet property="nextMemoryButton" destination="MSW-nx-001" id="MSW-ol-004"/>
                     </connections>
                 </viewController>
-                <swipeGestureRecognizer direction="left" id="SWL-gr-001" userLabel="Swipe Left Gesture">
-                    <connections>
-                        <action selector="photoSwipedLeft:" destination="Y6W-OH-hqX" id="ACT-sl-005"/>
-                    </connections>
-                </swipeGestureRecognizer>
-                <swipeGestureRecognizer direction="right" id="SWR-gr-001" userLabel="Swipe Right Gesture">
-                    <connections>
-                        <action selector="photoSwipedRight:" destination="Y6W-OH-hqX" id="ACT-sr-006"/>
-                    </connections>
-                </swipeGestureRecognizer>
                 <tapGestureRecognizer id="TAP-gr-001" userLabel="Photo Tap Gesture">
                     <connections>
                         <action selector="photoTapped:" destination="Y6W-OH-hqX" id="ACT-tp-007"/>
