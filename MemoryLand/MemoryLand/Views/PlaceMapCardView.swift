@@ -4,7 +4,7 @@
 //
 //  Created by Louay Ziani on 10.12.2026.
 //
-//  A compact preview card displayed after selecting a numbered map pin.
+//  small card that shows up after tapping a pin on the map
 //
 
 import UIKit

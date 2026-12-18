@@ -7,32 +7,31 @@
 
 import UIKit
 
-/// Full screen photo viewer: swipe between photos, pinch or double tap to zoom,
-/// counter, caption and thumbnails.
+// full screen photo viewer: swipe between photos
 class PhotoViewerViewController: UIViewController {
 
-// Outlets
+// outlets
     @IBOutlet private weak var photoImageView: UIImageView!
     @IBOutlet private weak var counterLabel: UILabel!
     @IBOutlet private weak var captionLabel: UILabel!
     @IBOutlet private weak var thumbnailsScrollView: UIScrollView!
     @IBOutlet private weak var thumbnailsStackView: UIStackView!
 
-// Data (passed forward from the detail screen)
+// data (passed forward from the detail screen)
     var photoNames: [String] = []
     var photoIndex = 0
     var caption = ""
-    /// Called on close with the photo that was open, so detail shows the same one.
+    // called on close with the photo that was open, so detail shows the same one
     var onClose: ((Int) -> Void)?
 
-    /// Paging photos with zoom, placed on top of the storyboard's image view.
+    // paging photos with zoom, placed on top of the storyboard's image view
     private let photoPager = PhotoPagerView()
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
         .lightContent
     }
 
-// Lifecycle
+// lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         captionLabel.numberOfLines = 0
@@ -44,7 +43,7 @@ class PhotoViewerViewController: UIViewController {
         showPhoto()
     }
 
-// Showing data
+// showing data
     private func setUpPhotoPager() {
         guard let photoArea = photoImageView.superview else { return }
         photoImageView.image = nil
@@ -64,14 +63,14 @@ class PhotoViewerViewController: UIViewController {
         }
     }
 
-    /// Updates the counter and the thumbnails for the open photo.
+    // updates the counter and the thumbnails for the open photo
     private func showPhoto() {
         guard !photoNames.isEmpty else { return }
         counterLabel.text = "\(photoIndex + 1) of \(photoNames.count)"
         updateThumbnails()
     }
 
-    /// One small button for each photo. The button's tag is the photo's index.
+    // one small button for each photo. the button's tag is the photo's index
     private func addThumbnails() {
         for (index, name) in photoNames.enumerated() {
             let button = UIButton(type: .custom)
@@ -87,11 +86,11 @@ class PhotoViewerViewController: UIViewController {
             button.addTarget(self, action: #selector(thumbnailTapped(_:)), for: .touchUpInside)
             thumbnailsStackView.addArrangedSubview(button)
         }
-        // With one photo there is nothing to switch, so no thumbnails
+        // with one photo there is nothing to switch, so no thumbnails
         thumbnailsScrollView.isHidden = photoNames.count < 2
     }
 
-    /// The open photo gets a rust border, the others are a bit faded.
+    // the open photo gets a rust border, the others are a bit faded
     private func updateThumbnails() {
         for case let button as UIButton in thumbnailsStackView.arrangedSubviews {
             let isCurrent = button.tag == photoIndex
@@ -103,7 +102,7 @@ class PhotoViewerViewController: UIViewController {
         }
     }
 
-// Actions
+// actions
     @IBAction private func closeTapped(_ sender: UIButton) {
         onClose?(photoIndex)
         dismiss(animated: true)

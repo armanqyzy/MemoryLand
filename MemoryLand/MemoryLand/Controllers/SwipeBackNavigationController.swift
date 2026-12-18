@@ -7,11 +7,7 @@
 
 import UIKit
 
-/// Navigation controller that keeps the "swipe from the left edge to go back" gesture.
-///
-/// iOS turns this gesture off when a screen hides the navigation bar or uses its own back button,
-/// and almost all our screens do. So the controller decides itself when the swipe may start:
-/// only when there is a screen to go back to.
+// navigation controller that keeps the "swipe from the left edge to go back" gesture
 class SwipeBackNavigationController: UINavigationController, UIGestureRecognizerDelegate {
 
     override func viewDidLoad() {
@@ -25,7 +21,7 @@ class SwipeBackNavigationController: UINavigationController, UIGestureRecognizer
         viewControllers.count > 1
     }
 
-    /// Lets the back swipe work together with scroll views and photo pages on the screen.
+    // lets the back swipe work together with scroll views and photo pages on the screen
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                            shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer) -> Bool {
         gestureRecognizer == interactivePopGestureRecognizer

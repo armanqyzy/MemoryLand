@@ -49,7 +49,7 @@ class FriendsViewController: UIViewController {
         tableView.reloadData()
     }
 
-    /// opens the places list of the tapped friend (same as the List button on the map).
+    // opens the places list of the tapped friend (same as the List button on the map)
     private func openPlaces(of friend: Friend) {
         let storyboard = UIStoryboard(name: "Places", bundle: nil)
         guard let placesVC = storyboard.instantiateViewController(
@@ -67,7 +67,7 @@ class FriendsViewController: UIViewController {
 extension FriendsViewController: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        // All friends plus one "More friends coming" cell at the end
+        // all friends plus one "More friends coming" cell at the end
         return friends.count + 1
     }
 

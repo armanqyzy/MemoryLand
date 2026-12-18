@@ -10,32 +10,32 @@ import UIKit
 
 class MapViewController: UIViewController {
 
-    // MARK: - Outlets
+    // outlets
 
     @IBOutlet private weak var mapView: MKMapView!
     @IBOutlet private weak var friendSegmentedControl: UISegmentedControl!
     @IBOutlet private weak var appTitleLabel: UILabel!
     @IBOutlet private weak var listButton: UIButton!
 
-    // MARK: - Data
+    // data
 
     private var friends = SampleData.friends
     private var currentFriend: Friend = SampleData.anara
     private var selectedPlace: Place?
-    /// What was chosen in the Filter sheet; the map shows only matching pins.
+    // what was chosen in the Filter sheet; the map shows only matching pins
     private var filterOptions = PlaceFilterOptions()
-    /// The line of the trip and a timer that "draws" it little by little.
+    // the line of the trip and a timer that "draws" it little by little
     private var routeRenderer: MKPolylineRenderer?
     private var routeTimer: Timer?
     private let placeCardView = PlaceMapCardView()
 
-    /// The middle of the USA, zoomed out so all the states fit on screen.
+    // the middle of the USA, zoomed out so all the states fit on screen
     private let usaRegion = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 39.5, longitude: -98.35),
         span: MKCoordinateSpan(latitudeDelta: 27, longitudeDelta: 58)
     )
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -71,8 +71,7 @@ class MapViewController: UIViewController {
         }
     }
 
-    /// Memories can be edited on other screens (the list, the detail screen).
-    /// Reads the saved version again so the card and the next screens show it.
+    // memories can be edited on other screens (the list, the detail screen)
     private func refreshFromStore() {
         friends = SampleData.friends
         guard let freshFriend = friends.first(where: { $0.name == currentFriend.name }) else { return }
@@ -83,9 +82,9 @@ class MapViewController: UIViewController {
         }
     }
 
-    // MARK: - Map pins
+    // map pins
 
-    /// Removes the old pins and puts one numbered pin on every place of the friend.
+    // removes the old pins and puts one numbered pin on every place of the friend
     private func showPlaces(of friend: Friend) {
         currentFriend = friend
         selectedPlace = nil
@@ -93,7 +92,7 @@ class MapViewController: UIViewController {
         mapView.deselectAnnotation(mapView.selectedAnnotations.first, animated: false)
         mapView.removeAnnotations(mapView.annotations)
 
-        // Filter sheet settings (newest first by default), the same order as the places list.
+        // filter sheet settings (newest first by default), the same order as the places list
         let places = PlaceFiltering.apply(options: filterOptions, to: friend.places)
         for (index, place) in places.enumerated() {
             mapView.addAnnotation(PlaceMapAnnotation(place: place, number: index + 1))
@@ -102,9 +101,9 @@ class MapViewController: UIViewController {
         mapView.setRegion(usaRegion, animated: true)
     }
 
-    // MARK: - Trip route
+    // trip route
 
-    /// Connects the places with one line in the order they were visited (oldest first).
+    // connects the places with one line in the order they were visited (oldest first)
     private func showRoute(through places: [Place]) {
         routeTimer?.invalidate()
         routeRenderer = nil
@@ -118,7 +117,7 @@ class MapViewController: UIViewController {
         mapView.addOverlay(route, level: .aboveRoads)
     }
 
-    /// Makes the line a bit longer every 1/50 of a second until it is complete.
+    // makes the line a bit longer every 1/50 of a second until it is complete
     @objc private func drawRouteStep() {
         guard let renderer = routeRenderer else {
             routeTimer?.invalidate()
@@ -131,7 +130,7 @@ class MapViewController: UIViewController {
         }
     }
 
-    // MARK: - Place card
+    // place card
 
     private func setUpPlaceCard() {
         placeCardView.isHidden = true
@@ -169,7 +168,7 @@ class MapViewController: UIViewController {
         placeCardView.isHidden = true
     }
 
-    // MARK: - Navigation
+    // navigation
 
     private func openSelectedPlace() {
         guard let place = selectedPlace,
@@ -189,8 +188,7 @@ class MapViewController: UIViewController {
         navigationController?.pushViewController(detailVC, animated: true)
     }
 
-    /// The round button in the top right corner opens "Filter & sort" for the friend on the map.
-    /// After Apply only the matching places stay on the map, numbered in the chosen order.
+    // the round button in the top right corner opens "Filter & sort" for the friend on the map
     @IBAction private func listTapped() {
         let storyboard = UIStoryboard(name: "FilterSort", bundle: nil)
         guard let filterController = storyboard.instantiateViewController(
@@ -209,7 +207,7 @@ class MapViewController: UIViewController {
         present(filterController, animated: true)
     }
 
-    // MARK: - Styling
+    // styling
 
     private func setUpStyle() {
         title = "Map"
@@ -242,9 +240,7 @@ class MapViewController: UIViewController {
         )
     }
 
-    /// "Memory Land" in white letters with a thick black outline and shadow, like in Figma.
-    /// A text outline on this font shows lines inside the letters, so the outline is a second,
-    /// black label behind the white one: the black letters drawn a bit fatter look like an outline.
+    // "Memory Land" in white letters with a thick black outline and shadow, like in Figma
     private func styleAppTitle() {
         let font = Theme.logo(28)
         let text = "Memory Land"
@@ -277,7 +273,7 @@ class MapViewController: UIViewController {
         ])
     }
 
-    /// Round white button with the list icon in the top right corner.
+    // round white button with the list icon in the top right corner
     private func styleListButton() {
         var config = UIButton.Configuration.filled()
         config.image = UIImage(systemName: "list.bullet")
@@ -296,9 +292,9 @@ class MapViewController: UIViewController {
         listButton.accessibilityLabel = "Filter places"
     }
 
-    // MARK: - Actions
+    // actions
 
-    /// Segment 0 is Anara, segment 1 is Louay (same order as SampleData.friends).
+    // segment 0 is Anara, segment 1 is Louay (same order as SampleData.friends)
     @IBAction private func friendChanged(_ sender: UISegmentedControl) {
         let index = sender.selectedSegmentIndex
         guard index >= 0, index < friends.count else { return }
@@ -307,7 +303,7 @@ class MapViewController: UIViewController {
     }
 }
 
-// MARK: - MKMapViewDelegate
+// MKMapViewDelegate
 
 extension MapViewController: MKMapViewDelegate {
 
@@ -331,7 +327,7 @@ extension MapViewController: MKMapViewDelegate {
         mapView.setRegion(region, animated: true)
     }
 
-    /// Draws the trip line in rust, starting empty so the timer can "draw" it.
+    // draws the trip line in rust, starting empty so the timer can "draw" it
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
         guard let route = overlay as? MKPolyline else {
             return MKOverlayRenderer(overlay: overlay)
@@ -350,12 +346,10 @@ extension MapViewController: MKMapViewDelegate {
     }
 
     func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
-        // MapKit deselects the previous pin before selecting another one.
-        // Keep the card visible if another place is already selected.
+        // MapKit deselects the old pin before selecting a new one, so keep the card then
         guard mapView.selectedAnnotations.isEmpty else { return }
         hideCard()
-        // tapped on the empty map: go back to the whole USA,
-        // unless MapKit is just switching to another pin
+        // tapped on the empty map: go back to the whole USA
         DispatchQueue.main.async { [weak self] in
             guard let self = self, self.mapView.selectedAnnotations.isEmpty else { return }
             self.mapView.setRegion(self.usaRegion, animated: true)

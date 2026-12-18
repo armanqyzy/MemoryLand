@@ -23,11 +23,10 @@ class AttractionCell: UITableViewCell {
     @IBOutlet private weak var skeletonBarTwo: UIView!
     @IBOutlet private weak var skeletonBarThree: UIView!
 
-    /// The URL this reusable cell currently represents. Prevents an old image
-    /// completion from updating a cell after it has been scrolled onto another row.
+    // the URL this reusable cell currently represents
     private var representedImageURL: URL?
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -68,7 +67,7 @@ class AttractionCell: UITableViewCell {
         skeletonView.isHidden = true
     }
 
-    // MARK: - Configure
+    // configure
 
     func configure(with info: PlaceInfo) {
         showContent(true)
@@ -95,7 +94,7 @@ class AttractionCell: UITableViewCell {
         }
     }
 
-    /// Placeholder bars while Wikipedia is loading (same look as the loading screen in Figma).
+    // placeholder bars while Wikipedia is loading (same look as the loading screen in Figma)
     func showSkeleton() {
         thumbnailImageView.kf.cancelDownloadTask()
         representedImageURL = nil
@@ -104,7 +103,7 @@ class AttractionCell: UITableViewCell {
         showContent(false)
     }
 
-    // MARK: - Helpers
+    // helpers
 
     private func showContent(_ isContent: Bool) {
         textStackView.isHidden = !isContent

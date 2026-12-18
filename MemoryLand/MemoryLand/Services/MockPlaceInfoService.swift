@@ -7,9 +7,7 @@
 
 import Foundation
 
-/// Fake `PlaceInfoLoading` with canned data: works offline, never hits Wikipedia.
-/// Use it for demos, previews and tests, e.g. `DiscoverViewController.service = MockPlaceInfoService()`.
-/// Set `shouldFail` to see the "Couldn't load place info" state.
+// fake `PlaceInfoLoading` with canned data: works offline, never hits Wikipedia
 nonisolated final class MockPlaceInfoService: PlaceInfoLoading {
 
     private let delay: TimeInterval
@@ -34,7 +32,7 @@ nonisolated final class MockPlaceInfoService: PlaceInfoLoading {
         }
     }
 
-    // MARK: - Canned data (no photos, so the cells show their placeholder)
+    // canned data (no photos, so the cells show their placeholder)
 
     private static func make(_ title: String, _ shortDescription: String, _ extract: String, page: String) -> PlaceInfo {
         PlaceInfo(

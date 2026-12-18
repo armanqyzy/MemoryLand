@@ -7,24 +7,18 @@
 
 import Foundation
 
-/// Remembers what the user changes in the app, so it is still there after a restart:
-/// - which places (and Discover attractions) are favorites
-/// - memories that were edited on the detail screen
-///
-/// Everything is saved as one Codable value (JSON) in UserDefaults.
-/// The sample data is never changed; saved edits are laid over it with `applyingEdits`.
+// remembers what the user changes in the app
 final class MemoryStore {
 
     static let shared = MemoryStore()
 
-    /// Everything the store keeps between launches.
+    // everything the store keeps between launches
     struct Snapshot {
-        /// Keys of favorite places and attractions (see `Place.storageKey`).
+        // keys of favorite places and attractions (see `Place.storageKey`)
         var favoriteKeys: Set<String>
-        /// Edited memories. The key is "<place key>#<index of the memory in the place>".
+        // edited memories. the key is "<place key>#<index of the memory in the place>"
         var editedMemories: [String: Memory]
-        /// The whole list of memories of a place after one was added or deleted.
-        /// The key is the place key. Optional, so data saved by older versions still loads.
+        // the whole list of memories of a place after one was added or deleted
         var savedMemories: [String: [Memory]]?
     }
 
@@ -33,15 +27,15 @@ final class MemoryStore {
     private let defaults: UserDefaults
     private var snapshot: Snapshot
 
-    /// `defaults` can be swapped for a test suite; the app uses `MemoryStore.shared`.
+    // `defaults` can be swapped for a test suite; the app uses `MemoryStore.shared`
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         self.snapshot = MemoryStore.load(from: defaults) ?? MemoryStore.firstLaunchSnapshot()
     }
 
-    // MARK: - Loading and saving
+    // loading and saving
 
-    /// Nothing is saved yet (first launch), so start with the hearts from the sample data.
+    // nothing is saved yet (first launch), so start with the hearts from the sample data
     private static func firstLaunchSnapshot() -> Snapshot {
         var favoriteKeys = Set<String>()
         for friend in SampleData.originalFriends {
@@ -52,7 +46,7 @@ final class MemoryStore {
         return Snapshot(favoriteKeys: favoriteKeys, editedMemories: [:], savedMemories: [:])
     }
 
-    /// Nil when nothing was saved yet or the saved data can't be read.
+    // nil when nothing was saved yet or the saved data can't be read
     private static func load(from defaults: UserDefaults) -> Snapshot? {
         guard let data = defaults.data(forKey: defaultsKey) else { return nil }
         return try? JSONDecoder().decode(Snapshot.self, from: data)
@@ -68,7 +62,7 @@ final class MemoryStore {
     }
 }
 
-// MARK: - Favorites
+// favorites
 
 extension MemoryStore {
 
@@ -80,8 +74,7 @@ extension MemoryStore {
         toggleFavorite(key: place.storageKey)
     }
 
-    /// Discover attractions are favorited with the same store, under their own keys,
-    /// so a heart on an attraction never changes a friend's place.
+    // discover attractions are favorited with the same store, under their own keys
     func isFavorite(_ info: PlaceInfo) -> Bool {
         snapshot.favoriteKeys.contains(MemoryStore.favoriteKey(for: info))
     }
@@ -104,18 +97,17 @@ extension MemoryStore {
     }
 }
 
-// MARK: - Edited memories
+// edited memories
 
 extension MemoryStore {
 
-    /// Saves the edited memory that is number `index` in `place.memories`.
+    // saves the edited memory that is number `index` in `place.memories`
     func saveEdit(_ memory: Memory, at index: Int, in place: Place) {
         snapshot.editedMemories[MemoryStore.editKey(for: place, at: index)] = memory
         save()
     }
 
-    /// The place with its saved edits put in place of the original memories.
-    /// Saves all memories of a place (after adding, editing or deleting one).
+    // the place with its saved edits put in place of the original memories
     func saveMemories(_ memories: [Memory], of place: Place) {
         var saved = snapshot.savedMemories ?? [:]
         saved[place.storageKey] = memories
@@ -149,6 +141,6 @@ extension MemoryStore {
     }
 }
 
-// MARK: - Codable
+// codable
 
 extension MemoryStore.Snapshot: Codable {}

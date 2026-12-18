@@ -13,7 +13,7 @@ protocol EditMemoryViewControllerDelegate: AnyObject {
 }
 class EditMemoryViewController: UIViewController {
 
-// Outlets
+// outlets
     @IBOutlet private weak var photosStackView: UIStackView!
     @IBOutlet private weak var addPhotoButton: UIButton!
     @IBOutlet private weak var titleTextField: UITextField!
@@ -25,23 +25,22 @@ class EditMemoryViewController: UIViewController {
     @IBOutlet private weak var headerLabel: UILabel!
     @IBOutlet private weak var deleteButton: UIButton!
 
-// Data
-    /// The memory we are editing. Set by the screen that opens this form.
-    /// Nil means a new memory: the form starts empty.
+// data
+    // the memory we are editing, nil means a new memory
     var memory: Memory?
-    /// A place keeps at least one memory, so the detail screen turns Delete off for the last one.
+    // a place keeps at least one memory, so the detail screen turns Delete off for the last one
     var canDelete = false
-    /// screen that opened the form, and it gets the edited memory on save
+    // screen that opened the form, and it gets the edited memory on save
     weak var delegate: EditMemoryViewControllerDelegate?
     
     private let maxNoteLength = 500
-    /// Opens instead of the keyboard when the date field is tapped.
+    // opens instead of the keyboard when the date field is tapped
     private let datePicker = UIDatePicker()
     private var selectedCategories: [Category] = []
-    /// Photos of the memory, including the ones picked in this form.
+    // photos of the memory, including the ones picked in this form
     private var photoNames: [String] = []
 
-// Lifecycle
+// lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         noteTextView.delegate = self
@@ -52,14 +51,14 @@ class EditMemoryViewController: UIViewController {
         setUpMode()
     }
 
-    /// The same form is used to add a new memory and to edit one.
+    // the same form is used to add a new memory and to edit one
     private func setUpMode() {
         let isNew = memory == nil
         headerLabel.text = isNew ? "New memory" : "Edit memory"
         deleteButton.isHidden = isNew || !canDelete
     }
 
-// Showing data
+// showing data
     private func showMemory() {
         guard let memory = memory else {
             // new memory: today's date and empty fields
@@ -85,21 +84,21 @@ class EditMemoryViewController: UIViewController {
         updateSaveButton()
     }
 
-    /// "September 3, 2026", the same format as on the detail screen.
+    // "September 3, 2026", the same format as on the detail screen
     private func showDate() {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM d, yyyy"
         dateTextField.text = formatter.string(from: datePicker.date)
     }
 
-    /// Adds a small rounded picture for every photo of the memory.
+    // adds a small rounded picture for every photo of the memory
     private func showPhotos(_ photoNames: [String]) {
         for name in photoNames {
             addPhotoView(named: name)
         }
     }
 
-    /// Adds one picture to the photos row, the "+" always stays last.
+    // adds one picture to the photos row, the "+" always stays last
     private func addPhotoView(named name: String) {
         let imageView = UIImageView(image: PhotoStore.image(named: name))
         imageView.contentMode = .scaleAspectFill
@@ -111,7 +110,7 @@ class EditMemoryViewController: UIViewController {
     }
     
     
-    /// Selected categories are filled with navy, the rest are white like in Figma.
+    // selected categories are filled with navy, the rest are white like in Figma
     private func updateCategoryButtons() {
         for button in categoryButtons {
             guard button.tag < Category.allCases.count else { continue }
@@ -129,20 +128,20 @@ class EditMemoryViewController: UIViewController {
         }
     }
 
-    /// Shows "68 / 500" under the story and turns red when the limit is reached.
+    // shows "68 / 500" under the story and turns red when the limit is reached
     private func updateCounter() {
         let count = (noteTextView.text ?? "").count
         counterLabel.text = "\(count) / \(maxNoteLength)"
         counterLabel.textColor = count >= maxNoteLength ? Theme.rust : Theme.textGray
     }
 
-    /// A memory can't be saved without a title.
+    // a memory can't be saved without a title
     private func updateSaveButton() {
         let title = titleTextField.text ?? ""
         saveButton.isEnabled = !title.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
-// Styling
+// styling
     private func setUpStyle() {
         styleField(titleTextField)
         addPadding(to: titleTextField)
@@ -164,7 +163,7 @@ class EditMemoryViewController: UIViewController {
         }
     }
 
-    /// The date looks like a normal field, but tapping it opens a wheel picker with Done.
+    // the date looks like a normal field, but tapping it opens a wheel picker with Done
     private func setUpDatePicker() {
         datePicker.datePickerMode = .date
         datePicker.preferredDatePickerStyle = .wheels
@@ -182,14 +181,14 @@ class EditMemoryViewController: UIViewController {
         dateTextField.tintColor = .clear
     }
 
-    /// White rounded box with a thin border, like the fields in Figma.
+    // white rounded box with a thin border, like the fields in Figma
     private func styleField(_ field: UIView) {
         field.layer.cornerRadius = 12
         field.layer.borderWidth = 1
         field.layer.borderColor = Theme.fieldBorder.cgColor
     }
 
-    /// The "+" tile in Figma has a dashed border. layer.borderWidth can't be dashed, so we draw it.
+    // the "+" tile in Figma has a dashed border. layer.borderWidth can't be dashed, so we draw it
     private func addDashedBorder(to view: UIView) {
         let border = CAShapeLayer()
         let frame = CGRect(x: 0.5, y: 0.5, width: 71, height: 71)
@@ -201,13 +200,13 @@ class EditMemoryViewController: UIViewController {
         view.layer.addSublayer(border)
     }
 
-    /// Space on the left so the text doesn't stick to the border.
+    // space on the left so the text doesn't stick to the border
     private func addPadding(to textField: UITextField) {
         textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 48))
         textField.leftViewMode = .always
     }
 
-// Actions
+// actions
     @IBAction private func cancelTapped(_ sender: UIButton) {
         dismiss(animated: true)
     }
@@ -225,7 +224,7 @@ class EditMemoryViewController: UIViewController {
         dismiss(animated: true)
     }
 
-    /// Asks first, because a deleted memory can't be brought back.
+    // asks first, because a deleted memory can't be brought back
     @IBAction private func deleteTapped(_ sender: UIButton) {
         let alert = UIAlertController(
             title: "Delete this memory?",
@@ -273,14 +272,14 @@ class EditMemoryViewController: UIViewController {
     }
 }
 
-// Story text view
+// story text view
 extension EditMemoryViewController: UITextViewDelegate {
 
     func textViewDidChange(_ textView: UITextView) {
         updateCounter()
     }
 
-    /// Called before the text changes: we don't let the story grow past 500 characters.
+    // called before the text changes: we don't let the story grow past 500 characters
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         let currentText = textView.text ?? ""
         guard let stringRange = Range(range, in: currentText) else { return false }
@@ -289,7 +288,7 @@ extension EditMemoryViewController: UITextViewDelegate {
     }
 }
 
-// Title text field
+// title text field
 extension EditMemoryViewController: UITextFieldDelegate {
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
@@ -298,10 +297,10 @@ extension EditMemoryViewController: UITextFieldDelegate {
     }
 }
 
-// Photo picker
+// photo picker
 extension EditMemoryViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
 
-    /// The user picked a photo: save it as a file and show it in the row.
+    // the user picked a photo: save it as a file and show it in the row
     func imagePickerController(_ picker: UIImagePickerController,
                                didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
         picker.dismiss(animated: true)

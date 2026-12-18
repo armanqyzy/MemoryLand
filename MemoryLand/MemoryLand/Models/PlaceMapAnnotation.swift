@@ -7,14 +7,14 @@
 
 import MapKit
 
-/// One place on the map. MapKit reads coordinate, title and subtitle from here.
+// one place on the map. MapKit reads coordinate, title and subtitle from here
 class PlaceMapAnnotation: NSObject, MKAnnotation {
     let coordinate: CLLocationCoordinate2D
     let title: String?
     let subtitle: String?
-    /// The place itself, so the pin card can show it later.
+    // the place itself, so the pin card can show it later
     let place: Place
-    /// The number shown inside the pin.
+    // the number shown inside the pin
     let number: Int
 
     init(place: Place, number: Int) {

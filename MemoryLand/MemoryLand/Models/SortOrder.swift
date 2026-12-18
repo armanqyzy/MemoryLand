@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Sort options from the "Filter & sort" sheet. Raw value is the segment title.
+// sort options from the "Filter & sort" sheet. raw value is the segment title
 enum SortOrder: String, CaseIterable {
     case newest = "Newest"
     case aToZ = "A to Z"

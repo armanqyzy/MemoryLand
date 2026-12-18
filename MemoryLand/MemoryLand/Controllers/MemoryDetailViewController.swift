@@ -10,7 +10,7 @@ import SafariServices
 
 class MemoryDetailViewController: UIViewController {
 
-// Outlets
+// outlets
     @IBOutlet private weak var photoImageView: UIImageView!
     @IBOutlet private weak var photoCounterLabel: UILabel!
     @IBOutlet private weak var titleLabel: UILabel!
@@ -30,32 +30,31 @@ class MemoryDetailViewController: UIViewController {
     @IBOutlet private weak var nextMemoryButton: UIButton!
     @IBOutlet private weak var addMemoryButton: UIButton!
 
-// Data
+// data
     var place: Place?
-    /// Called when the place changes here, so the list can update too.
     var onPlaceChanged: ((Place) -> Void)?
     
     var friendName = "Anara"
 
-    /// Real Wikipedia by default. Swap in `MockPlaceInfoService()` to work offline.
+    // real Wikipedia by default. swap in `MockPlaceInfoService()` to work offline
     var service: any PlaceInfoLoading = WikiService()
 
     private var photoIndex = 0
-    /// The photos of the memory side by side, they follow the finger when swiped.
+    // the photos of the memory side by side, they follow the finger when swiped
     private let photoPager = PhotoPagerView()
-    /// Which memory of the place is shown now (0 is the first one).
+    // which memory of the place is shown now (0 is the first one)
     private var memoryIndex = 0
-    /// True while the form is open for a new memory (Add), false for Edit.
+    // true while the form is open for a new memory (Add), false for Edit
     private var isAddingMemory = false
 
-    /// What Wikipedia said about the place, for the "About this place" card.
+    // what Wikipedia said about the place, for the "About this place" card
     private var placeInfo: PlaceInfo?
 
     private var aboutState: ScreenState = .loading {
         didSet { renderAbout() }
     }
 
-    /// The memory that is shown now. Nil if there is no place or the index is out of range.
+    // the memory that is shown now. nil if there is no place or the index is out of range
     private var memory: Memory? {
         guard let place = place, memoryIndex < place.memories.count else { return nil }
         return place.memories[memoryIndex]
@@ -65,7 +64,7 @@ class MemoryDetailViewController: UIViewController {
         memory?.photoNames ?? []
     }
 
-// Lifecycle
+// lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -85,7 +84,7 @@ class MemoryDetailViewController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
-// Showing data
+// showing data
     private func showPlace() {
         guard let place = place, let memory = memory else { return }
 
@@ -101,9 +100,7 @@ class MemoryDetailViewController: UIViewController {
         updateMemorySwitcher()
     }
 
-    /// Puts the edited memory in place of the old one, saves it and shows it again.
-    /// Puts a new memory at the end, or the edited one in place of the shown one,
-    /// saves the whole list and shows it.
+    // puts the edited memory in place of the old one, saves it and shows it again
     private func updateMemory(_ newMemory: Memory) {
         guard var updatedPlace = place else { return }
         if isAddingMemory {
@@ -116,7 +113,7 @@ class MemoryDetailViewController: UIViewController {
         savePlace(updatedPlace)
     }
 
-    /// Removes the shown memory and shows the one before it.
+    // removes the shown memory and shows the one before it
     private func deleteShownMemory() {
         guard var updatedPlace = place,
               updatedPlace.memories.count > 1,
@@ -126,7 +123,7 @@ class MemoryDetailViewController: UIViewController {
         savePlace(updatedPlace)
     }
 
-    /// Saves the memories in MemoryStore, shows the place again and tells the list or map.
+    // saves the memories in MemoryStore, shows the place again and tells the list or map
     private func savePlace(_ updatedPlace: Place) {
         MemoryStore.shared.saveMemories(updatedPlace.memories, of: updatedPlace)
         place = updatedPlace
@@ -135,8 +132,8 @@ class MemoryDetailViewController: UIViewController {
         onPlaceChanged?(updatedPlace)
     }
 
-// About this place (Wikipedia)
-    /// Asks Wikipedia about the place. The service calls back on the main thread.
+// about this place (Wikipedia)
+    // asks Wikipedia about the place. the service calls back on the main thread
     private func loadAbout() {
         guard let title = place?.wikipediaTitle else {
             aboutCardView.isHidden = true
@@ -171,7 +168,7 @@ class MemoryDetailViewController: UIViewController {
         }
     }
 
-    /// Changes the link under the text but keeps its Montserrat font.
+    // changes the link under the text but keeps its Montserrat font
     private func setReadButton(title: String, isHidden: Bool) {
         readOnWikipediaButton.isHidden = isHidden
         guard var config = readOnWikipediaButton.configuration else { return }
@@ -179,8 +176,7 @@ class MemoryDetailViewController: UIViewController {
         readOnWikipediaButton.configuration = config
     }
 
-    /// The pager lies exactly on top of the photo image view from the storyboard.
-    /// The image view stays under it and shows the place's cover photo.
+    // the pager lies exactly on top of the photo image view from the storyboard
     private func setUpPhotoPager() {
         guard let photoArea = photoImageView.superview else { return }
         photoPager.photoContentMode = .scaleAspectFill
@@ -220,8 +216,7 @@ class MemoryDetailViewController: UIViewController {
         photoCounterLabel.superview?.bringSubviewToFront(photoCounterLabel)
     }
 
-    /// Shows "Memory 2 of 3" and turns the arrows on or off.
-    /// A place with one memory doesn't need the row, so it is hidden.
+    // shows "Memory 2 of 3" and turns the arrows on or off
     private func updateMemorySwitcher() {
         let count = place?.memories.count ?? 0
         memorySwitcherStackView.isHidden = count < 2
@@ -230,7 +225,7 @@ class MemoryDetailViewController: UIViewController {
         nextMemoryButton.isEnabled = memoryIndex < count - 1
     }
 
-    /// Sets a tag's text but keeps its Montserrat font and keeps it on one line.
+    // sets a tag's text but keeps its Montserrat font and keeps it on one line
     private func setTag(_ button: UIButton, title: String) {
         guard var config = button.configuration else { return }
         var attributes = AttributeContainer()
@@ -254,7 +249,7 @@ class MemoryDetailViewController: UIViewController {
         return formatter.string(from: date)
     }
 
-//Styling
+// styling
     private func setUpStyle() {
         memoryCardView.layer.cornerRadius = 16
         aboutCardView.layer.cornerRadius = 16
@@ -265,7 +260,7 @@ class MemoryDetailViewController: UIViewController {
         nextMemoryButton.tintColor = .white
     }
 
-// Actions
+// actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
     }
@@ -298,7 +293,7 @@ class MemoryDetailViewController: UIViewController {
         present(editVC, animated: true)
     }
 
-    /// Opens the same form, empty, to add a new memory to this place.
+    // opens the same form, empty, to add a new memory to this place
     @IBAction private func addMemoryTapped(_ sender: UIButton) {
         let storyboard = UIStoryboard(name: "EditMemory", bundle: nil)
         guard let editVC = storyboard.instantiateViewController(withIdentifier: "EditMemoryViewController") as? EditMemoryViewController else {
@@ -317,7 +312,7 @@ class MemoryDetailViewController: UIViewController {
         updateFavoriteButton()
     }
 
-    /// Opens the Wikipedia article. If the info didn't load, the same button tries again.
+    // opens the Wikipedia article. if the info didn't load, the same button tries again
     @IBAction private func readOnWikipediaTapped(_ sender: UIButton) {
         if aboutState == .error {
             loadAbout()
@@ -344,7 +339,7 @@ class MemoryDetailViewController: UIViewController {
         openPhotoViewer()
     }
 
-    /// Tap on the photo opens it full screen, starting from the same photo.
+    // tap on the photo opens it full screen, starting from the same photo
     private func openPhotoViewer() {
         guard let place = place, let memory = memory, !photoNames.isEmpty else { return }
         let storyboard = UIStoryboard(name: "PhotoViewer", bundle: nil)
@@ -362,8 +357,7 @@ class MemoryDetailViewController: UIViewController {
         present(viewerVC, animated: true)
     }
 
-    /// When the memory changes, its photos slide in from the side.
-    /// Next memory comes from the right, previous one from the left.
+    // when the memory changes, its photos slide in from the side
     private func slidePhoto(from side: CATransitionSubtype) {
         let transition = CATransition()
         transition.type = .push
@@ -375,7 +369,7 @@ class MemoryDetailViewController: UIViewController {
 
 }
 
-// MARK: - EditMemoryViewControllerDelegate
+// EditMemoryViewControllerDelegate
 
 extension MemoryDetailViewController: EditMemoryViewControllerDelegate {
 

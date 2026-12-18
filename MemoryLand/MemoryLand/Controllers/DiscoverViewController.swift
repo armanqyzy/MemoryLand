@@ -7,10 +7,10 @@
 
 import UIKit
 
-/// Discover tab: "Main Tourist Attractions", loaded from Wikipedia.
+// discover tab: "Main Tourist Attractions", loaded from Wikipedia
 class DiscoverViewController: UIViewController {
 
-    // MARK: - Outlets
+    // outlets
 
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
@@ -24,29 +24,29 @@ class DiscoverViewController: UIViewController {
     @IBOutlet private weak var stateMessageLabel: UILabel!
     @IBOutlet private weak var retryButton: UIButton!
 
-    // MARK: - Data
+    // data
 
-    /// Real Wikipedia by default. Swap in `MockPlaceInfoService()` to work offline.
+    // real Wikipedia by default. swap in `MockPlaceInfoService()` to work offline
     var service: any PlaceInfoLoading = WikiService()
 
-    /// What is shown in the table (in the chosen order).
+    // what is shown in the table (in the chosen order)
     private var attractions: [PlaceInfo] = []
-    /// The same places in the order Wikipedia sent them, so "Default order" can bring it back.
+    // the same places in the order Wikipedia sent them, so "Default order" can bring it back
     private var loadedAttractions: [PlaceInfo] = []
-    /// What was chosen in the Filter sheet.
+    // what was chosen in the Filter sheet
     private var filterOptions = PlaceFilterOptions()
     private var filterButton: UIButton?
-    /// Pull the list down to load everything from Wikipedia again.
+    // pull the list down to load everything from Wikipedia again
     private let refreshControl = UIRefreshControl()
     private let skeletonRowCount = 4
-    /// Ignore callbacks from an earlier request if the user retries before it finishes.
+    // ignore callbacks from an earlier request if the user retries before it finishes
     private var requestID = UUID()
 
     private var screenState: ScreenState = .loading {
         didSet { render() }
     }
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -60,7 +60,7 @@ class DiscoverViewController: UIViewController {
         loadAttractions()
     }
 
-    // MARK: - Loading
+    // loading
 
     private func loadAttractions() {
         requestID = UUID()
@@ -69,7 +69,7 @@ class DiscoverViewController: UIViewController {
         loadedAttractions = []
         screenState = .loading
 
-        // The service calls back on the main thread, so the UI can be updated right here.
+        // the service calls back on the main thread, so the UI can be updated right here
         service.loadInfos(for: Attractions.wikipediaTitles) { [weak self] result in
             guard let self = self, self.requestID == currentRequestID else { return }
             self.refreshControl.endRefreshing()
@@ -85,7 +85,7 @@ class DiscoverViewController: UIViewController {
         }
     }
 
-    // MARK: - Rendering
+    // rendering
 
     private func render() {
         titleLabel.text = "Main Tourist Attractions"
@@ -137,7 +137,7 @@ class DiscoverViewController: UIViewController {
         retryButton.isHidden = !canRetry
     }
 
-    // MARK: - Styling
+    // styling
 
     private func setUpStyle() {
         titleLabel.font = Theme.text(26, weight: "Bold")
@@ -192,7 +192,7 @@ class DiscoverViewController: UIViewController {
         navigationItem.compactAppearance = appearance
     }
 
-    /// "‹ Map" on the left (goes back to the map) and a white "Filter" pill on the right, like in Figma.
+    // "‹ Map" on the left (goes back to the map) and a white "Filter" pill on the right
     private func setUpBarButtons() {
         var mapConfig = UIButton.Configuration.plain()
         mapConfig.title = "Map"
@@ -229,7 +229,7 @@ class DiscoverViewController: UIViewController {
         navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
     }
 
-    /// Small dark shadow under white text, so it can be read on the white parts of the flag.
+    // small dark shadow under white text, so it can be read on the white parts of the flag
     private func addTextShadow(to view: UIView) {
         view.layer.shadowColor = UIColor.black.cgColor
         view.layer.shadowOpacity = 0.45
@@ -237,14 +237,14 @@ class DiscoverViewController: UIViewController {
         view.layer.shadowOffset = CGSize(width: 0, height: 1)
     }
 
-    // MARK: - Filtering
+    // filtering
 
     private func applyFilters() {
         attractions = AttractionFiltering.apply(options: filterOptions, to: loadedAttractions)
         screenState = attractions.isEmpty ? .empty : .loaded
     }
 
-    /// Opens the same "Filter & sort" sheet as the places list, set up for attractions.
+    // opens the same "Filter & sort" sheet as the places list, set up for attractions
     @objc private func filterTapped() {
         guard !loadedAttractions.isEmpty else { return }
         let storyboard = UIStoryboard(name: "FilterSort", bundle: nil)
@@ -263,7 +263,7 @@ class DiscoverViewController: UIViewController {
         present(filterController, animated: true)
     }
 
-    // MARK: - Actions
+    // actions
 
     @objc private func pulledToRefresh() {
         Haptics.tap()
@@ -274,7 +274,7 @@ class DiscoverViewController: UIViewController {
         loadAttractions()
     }
 
-    /// Switches to the Map tab and makes sure it shows the main map (not a pushed screen).
+    // switches to the Map tab and makes sure it shows the main map (not a pushed screen)
     @objc private func mapTapped() {
         guard let tabBarController = tabBarController else { return }
 
@@ -292,7 +292,7 @@ class DiscoverViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource
+// UITableViewDataSource
 
 extension DiscoverViewController: UITableViewDataSource {
 
@@ -322,12 +322,11 @@ extension DiscoverViewController: UITableViewDataSource {
     }
 }
 
-// MARK: - UITableViewDelegate
+// UITableViewDelegate
 
 extension DiscoverViewController: UITableViewDelegate {
 
-    /// Tap a row to open its detail screen. The info we already loaded is passed forward,
-    /// so the detail screen doesn't have to ask Wikipedia again.
+    // tap a row to open its detail screen
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         guard case .loaded = screenState else { return }

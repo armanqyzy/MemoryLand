@@ -9,7 +9,7 @@ import UIKit
 
 class PlacesListViewController: UIViewController {
 
-    // MARK: - Outlets
+    // outlets
 
     @IBOutlet private weak var backgroundImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
@@ -25,9 +25,9 @@ class PlacesListViewController: UIViewController {
     @IBOutlet private weak var stateMessageLabel: UILabel!
     @IBOutlet private weak var retryButton: UIButton!
 
-    // MARK: - Data
+    // data
 
-    /// Whose places are shown. The Friends/Map screens can set this before pushing.
+    // whose places are shown. the Friends/Map screens can set this before pushing
     var friend: Friend = SampleData.anara
 
     private var visiblePlaces: [Place] = []
@@ -39,7 +39,7 @@ class PlacesListViewController: UIViewController {
 
     private let skeletonRowCount = 3
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,9 +57,9 @@ class PlacesListViewController: UIViewController {
         }
     }
 
-    // MARK: - Loading and filtering
+    // loading and filtering
 
-    /// Stand-in for the Wikipedia request: skeleton rows first, then the list.
+    // stand-in for the Wikipedia request: skeleton rows first, then the list
     private func loadPlaces() {
         screenState = .loading
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
@@ -78,14 +78,14 @@ class PlacesListViewController: UIViewController {
         applyFilters()
     }
   
-    /// Puts the edited place in place of the old one, found by its id.
+    // puts the edited place in place of the old one, found by its id
     private func replacePlace(_ changedPlace: Place) {
         guard let index = friend.places.firstIndex(where: { $0.id == changedPlace.id }) else { return }
         friend.places[index] = changedPlace
         applyFilters()
     }
 
-    // MARK: - Rendering
+    // rendering
 
     private func render() {
         titleLabel.text = "\(friend.name)'s memories"
@@ -141,7 +141,7 @@ class PlacesListViewController: UIViewController {
         retryButton.isHidden = !canRetry
     }
 
-    // MARK: - Styling
+    // styling
 
     private func setUpStyle() {
         titleLabel.font = Theme.title(26)
@@ -183,7 +183,7 @@ class PlacesListViewController: UIViewController {
         retryConfig.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 28, bottom: 10, trailing: 28)
         retryButton.configuration = retryConfig
 
-        // Filter button with the icon from Figma: a UIButton inside the bar button item.
+        // filter button with the icon from Figma: a UIButton inside the bar button item
         var filterConfig = UIButton.Configuration.plain()
         filterConfig.image = UIImage(systemName: "line.3.horizontal.decrease")
         filterConfig.imagePadding = 6
@@ -207,7 +207,7 @@ class PlacesListViewController: UIViewController {
         navigationItem.compactAppearance = appearance
     }
 
-    // MARK: - Actions
+    // actions
 
     @IBAction private func segmentChanged(_ sender: UISegmentedControl) {
         filterOptions.favoritesOnly = (sender.selectedSegmentIndex == 1)
@@ -238,7 +238,7 @@ class PlacesListViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource
+// UITableViewDataSource
 
 extension PlacesListViewController: UITableViewDataSource {
 
@@ -272,7 +272,7 @@ extension PlacesListViewController: UITableViewDataSource {
     }
 }
 
-// MARK: - UITableViewDelegate
+// UITableViewDelegate
 
 extension PlacesListViewController: UITableViewDelegate {
 

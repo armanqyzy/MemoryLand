@@ -7,11 +7,7 @@
 
 import Foundation
 
-/// Anything that can fetch Wikipedia info for a place.
-/// View controllers only talk to this protocol, so they don't care whether the
-/// data comes from the real API (`WikiService`) or canned data (`MockPlaceInfoService`).
-///
-/// Every completion closure is called on the main thread, so it is safe to touch UI in it.
+// anything that can fetch Wikipedia info for a place
 nonisolated protocol PlaceInfoLoading {
     func loadInfo(for title: String, completion: @escaping (Result<PlaceInfo, Error>) -> Void)
 }
@@ -36,9 +32,7 @@ nonisolated enum PlaceInfoError: Error, LocalizedError {
 
 nonisolated extension PlaceInfoLoading {
 
-    /// Loads several articles at once and keeps them in the order of `titles`.
-    /// Articles that fail are skipped; it only fails if none of them loaded.
-    /// Like `loadInfo`, it calls back on the main thread.
+    // loads several articles at once and keeps them in the order of `titles`
     func loadInfos(for titles: [String], completion: @escaping (Result<[PlaceInfo], Error>) -> Void) {
         guard !titles.isEmpty else {
             DispatchQueue.main.async { completion(.success([])) }
@@ -50,7 +44,7 @@ nonisolated extension PlaceInfoLoading {
         var remaining = titles.count
 
         for (index, title) in titles.enumerated() {
-            // loadInfo calls back on the main thread, so these callbacks never run at the same time.
+            // loadInfo calls back on the main thread, so these callbacks never run at the same time
             loadInfo(for: title) { result in
                 switch result {
                 case .success(let info):

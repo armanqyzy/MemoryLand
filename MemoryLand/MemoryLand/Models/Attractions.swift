@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// Wikipedia article titles for the Discover tab ("Main Tourist Attractions").
-/// Titles use underscores because they go straight into the REST URL.
+// wikipedia article titles for the Discover tab ("Main Tourist Attractions")
 enum Attractions {
     static let wikipediaTitles: [String] = [
         "Statue_of_Liberty",

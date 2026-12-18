@@ -4,8 +4,7 @@
 //
 //  Created by Louay Ziani on 11.12.2026.
 //
-//  Sheet for filtering and sorting saved places. The layout lives in FilterSort.storyboard,
-//  this class only sets the styles and works with PlaceFilterOptions.
+//  sheet for filtering and sorting places, layout is in FilterSort.storyboard
 //
 
 import UIKit
@@ -15,7 +14,7 @@ class FilterSortViewController: UIViewController {
     @IBOutlet private weak var headingLabel: UILabel!
     @IBOutlet private var sectionLabels: [UILabel]!
     @IBOutlet private weak var sortControl: UISegmentedControl!
-    /// Six chips. Each button's tag is the index of its category in Category.allCases.
+    // six chips. each button's tag is the index of its category in Category.allCases
     @IBOutlet private var categoryButtons: [UIButton]!
     @IBOutlet private weak var stateField: UITextField!
     @IBOutlet private weak var favoritesLabel: UILabel!
@@ -25,18 +24,17 @@ class FilterSortViewController: UIViewController {
     @IBOutlet private weak var resetButton: UIButton!
     @IBOutlet private weak var applyButton: UIButton!
 
-    /// The parent receives the complete selection only when the user taps Apply.
+    // the parent receives the complete selection only when the user taps Apply
     var onApply: ((PlaceFilterOptions) -> Void)?
 
-    /// Set by the places list before the sheet is shown.
+    // set by the places list before the sheet is shown
     var options = PlaceFilterOptions()
     var availablePlaceCount = 1
     var places: [Place] = []
-    /// Set by Discover instead of `places`: the sheet then filters Wikipedia attractions
-    /// (no categories, two sort orders).
+    // set by Discover instead of `places`
     var attractions: [PlaceInfo]?
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -49,7 +47,7 @@ class FilterSortViewController: UIViewController {
         stateField.addTarget(self, action: #selector(updateApplyTitle), for: .editingChanged)
     }
 
-    /// Cancel, title and Reset in one row, like in Figma.
+    // cancel, title and Reset in one row, like in Figma
     private func setUpHeader() {
         // the max places stepper is not in the design
         countStepper.superview?.isHidden = true
@@ -65,7 +63,7 @@ class FilterSortViewController: UIViewController {
         resetButton.configuration?.baseForegroundColor = UIColor(named: "LinkTeal") ?? Theme.navy
     }
 
-    /// Discover has no categories and no "Most memories", so those parts are hidden.
+    // discover has no categories and no "Most memories", so those parts are hidden
     private func setUpForAttractions() {
         guard attractions != nil else { return }
         for label in sectionLabels where label.text?.uppercased() == "CATEGORY" {
@@ -102,7 +100,7 @@ class FilterSortViewController: UIViewController {
         }
     }
 
-    /// Puts the current options into the controls.
+    // puts the current options into the controls
     private func showOptions() {
         let maxCount = max(1, availablePlaceCount)
 
@@ -121,7 +119,7 @@ class FilterSortViewController: UIViewController {
         updateApplyTitle()
     }
 
-    // MARK: - Styling
+    // styling
 
     private func setUpStyle() {
         view.backgroundColor = UIColor(named: "FormPink") ?? .systemBackground
@@ -171,7 +169,7 @@ class FilterSortViewController: UIViewController {
         styleButton(applyButton, title: "Apply", filled: true)
     }
 
-    /// Chips are as wide as their text and start from the left, instead of three equal columns.
+    // chips are as wide as their text and start from the left, instead of three equal columns
     private func setUpChipRows() {
         var rows: [UIStackView] = []
         for button in categoryButtons {
@@ -188,7 +186,7 @@ class FilterSortViewController: UIViewController {
         }
     }
 
-    /// White rounded field with a thin border and some space on the left.
+    // white rounded field with a thin border and some space on the left
     private func styleStateField() {
         stateField.borderStyle = .none
         stateField.backgroundColor = .white
@@ -215,7 +213,7 @@ class FilterSortViewController: UIViewController {
         button.configuration = config
     }
 
-    /// Selected chips are rust, the others only have a thin border.
+    // selected chips are rust, the others only have a thin border
     private func updateCategoryButtons() {
         let categories = Category.allCases
 
@@ -246,7 +244,7 @@ class FilterSortViewController: UIViewController {
         countLabel.text = "\(Int(countStepper.value)) / \(max(1, availablePlaceCount))"
     }
 
-    // MARK: - Actions
+    // actions
 
     @IBAction private func categoryTapped(_ sender: UIButton) {
         let categories = Category.allCases
@@ -262,7 +260,7 @@ class FilterSortViewController: UIViewController {
         updateApplyTitle()
     }
 
-    /// Return key on the keyboard hides it.
+    // return key on the keyboard hides it
     @IBAction private func stateFieldReturn(_ sender: UITextField) {
         sender.resignFirstResponder()
     }
@@ -273,7 +271,7 @@ class FilterSortViewController: UIViewController {
 
     @IBAction private func resetTapped(_ sender: UIButton) {
         options = PlaceFilterOptions()
-        // Default maximumPlaces is Int.max, so the stepper goes back to "all places".
+        // default maximumPlaces is Int.max, so the stepper goes back to "all places"
         showOptions()
     }
 

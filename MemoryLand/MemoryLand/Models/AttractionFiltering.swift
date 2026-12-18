@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// Applies the Filter sheet settings to the Discover attractions from Wikipedia.
-/// Attractions have no categories, so only sort, state text and favorites are used.
+// applies the Filter sheet settings to the Discover attractions from Wikipedia
 struct AttractionFiltering {
 
     static func apply(options: PlaceFilterOptions, to source: [PlaceInfo]) -> [PlaceInfo] {
@@ -18,7 +17,7 @@ struct AttractionFiltering {
             attractions = attractions.filter { MemoryStore.shared.isFavorite($0) }
         }
 
-        // Wikipedia's text says where the place is, e.g. "national park in Arizona"
+        // wikipedia's text says where the place is, e.g. "national park in Arizona"
         let stateQuery = options.state.trimmingCharacters(in: .whitespacesAndNewlines)
         if !stateQuery.isEmpty {
             attractions = attractions.filter { info in

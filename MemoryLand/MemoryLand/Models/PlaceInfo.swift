@@ -7,14 +7,12 @@
 
 import Foundation
 
-/// What Wikipedia's REST "page summary" endpoint returns for one article:
-/// https://en.wikipedia.org/api/rest_v1/page/summary/{title}
-/// Only the fields the app uses are decoded; everything else in the JSON is ignored.
+// what Wikipedia's REST "page summary" endpoint returns for one article
 nonisolated struct PlaceInfo: Codable {
     let title: String
-    /// Wikipedia's one-line summary, e.g. "Monument in New York City". Not every article has one.
+    // wikipedia's one-line summary, e.g. "Monument in New York City". not every article has one
     let shortDescription: String?
-    /// The plain-text intro paragraph.
+    // the plain-text intro paragraph
     let extract: String
     let thumbnail: Thumbnail?
     let contentURLs: ContentURLs?
@@ -41,16 +39,13 @@ nonisolated struct PlaceInfo: Codable {
         }
     }
 
-    /// Photo to show in lists. Nil when the article has no picture.
+    // photo to show in lists. nil when the article has no picture
     var imageURL: URL? { thumbnail?.source }
 
-    /// The article itself, for "Read on Wikipedia".
+    // the article itself, for "Read on Wikipedia"
     var pageURL: URL? { contentURLs?.desktop.page }
 
-    /// A sharper version of the photo for the detail screen.
-    /// Wikipedia's thumbnails are only about 330 px wide, but Wikimedia can serve the same
-    /// picture at 960 px if the number at the start of the file name is changed.
-    /// Nil when the thumbnail URL doesn't look like that; the detail screen then keeps the thumbnail.
+    // a sharper version of the photo for the detail screen
     var largeImageURL: URL? {
         guard let url = thumbnail?.source else { return nil }
         let fileName = url.lastPathComponent

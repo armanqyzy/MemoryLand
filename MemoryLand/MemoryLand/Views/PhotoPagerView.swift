@@ -7,25 +7,22 @@
 
 import UIKit
 
-/// Photos side by side in a paging scroll view, like in the Photos app:
-/// the photo follows the finger and snaps to the next one.
-/// With `allowsZoom` every photo can be zoomed with two fingers or a double tap.
+// photos side by side in a paging scroll view, like in the Photos app
 class PhotoPagerView: UIView, UIScrollViewDelegate {
 
-    /// Called when the user scrolled to another photo.
     var onPageChanged: ((Int) -> Void)?
-    /// Called on a single tap (the detail screen opens the full screen viewer).
+    // called on a single tap (the detail screen opens the full screen viewer)
     var onTap: (() -> Void)?
 
     var allowsZoom = false
-    /// .scaleAspectFill on the detail screen, .scaleAspectFit in the full screen viewer.
+    // .scaleAspectFill on the detail screen, .scaleAspectFit in the full screen viewer
     var photoContentMode: UIView.ContentMode = .scaleAspectFill
 
     private(set) var currentIndex = 0
     private var photoNames: [String] = []
 
     private let pagingScrollView = UIScrollView()
-    /// One small scroll view per photo, it is what zooms.
+    // one small scroll view per photo, it is what zooms
     private var zoomScrollViews: [UIScrollView] = []
     private var imageViews: [UIImageView] = []
 
@@ -56,10 +53,9 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         addGestureRecognizer(singleTap)
     }
 
-    // MARK: - Showing photos
+    // showing photos
 
-    /// Shows the photos and opens the one at `index`.
-    /// If the photos are the same as before, it only moves to that index.
+    // shows the photos and opens the one at `index`
     func show(photoNames names: [String], at index: Int) {
         if names != photoNames {
             photoNames = names
@@ -102,7 +98,7 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         setNeedsLayout()
     }
 
-    /// Pages are placed in a row, each one as wide as the view.
+    // pages are placed in a row, each one as wide as the view
     override func layoutSubviews() {
         super.layoutSubviews()
         pagingScrollView.frame = bounds
@@ -128,9 +124,9 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         }
     }
 
-    // MARK: - UIScrollViewDelegate
+    // UIScrollViewDelegate
 
-    /// The paging scroll view stopped: find out which photo is open now.
+    // the paging scroll view stopped: find out which photo is open now
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         guard scrollView == pagingScrollView, pagingScrollView.bounds.width > 0 else { return }
         let index = Int(round(pagingScrollView.contentOffset.x / pagingScrollView.bounds.width))
@@ -140,7 +136,7 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         onPageChanged?(index)
     }
 
-    /// The small scroll views zoom their image view.
+    // the small scroll views zoom their image view
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {
         guard scrollView != pagingScrollView, let index = zoomScrollViews.firstIndex(of: scrollView) else {
             return nil
@@ -148,13 +144,13 @@ class PhotoPagerView: UIView, UIScrollViewDelegate {
         return imageViews[index]
     }
 
-    // MARK: - Taps
+    // taps
 
     @objc private func singleTapped() {
         onTap?()
     }
 
-    /// Double tap zooms in on that spot, another double tap zooms back out.
+    // double tap zooms in on that spot, another double tap zooms back out
     @objc private func doubleTapped(_ gesture: UITapGestureRecognizer) {
         guard allowsZoom, currentIndex < zoomScrollViews.count else { return }
         let zoomScrollView = zoomScrollViews[currentIndex]

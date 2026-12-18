@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// The four looks of the places list: skeleton rows, real rows,
-/// "No favorites yet" and "Couldn't load place info".
+// the four looks of the places list
 enum ScreenState {
     case loading
     case loaded

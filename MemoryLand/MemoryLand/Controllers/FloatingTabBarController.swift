@@ -7,11 +7,7 @@
 
 import UIKit
 
-/// Tabs in a white floating capsule above the bottom edge, like in Figma.
-///
-/// The system tab bar moves itself back to the bottom edge whenever it wants,
-/// so it is hidden and replaced with our own view: a capsule with three buttons.
-/// The buttons only change `selectedIndex`, the tab bar controller does the rest.
+// tabs in a white floating capsule above the bottom edge, like in Figma
 class FloatingTabBarController: UITabBarController {
 
     private let barHeight: CGFloat = 64
@@ -20,8 +16,7 @@ class FloatingTabBarController: UITabBarController {
     private let capsuleView = UIView()
     private var tabButtons: [UIButton] = []
 
-    /// Tabs can also be changed from code (the "‹ Map" button in Discover),
-    /// so the buttons are updated every time the selected tab changes.
+    // tabs can also be changed from code (the "‹ Map" button in Discover)
     override var selectedIndex: Int {
         didSet { updateTabButtons() }
     }
@@ -51,8 +46,7 @@ class FloatingTabBarController: UITabBarController {
         view.bringSubviewToFront(capsuleView)
     }
 
-    /// Hides the system tab bar, we draw our own capsule instead.
-    /// Since iOS 18 `isHidden` alone is not enough: the tab bar controller has its own method for it.
+    // hides the system tab bar, we draw our own capsule instead
     private func hideSystemTabBar() {
         if #available(iOS 18.0, *) {
             if !isTabBarHidden {
@@ -64,9 +58,9 @@ class FloatingTabBarController: UITabBarController {
         tabBar.isUserInteractionEnabled = false
     }
 
-    // MARK: - Capsule
+    // capsule
 
-    /// White capsule with a thin dark border and a soft shadow.
+    // white capsule with a thin dark border and a soft shadow
     private func setUpCapsule() {
         capsuleView.backgroundColor = .white
         capsuleView.layer.cornerRadius = barHeight / 2
@@ -87,7 +81,7 @@ class FloatingTabBarController: UITabBarController {
         ])
     }
 
-    /// One button per tab, with the icon and title from the storyboard's tab bar items.
+    // one button per tab, with the icon and title from the storyboard's tab bar items
     private func addTabButtons() {
         let stackView = UIStackView()
         stackView.axis = .horizontal
@@ -112,7 +106,7 @@ class FloatingTabBarController: UITabBarController {
         }
     }
 
-    /// The open tab is rust, the others are grey (Sour Gummy titles like in Figma).
+    // the open tab is rust, the others are grey (Sour Gummy titles like in Figma)
     private func updateTabButtons() {
         let items = (viewControllers ?? []).map { $0.tabBarItem }
 
@@ -135,9 +129,9 @@ class FloatingTabBarController: UITabBarController {
         }
     }
 
-    // MARK: - Actions
+    // actions
 
-    /// Opens the tab, with a light vibration and a small jump of the button.
+    // opens the tab, with a light vibration and a small jump of the button
     @objc private func tabTapped(_ sender: UIButton) {
         selectedIndex = sender.tag
         Haptics.tap()

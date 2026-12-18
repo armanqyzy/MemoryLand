@@ -4,7 +4,7 @@
 //
 //  Created by Louay Ziani on 11.12.2026.
 //
-//  Filter and sort settings returned by the filter sheet.
+//  filter and sort settings returned by the filter sheet
 //
 
 import Foundation

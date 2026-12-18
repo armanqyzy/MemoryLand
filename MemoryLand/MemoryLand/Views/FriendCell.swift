@@ -63,7 +63,7 @@ class FriendCell: UITableViewCell {
         }
     }
 
-//configure
+// configure
 
     func configure(with friend: Friend) {
         avatarLabel.text = String(friend.name.prefix(1))

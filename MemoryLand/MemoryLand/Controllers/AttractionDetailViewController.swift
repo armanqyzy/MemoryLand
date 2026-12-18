@@ -9,12 +9,10 @@ import UIKit
 import Kingfisher
 import SafariServices
 
-/// Detail screen of a Discover attraction: photo, title, Wikipedia description,
-/// "Read on Wikipedia", a heart and Share.
-/// The `PlaceInfo` is passed forward from the Discover list, so nothing is loaded again here.
+// detail screen of a Discover attraction
 class AttractionDetailViewController: UIViewController {
 
-// Outlets
+// outlets
     @IBOutlet private weak var photoImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
@@ -22,11 +20,11 @@ class AttractionDetailViewController: UIViewController {
     @IBOutlet private weak var aboutTextLabel: UILabel!
     @IBOutlet private weak var readOnWikipediaButton: UIButton!
 
-// Data
-    /// What Wikipedia sent for this attraction. Set by the Discover screen before it pushes this one.
+// data
+    // what Wikipedia sent for this attraction. set by the Discover screen before it pushes this one
     var info: PlaceInfo?
 
-// Lifecycle
+// lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpStyle()
@@ -43,13 +41,13 @@ class AttractionDetailViewController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
-// Showing data
+// showing data
     private func showInfo() {
         guard let info = info else { return }
 
         titleLabel.text = info.title
 
-        // Wikipedia's one-line description, e.g. "Monument in New York City". Not every article has one.
+        // wikipedia's one-line description, e.g. "Monument in New York City". not every article has one
         let shortDescription = info.shortDescription ?? ""
         subtitleLabel.text = shortDescription
         subtitleLabel.isHidden = shortDescription.isEmpty
@@ -60,8 +58,7 @@ class AttractionDetailViewController: UIViewController {
         showPhoto(of: info)
     }
 
-    /// Shows the small photo first (the list already downloaded it, so it appears at once),
-    /// then swaps in the sharper one. If the sharper one fails, the small one stays.
+    // shows the small photo first, then swaps in the sharper one
     private func showPhoto(of info: PlaceInfo) {
         photoImageView.backgroundColor = Theme.lavender
 
@@ -86,7 +83,7 @@ class AttractionDetailViewController: UIViewController {
 
     private func loadSharperPhoto(of info: PlaceInfo) {
         guard let largeURL = info.largeImageURL, largeURL != info.imageURL else { return }
-        // The picture is scaled down to the size of the photo area, so it doesn't use more memory than needed.
+        // the picture is scaled down to the size of the photo area
         let size = photoImageView.bounds.size == .zero ? CGSize(width: 393, height: 320) : photoImageView.bounds.size
         photoImageView.kf.setImage(
             with: largeURL,
@@ -105,12 +102,12 @@ class AttractionDetailViewController: UIViewController {
         photoImageView.tintColor = Theme.navy
     }
 
-// Styling
+// styling
     private func setUpStyle() {
         aboutCardView.layer.cornerRadius = 16
     }
 
-// Actions
+// actions
     @IBAction private func backTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
     }

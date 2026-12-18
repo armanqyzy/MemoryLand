@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Tags a memory can have. Raw value is the title shown on the chips in the UI.
+// tags a memory can have. raw value is the title shown on the chips in the UI
 enum Category: String, CaseIterable, Hashable {
     case nature = "Nature"
     case city = "City"
@@ -17,7 +17,7 @@ enum Category: String, CaseIterable, Hashable {
     case education = "Education"
 }
 
-// MARK: - Codable
+// codable
 
-/// A String raw value is all that's needed to save a category.
+// a String raw value is all that's needed to save a category
 extension Category: Codable {}

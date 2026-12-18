@@ -8,7 +8,7 @@
 import MapKit
 import UIKit
 
-/// Our own pin: a rust circle with a white border and the place number inside.
+// our own pin: a rust circle with a white border and the place number inside
 class NumberedMapAnnotationView: MKAnnotationView {
 
     static let reuseIdentifier = "NumberedPin"
@@ -16,7 +16,7 @@ class NumberedMapAnnotationView: MKAnnotationView {
     private let numberLabel = UILabel()
     private let size: CGFloat = 38
 
-    /// MapKit gives a reused pin a new annotation, so we update the number every time.
+    // MapKit gives a reused pin a new annotation, so we update the number every time
     override var annotation: MKAnnotation? {
         didSet {
             showNumber()
@@ -59,7 +59,7 @@ class NumberedMapAnnotationView: MKAnnotationView {
         addSubview(numberLabel)
     }
 
-    /// The selected pin grows and gets a rust glow around it, like in Figma.
+    // the selected pin grows and gets a rust glow around it, like in Figma
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
         UIView.animate(withDuration: animated ? 0.2 : 0) {

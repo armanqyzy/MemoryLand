@@ -7,11 +7,11 @@
 
 import Foundation
 
-/// One of the two travellers on the map.
+// one of the two travellers on the map
 struct Friend {
     let id = UUID()
     let name: String
-    /// Small label on the Friends tab, e.g. "Work and Travel".
+    // small label on the Friends tab, e.g. "Work and Travel"
     let tagline: String
     var places: [Place]
 }

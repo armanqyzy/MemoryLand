@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Talks to the Wikipedia REST API with URLSession and decodes the JSON into `PlaceInfo`.
+// talks to the Wikipedia REST API with URLSession and decodes the JSON into `PlaceInfo`
 nonisolated final class WikiService: PlaceInfoLoading {
 
     private let session: URLSession
@@ -26,7 +26,7 @@ nonisolated final class WikiService: PlaceInfoLoading {
 
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        // Wikimedia asks API clients to send a descriptive User-Agent.
+        // wikimedia asks API clients to send a descriptive User-Agent
         request.setValue("MemoryLand/1.0 (KBTU student project)", forHTTPHeaderField: "User-Agent")
 
         let task = session.dataTask(with: request) { data, response, error in
@@ -54,7 +54,7 @@ nonisolated final class WikiService: PlaceInfoLoading {
         task.resume()
     }
 
-    /// Makes sure the closure always runs on the main thread, even for errors found before any request.
+    // makes sure the closure always runs on the main thread
     private func deliver(_ result: Result<PlaceInfo, Error>, to completion: @escaping (Result<PlaceInfo, Error>) -> Void) {
         DispatchQueue.main.async { completion(result) }
     }

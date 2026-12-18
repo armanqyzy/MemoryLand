@@ -7,11 +7,7 @@
 
 import Foundation
 
-/// Hard-coded friends, places and memories (the same ones as in the Figma screens).
-/// Photo names are image names in Assets.xcassets.
-///
-/// `friends`, `anara` and `louay` are what the screens use: the data below with the
-/// memories the user edited (saved by `MemoryStore`) put on top.
+// hard-coded friends, places and memories (the same ones as in the Figma screens)
 enum SampleData {
 
     static var friends: [Friend] { [anara, louay] }
@@ -20,11 +16,10 @@ enum SampleData {
 
     static var louay: Friend { MemoryStore.shared.applyingEdits(to: originalLouay) }
 
-    /// The friends exactly as written below, before any saved edits.
-    /// `MemoryStore` reads the starting favorites from here.
+    // the friends exactly as written below, before any saved edits
     static let originalFriends: [Friend] = [originalAnara, originalLouay]
 
-    // MARK: - Anara
+    // anara
 
     private static let originalAnara = Friend(
         name: "Anara",
@@ -158,7 +153,7 @@ enum SampleData {
         ]
     )
 
-    // MARK: - Louay
+    // louay
 
     private static let originalLouay = Friend(
         name: "Louay",
@@ -319,7 +314,7 @@ enum SampleData {
         ]
     )
 
-    // MARK: - Helpers
+    // helpers
 
     private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
         DateComponents(calendar: Calendar(identifier: .gregorian), year: year, month: month, day: day, hour: 12).date ?? Date()

@@ -19,7 +19,6 @@ class PlaceCell: UITableViewCell {
     @IBOutlet private weak var memoriesLabel: UILabel!
     @IBOutlet private weak var favoriteButton: UIButton!
 
-    /// Called when the heart is tapped. The list controller flips the favorite.
     var onFavoriteTapped: (() -> Void)?
 
     private static let dateFormatter: DateFormatter = {
@@ -29,7 +28,7 @@ class PlaceCell: UITableViewCell {
         return formatter
     }()
 
-    // MARK: - Lifecycle
+    // lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -54,7 +53,7 @@ class PlaceCell: UITableViewCell {
         favoriteButton.setImage(outline, for: .highlighted)
         favoriteButton.setImage(filled, for: .selected)
         favoriteButton.setImage(filled, for: [.selected, .highlighted])
-        // A system button paints a tinted square behind the selected state; clear tint hides it.
+        // a system button paints a tinted square behind the selected state; clear tint hides it
         favoriteButton.tintColor = .clear
     }
 
@@ -63,7 +62,7 @@ class PlaceCell: UITableViewCell {
         onFavoriteTapped = nil
     }
 
-    // MARK: - Configure
+    // configure
 
     func configure(with place: Place) {
         applyNormalStyle()
@@ -77,14 +76,14 @@ class PlaceCell: UITableViewCell {
             thumbnailImageView.image = photo
             thumbnailImageView.contentMode = .scaleAspectFill
         } else {
-            // No photo in the asset catalog yet, so show a neutral placeholder.
+            // no photo in the asset catalog yet, so show a neutral placeholder
             thumbnailImageView.image = UIImage(systemName: "photo")
             thumbnailImageView.contentMode = .center
             thumbnailImageView.tintColor = Theme.navy
         }
     }
 
-    /// Grey-red bars like the loading screen in Figma.
+    // grey-red bars like the loading screen in Figma
     func showSkeleton() {
         onFavoriteTapped = nil
 
@@ -104,7 +103,7 @@ class PlaceCell: UITableViewCell {
         memoriesPillView.backgroundColor = barColor
     }
 
-    // MARK: - Styling
+    // styling
 
     private func applyNormalStyle() {
         cardView.backgroundColor = .white
@@ -138,7 +137,7 @@ class PlaceCell: UITableViewCell {
         label.layer.masksToBounds = true
     }
 
-    // MARK: - Actions
+    // actions
 
     @IBAction private func favoriteTapped() {
         onFavoriteTapped?()
